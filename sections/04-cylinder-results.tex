@@ -1,26 +1,8 @@
 % !TeX root = ../main.tex
-\subsection{Transfer to an independent cylinder flow}\label{sec:cyl-results}
-Counterflow around a cylinder diverts the two fluids around a common
-obstacle. At the heat flux of A6, all camera tracks belong to the
-unresolved category \(\mathrm{g3}\). A given path could therefore
-reflect normal-fluid drag on a free particle or the motion of an
-attached vortex. We first test the consequences of this ambiguity in
-simulations with known fields. The first cylinder realisation supplies
-a separately trained one-frame observation law and the momentum
-calibration. We use both unchanged in an independent realisation and
-in the recording. The simulation has a reduced vortex population
-(Appendix~\ref{app:cyl-b}).
+\subsection{Transfer between cylinder realisations}\label{sec:cyl-results}
+With the physical attachment state recorded by the simulator, the inversion on the independent cylinder flow removes \(80\%\) of the background squared error in relative velocity. This gain includes a substantial correction close to the cylinder. In the annulus \(R<r\leq3R\), with \(r\) measured from the cylinder centre, the error in \(\vect w\) falls from 45.76 to \(21.14\,\mathrm{mm\,s^{-1}}\). The corresponding normal-fluid error remains more than twice its domain average.
 
-In the independent simulation, nearly three quarters of eligible
-intervals are spent in capture. The recorded-state and all-captured fits
-both recover the prevailing superfluid return flow. Assigning all tracks
-to free motion instead produces a broad region of positive axial
-superfluid velocity (Figure~\ref{fig:cyl-sim-g3}). Randomly assigning
-half the particle identities to capture gives fields that vary with the
-identities selected. Even with the recorded states, the normal-fluid error within three
-radii of the cylinder centre exceeds twice its whole-window average
-(Table~\ref{tab:cyl-sim-g3}). Thus the branches of the particle law
-place different constraints on how the two fluids pass the cylinder.
+To quantify the deflection we separate the flanks, \(|x-x_c|>|y-y_c|\), from the two axial sectors of this annulus. The reference mean \(w_y\) is 81.71 on the flanks and \(48.77\,\mathrm{mm\,s^{-1}}\) in the axial sectors. The background already gives the same ordering, with means of 117.12 and \(72.98\,\mathrm{mm\,s^{-1}}\). Fitting the tracks brings both means closer to the reference, to 92.58 and \(53.37\,\mathrm{mm\,s^{-1}}\), respectively.
 
 \begin{figure}[!htbp]
  \centering
@@ -31,32 +13,51 @@ place different constraints on how the two fluids pass the cylinder.
  superfluid below, with a common colour scale across each row. The grey
  disk has radius \(R=1\,\mathrm{mm}\). The dashed circle marks \(r=3R\).
  The first column is the simulated reference field. The next four are
- inversions of the same tracks. The random column shows draw 1 of the three assignments in Table~\ref{tab:cyl-sim-g3}.}
+ inversions of the same tracks. The random column shows the first of three mixed assignments.}
  \label{fig:cyl-sim-g3}
 \end{figure}
 
 
-With the recorded states, the full-field errors fall for all three
-velocities (Table~\ref{tab:recovery}). The mean-profile skills are
-0.876, 0.743 and 0.869 for \(n,s,w\) on the 634 complete axial lines.
-Removing each local time mean gives much lower skills of
-\(0.060,-1.027,-0.142\) on the fluid grid. The independent test
-thus supports a spatial reconstruction more strongly than a history
-of the fluctuations.
+Attachment is unresolved in the experimental cylinder tracks. We therefore refit the simulated trajectories under two limiting assignments and three random assignments of half the identities to capture. Nearly three quarters of eligible simulated intervals actually involve capture. Assigning every particle to capture preserves the broad superfluid return flow, whereas the free-particle assumption produces an extensive region of positive \(u_{s,y}\) (figure~\ref{fig:cyl-sim-g3}). The domain error in \(\vect w\) increases from 8.82 with known states to 11.37 for capture and \(86.35\,\mathrm{mm\,s^{-1}}\) for free motion. It spans 14.79--\(42.29\,\mathrm{mm\,s^{-1}}\) across the mixed assignments. The identities assigned to each population therefore matter even at a fixed capture fraction.
 
-The relative velocity is particularly sensitive to the force law.
-Its full-field error is \(8.82\,\mathrm{mm\,s^{-1}}\) with the recorded
-states, 11.37 for all captured, 86.35 for all free and 14.79, 42.30
-and 17.26 for the three random assignments. Inside \(R<r\leq 3R\)
-the recorded-state error rises to \(21.14\,\mathrm{mm\,s^{-1}}\)
-against 45.76 for the imposed flow. Even in this region, where
-the obstacle determines much of the pattern, the particles help
-set the amplitude.
+\subsection{Scale dependence and temporal fluctuations}
+Table~\ref{tab:skill} separates mean-profile recovery from axial and temporal variation. In the channel the full-field skill of \(0.724\) for relative velocity falls below zero on removing either mean. The axial variation has r.m.s. amplitude \(1.761\,\mathrm{mm\,s^{-1}}\) and error \(1.968\,\mathrm{mm\,s^{-1}}\). The corresponding values for temporal fluctuations are 1.670 and \(1.862\,\mathrm{mm\,s^{-1}}\). A similar distinction holds in the independent cylinder simulation. On 634 uninterrupted axial lines the mean-profile skills for \(n,s,w\) are \(0.876,0.743,0.869\), respectively. For temporal fluctuations on the fluid grid they fall to \(0.060,-1.027,-0.142\).
 
-We separate the flanks, \(|x-x_c|>|y-y_c|\), from the two axial
-sectors of this annulus. The reference mean \(w_y\) is 81.71 on the
-flanks and \(48.77\,\mathrm{mm\,s^{-1}}\) in the axial sectors.
-The background already produces the same ordering (117.12 and 72.98).
-The inversion reduces both values towards the reference (92.58 and
-53.37). This comparison motivates measuring the same contrast in the
-camera window, where only the tracks are observed.
+\begin{table}[tbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity & Square, 1.5 & Square, 4.0 & Channel\\
+\midrule
+Mean profile & .981 / .993 / .704 & .960 / .978 / .709 & .894 / .876 / .813\\
+Axial variation & .826 / .635 / .498 & .916 / .866 / .472 & .418 / .395 / $-.249$\\
+Time variation & .060 / $-.058$ / $-.067$ & .331 / .302 / .225 & .023 / .035 / $-.243$\\
+Modes 1--3 & .869 / .776 / .671 & .944 / .923 / .627 & .518 / .514 / $-.470$\\
+Modes 4--12 & .158 / .041 / $-.012$ & .387 / .329 / .169 & $-.083$ / $-.034$ / $-.074$\\
+\bottomrule
+\end{tabular}
+\caption{Skill \(S_P\) averaged over three fits. Square speeds are in \(\mathrm{mm\,s^{-1}}\). Each triple gives normal fluid,
+superfluid and relative velocity, in that order. Axial and temporal
+variations subtract the respective means before scoring.}
+\label{tab:skill}
+\end{table}
+
+Figure~\ref{fig:diagnostic} resolves this loss of skill by axial mode. The first three modes span wavelengths of 3.33--10 mm in the square and 2.67--8 mm in the channel. Both components have positive skill in this band, although their difference already has negative skill in the channel. At the lower periodic speed, modes 4--12 retain \(74\%\) of the reference normal-fluid energy but have an alignment of only 0.522 and a skill of 0.158. In the channel both components have negative skill in this higher band. The corresponding experimental spectra can characterise the inferred fields, with the most direct support from simulation confined to their larger scales.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{field_diagnostics.pdf}
+\caption{Axial skill and energy ratio by mode. Lines show three-fit
+means and shading the range. Dashed lines indicate zero gain in squared
+error and equal energy, respectively. A ratio near one can coexist with
+poor phase or vector alignment.}
+\label{fig:diagnostic}
+\end{figure}
+
+\subsection{Sensitivity to the inversion model}
+At spatial order eight, truncation accounts for \(83\%\) of the cylinder normal-fluid squared error and \(13\%\) of the superfluid error. Increasing the order to ten reduces the normal-fluid projection floor from 6.110 to \(5.284\,\mathrm{mm\,s^{-1}}\) while changing the superfluid floor by only \(0.041\,\mathrm{mm\,s^{-1}}\). The attainable gains from extra modes thus depend on the component.
+
+Regularisation also changes the distribution of energy across the retained modes. In a 40-update comparison at the higher periodic speed, quadrupling the high-mode penalty reduces the superfluid energy ratio in modes 4--12 from 0.624 to 0.289 while increasing skill from \(-0.113\) to \(0.153\). In the channel, changing the residual weights and modal scaling together reduces the relative superfluid error from \(63.95\%\) to \(28.79\%\) at a common budget of 200 updates. \explore{The short comparisons in appendix~\ref{app:sensitivity} suggest an interaction between these choices during optimisation. Their individual contributions at convergence remain unresolved.}
+% CF217 ablations: compare paired, matched-budget variants here and in appendix C.
+\pendingrun{\par\smallskip\noindent\textit{Channel ablations.} Compare individual model terms with the same particle partitions and optimisation budget.}

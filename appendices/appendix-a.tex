@@ -1,13 +1,6 @@
 % !TeX root = ../main.tex
-\section{From simulated particle forces to a displacement likelihood}
+\section{Reference dynamics and displacement likelihood}
 \label{app:observation}
-
-The observation model assigns a probability to the displacement over
-one camera interval. Its training labels are available in the reference
-simulation. The vortex sign, anchor offset and unresolved acceleration
-are integrated out when scoring a measured displacement. We describe
-the reference calculation, the propagation of these uncertainties to
-an endpoint and the one-frame model used for the cylinder.
 
 \subsection{Reference simulation and particle integration}\label{app:reference}
 The material coefficients for helium in the periodic and straight-channel simulations are evaluated at
@@ -82,12 +75,12 @@ weight during Gaussian smoothing (velocity core width \(23.44\,\mu\mathrm m\)).
 Odd extension enforces a homogeneous Dirichlet condition in the perturbation
 streamfunction solve. Thom wall vorticity enforces the normal-fluid wall
 condition. At each stage the uniform superfluid offset compensates the
-discrete flux of the induced field. CF217 uses 1112 Runge--Kutta steps per
+discrete flux of the induced field. The channel solver uses 1112 Runge--Kutta steps per
 camera interval (\(\Delta t=4.996\,\mu\mathrm s\)).
 
 Close opposite-sign points are removed in pairs and reinserted with their
 original signs. These events represent vortex loss and renewal in the
-planar model. CF217 tests at every step with separation threshold
+planar model. The channel solver tests at every step with separation threshold
 \(\ell/32\) and also reinserts a point that comes within \(\ell/64\) of a
 wall. A free particle can capture an available point within \(a_p\) at the
 capture search every fifth step. Removal of the attached point releases
@@ -163,7 +156,7 @@ position and time, with the circulation sign held fixed during capture.
 Writing the velocity-dependent acceleration as \(M_c\vect v_p\), we
 express the correction in dimensionless velocity units as
 \(z_c^{\,a}=(-M_c)^{-1}\delta\vect a_c/U\). The two matrices \(M_c\)
-are given in Appendix~\ref{app:endpoint}. For free particles
+are given in appendix~\ref{app:endpoint}. For free particles
 \(z_F^{\,a}=z_F\) in \eqref{eq:hidden-quantities}. For captured
 particles this correction supplements the tension determined by the
 anchor offset.
@@ -192,7 +185,7 @@ The captured network instead learns the sign logits \(\zeta_\sigma\),
 offset means \(\mu_\sigma\) and triangular factors \(L_\sigma\), with
 a softplus diagonal and an additive floor of \(0.015\). Its Gaussian
 offset law has unbounded support, whereas the anchor offsets used for
-supervision are bounded in Appendix~\ref{app:reference}. The tension
+supervision are bounded in appendix~\ref{app:reference}. The tension
 in \eqref{eq:capturedforce} remains bounded for every predicted offset.
 
 For captured labels the marginal loss uses
@@ -206,7 +199,7 @@ For propagation and transitions we use
 \]
 The periodic calibration fitted the common sign temperature
 \(T_{\rm sign}=1.2256\), the log scale \(b_L=0.15598\) and the two endpoint
-noise levels in Appendix~\ref{app:endpoint} by minimising displacement
+noise levels in appendix~\ref{app:endpoint} by minimising displacement
 negative log likelihood on the \(6.5\,\mathrm{mm\,s^{-1}}\) validation
 case. This fit used particles with identity remainder 2, 3 or 4 modulo
 five, with equal class and within-class particle weights, 160 Adam
@@ -379,7 +372,7 @@ using the loss
 Only the fitted observation law enters the target reconstruction
 from this stage. There the time network supplies the field trajectory,
 and its momentum residual uses the prescribed closure of
-Appendix~\ref{app:momentum}.
+appendix~\ref{app:momentum}.
 
 For each fluid let \(e_{f,r}=\|\widehat q_{f,r}-q^*_{f,r}\|^2\) and
 \(v_{f,r}=\|q^*_{f,r}\|^2\). With bars denoting the arithmetic mean over
@@ -411,7 +404,7 @@ The endpoint weight in \eqref{eq:marginal-fit} is
 \((w_i,w_o,w_z,w_r)=(0.5,0.08,0.05,1)\).
 Selection of the periodic model used tracks from a separate case with
 mean speed \(6.5\,\mathrm{mm\,s^{-1}}\). The following settings apply to adaptation of this model on
-the labelled CF217 tracks. The marginal and transition stages each
+the labelled channel tracks. The marginal and transition stages each
 use AdamW with batches of 1024, learning rate \(10^{-4}\), weight
 decay \(10^{-4}\), and a maximum of 80 epochs.
 Validation-based stopping begins after 40 epochs with patience 20.
@@ -427,7 +420,7 @@ fit, the parity of \(\lfloor{\rm ID}/5\rfloor\) assigns inner (even) and
 outer (odd) particles within the appropriate training or validation set.
 
 \subsection{One-frame observation model for the cylinder}\label{app:cyl-obs}
-The first A6 realisation supplied 20\,961 eligible displacements from
+The first cylinder realisation supplied 20\,961 eligible displacements from
 511 particles. Each training example contains four successive positions.
 Across these positions we required the segment, attachment state, attached
 vortex identifier and cumulative cylinder-hit count to stay constant.

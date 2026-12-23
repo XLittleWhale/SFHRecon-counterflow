@@ -1,34 +1,33 @@
 % !TeX root = ../main.tex
-\section{What the observations can test}\label{sec:validation}
-\subsection{Reference fields and a physical baseline}
-The heat flux already constrains both mean velocities. A small error
-relative to the total speed can therefore coexist with little information
-from the tracks. We report dimensional vector RMS error and the gain over
-the prescribed background \(\vect u_0\) evaluated on the same grid.
-We also evaluate the relative velocity \(\vect w=\vect u_n-\vect u_s\)
-directly, using the difference of the two backgrounds. Separate errors
-for the two components cannot determine the error of their difference.
+\section{Numerical and experimental configurations}\label{sec:validation}
+\subsection{Flow geometries and reference data}\label{sec:cases}
+The three geometries in table~\ref{tab:case-overview} separate interpolation in imposed speed, reconstruction from new tracks within a calibration flow and transfer between flow realisations. The experiments provide displacement measurements at two matched conditions and at a lower heat flux for which both the forcing and the sampling interval change. All calculations use helium~II at \(2\,\mathrm K\) with \(\kappa=9.97\times10^{-8}\,\mathrm{m^2\,s^{-1}}\). Each simulation starts the particle calculation with 512 tracers, 128 initially attached.
 
-For each field the two errors are
-\[
- e=\|\widehat{\vect u}-\vect u^*\|,\qquad
- e_{\rm rel}=e/\|\vect u^*\|,\qquad
- \|b\|^2=\sum_{j,i}w_{ji}|b(\vect x_i,t_j)|^2,\quad \sum_{j,i}w_{ji}=1 .
-\]
-The vector norm sums both in-plane components. We use the native
-reference nodes and uniform frame weights, with spatial quadrature
-specified in Appendix~\ref{app:field-diagnostics}. Comparing estimators
-requires a common observation operator, time horizon and reference
-\cite{DuWangZaki2023}. The spline control isolates the choice of
-temporal representation together with its optimisation settings.
-The background tests how much can be gained beyond the prescribed flux
-and geometry.
+\input{result_figures/case_overview}
+
+In the doubly periodic square we seed a statistically developed flow with uniform backgrounds. The two test speeds correspond to initial populations of 7768 and 55\,238 vortices. Five intervals supply the history preceding the 96 evaluation frames. In the straight channel the normal component satisfies no slip at \(x=0,W\), the superfluid satisfies impermeability and both velocities are periodic in \(y\). The respective backgrounds are \(6U(x/W)(1-x/W)\vect e_y\) and \(U_s\vect e_y\). The transient channel contains 246\,330 vortices at seeding. The first displacement initialises the track velocity, leaving 49 evaluation frames spanning \(48/180\,\mathrm s\), covered by a \(267\,\mathrm{ms}\) fit grid. Both geometries use \(a_p=2.3\,\mu\mathrm m\) and \(\rho_p=145.6\,\mathrm{kg\,m^{-3}}\).
+
+The cylinder has radius \(R=1\,\mathrm{mm}\) and centre \((x_c,y_c)=(10,100)\,\mathrm{mm}\) in laboratory coordinates. Its surface and the sidewalls impose no slip on the normal fluid and no penetration on the superfluid. Axial periodicity closes the computational window. Each cylinder simulation uses a reduced population of 65\,536 vortices, \(a_p=1.7\,\mu\mathrm m\) and \(\rho_p=160.16\,\mathrm{kg\,m^{-3}}\). Both wall-bounded geometries evolve for \(1\,\mathrm s\) before seeding and supply 50 successive frames. The cylinder test changes the initial realisation while retaining the reduced density and the calibrated particle law. The wall-bounded simulations match the nominal experimental geometry, temperature, heat flux and imaging frequency. Particle properties are model inputs.
+
+\subsection{Particle selection and recording windows}
+We partition complete identities into fitting, validation and held-out sets \(I,V,H\). In the periodic square and straight channel we pair each of three observation models with a field initialisation and average the scores of the individual fits. In the channel simulation the particles used for observation training are distinct from \(I,V,H\), but the reference velocity fields also enter training and residual calibration. The cylinder simulation uses validation to select the initialisation and duration of a refit on all eligible particles, evaluated against the independent reference field. These are retrospective comparisons since field errors were available during method development.
+
+In the straight-channel recording at \(217\,\mathrm{mW\,cm^{-2}}\), the interval \(1.85\)--\(1.95\,\mathrm s\) was selected for particle coverage across the partitions, including counts in \(H\). We compare it with \(1.45\)--\(1.55\,\mathrm s\), selected solely from fitting particles. The two windows share the apparatus and recording. The cylinder recording supplies a \(5\,\mathrm{ms}\) window without resolved attachment states. We therefore repeat the inversion for prescribed assignments. Appendix~\ref{app:training} gives the selection rules and sample sizes.
+
+\subsection{Measures of field recovery}
+The prescribed flux and geometry already account for part of each velocity. To separate this contribution from the information in the tracks, we evaluate the vector root-mean-square (r.m.s.) error \(e\), the relative error \(\varepsilon\) and the reduction in squared error relative to the prescribed background. For any of \(\vect u_n,\vect u_s,\vect w\), denoted here by \(\vect u\), a star denotes the reference and a hat the reconstruction. We use
+\begin{equation}
+ e=\|\widehat{\vect u}-\vect u^*\|_W,\quad
+ \varepsilon=e/\|\vect u^*\|_W,\quad
+ \|b\|_W^2=\sum_{j,i}w_{ji}|b(\vect x_i,t_j)|^2,\quad \sum_{j,i}w_{ji}=1 .
+ \label{eq:fieldmetric}
+\end{equation}
+The weights are uniform in time and use spatial quadrature on the fluid domain, including half weight at the straight-channel walls. The periodic reference is restricted to the fitted bandwidth. The channel and cylinder comparisons retain the full saved fields.
 
 For any of these three quantities let \(P\) select the part of the
 field being tested. Write \(a=P(\vect u^*-\vect u_0)\) for the reference
 departure and \(d=P(\widehat{\vect u}-\vect u_0)\) for the estimate.
-The inner product uses the space--time quadrature in
-Appendix~\ref{app:field-diagnostics}. With nonzero denominators,
+All inner products and norms below use the same weights. With nonzero denominators,
 \begin{equation}\label{eq:skill}
  S_P=1-\frac{\|d-a\|^2}{\|a\|^2},\qquad
  R_P=\frac{\|d\|^2}{\|a\|^2},\qquad
@@ -36,45 +35,20 @@ Appendix~\ref{app:field-diagnostics}. With nonzero denominators,
 \end{equation}
 The background has \(S_P=0\), exact recovery gives 1 and negative
 values quantify deterioration. When \(d\ne0\),
-\(S_P=2\sqrt{R_P}C_P-R_P\). For example, a reconstruction with the
-correct energy but zero alignment has \(S_P=-1\).
+\(S_P=2\sqrt{R_P}C_P-R_P\). 
 The normalised error spectrum is \(1-S_m\) for individual axial modes.
 This distinguishes recovery of structure from spectral amplitude
-\cite{ClarkDiLeoni2023,ZhouGrauer2026}.
+\citep{ClarkDiLeoni2023,ZhouGrauer2026}.
 
-We test the full vector, the axial component averaged over time and
-axial position, the vector after subtracting its instantaneous axial
-average, and the vector after subtracting its local time average.
-These last two tests overlap. We additionally resolve axial modes 1--3
-and 4--12. Their wavelengths span 3.33--10 and 0.83--2.50 mm in the
-periodic box, 2.67--8 and 0.67--2 mm in the channel. We compute scores
-before averaging over paired fits. The periodic reference has already
-been restricted to the fitted bandwidth. For CF217 and A6 we retain the full
-saved references and isolate the spatial projection error. This is
-a lower bound on the given grid. A continuum discretisation error
-would require paired, finer-grid simulations. In A6 the obstacle
-correction gives the background nonzero axial modes. We therefore
-distinguish the ratio of total modal energies from \(R_P\), which
-uses departures from that background.
+We apply \(P\) to the full vector, the mean axial profile, the vector after subtracting the instantaneous axial mean at each \(x\), or the vector after subtracting its local time mean. We also resolve successive axial modes. Scores are calculated before averaging over fits.
 
-\subsection{Particle prediction and independence}
-We optimise on fitting identities \(I\), choose iterates on \(V\), and
-score other identities \(H\). A particle contributes equal total weight
-within a class. In the cylinder simulation validation instead selects an
-initialisation and duration for a refit on all eligible particles,
-evaluated against independent field truth. Table~\ref{tab:splits} details
-the partitions. Historical scores and reference fields had already been
-inspected during method development. These retrospective comparisons
-cannot serve as a blind confirmation of the final design.
+For each component let \(\Pi_f\) be the weighted orthogonal projector onto the fitted spatial basis and \(\vect u_f^\dagger=\vect u_{f,0}+\Pi_f(\vect u_f^*-\vect u_{f,0})\) the optimum at each saved time. Orthogonality gives
+\begin{equation}
+ \underbrace{\|\widehat{\vect u}_f-\vect u_f^*\|_W^2}_{\text{total error}}
+    =\underbrace{\|\vect u_f^\dagger-\vect u_f^*\|_W^2}_{\text{spatial truncation}}
+     +\underbrace{\|\widehat{\vect u}_f-\vect u_f^\dagger\|_W^2}_{\text{error in retained modes}} .
+ \label{eq:projectionerror}
+\end{equation}
+The spatial term bounds the attainable error on this grid. The retained term includes the effects of sampling, model discrepancy, regularisation and optimisation. Neither term measures the continuum error of the reference solver.
 
-For each held-out endpoint, the background and fitted fields drive the
-same observation law. Persistence repeats the preceding measured
-displacement at the native frame interval. The field fit uses other
-tracks throughout the window, including later times. This is conditional
-prediction with a known track history. It does not test forecasting a
-future flow. To compare RMS errors we resample whole held-out identities
-within each class 10\,000 times, pairing both predictions and all seeds.
-We take each root before averaging over fits and report the 2.5th and
-97.5th percentiles of the paired differences. These pointwise intervals
-condition on the fitted fields, selected window and supplied classes.
-They exclude between-flow variability and have no multiplicity adjustment.
+For experimental tracks, field truth is unavailable. We compare the predicted and observed displacements of held-out particles using identical histories under the fitted fields, the prescribed flow and constant particle velocity. These comparisons condition on other tracks throughout the window (appendix~\ref{app:camera-protocol}).

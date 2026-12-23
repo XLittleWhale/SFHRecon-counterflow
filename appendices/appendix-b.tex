@@ -2,13 +2,6 @@
 \section{Two-fluid inversion and calibration of the momentum residual}
 \label{app:discretization}
 
-The modal basis sets the finest spatial structures the inversion can
-represent. A second choice sets the tolerance on their evolution.
-We obtain this tolerance by projecting reference velocities onto the
-basis and measuring their departures from the resolved momentum
-equations. The periodic calibration, its transfer to the straight
-channel, and the separate cylinder calibration are given below.
-
 \subsection{Spatial modes and their time dependence}\label{app:basis}
 
 In the periodic square, let \(\vect k=2\pi(m_x,m_y)/W\), with
@@ -91,7 +84,7 @@ The kinematic pressures \(\pi_f\) enforce incompressibility and the
 uniform streamwise drives \(\vect g_f\) maintain the prescribed mean
 fluxes. In the periodic square and straight channel, the positive equilibrium of
 Vinen's production--decay balance at mean slip speed \(U_{ns}\) sets the vortex-line density
-\cite{Vinen1957},
+\citep{Vinen1957},
 \begin{equation}
  0=\alpha_v U_{ns}L_0^{3/2}-\beta_v L_0^2,\qquad
  L_0=(\alpha_v U_{ns}/\beta_v)^2,\qquad
@@ -102,13 +95,13 @@ At \(2\,\mathrm K\) the production and decay coefficients are
 \(\alpha_v=0.17150\) and \(\beta_v=6.5085\times10^{-8}\,\mathrm{m^2\,s^{-1}}\).
 These values come from the property fits used in the simulator.
 \evidencegap{The original fit tables and uncertainties are unavailable
-in the present archive.} At the CF217 bulk relative speed
+for these coefficients.} At the straight-channel bulk relative speed
 \(U_{ns}=1.665\,\mathrm{cm\,s^{-1}}\) the zero-intercept model gives
 \(1.92\times10^9\,\mathrm{m^{-2}}\). As an external scale check,
 the relation \(L=[\gamma(U_{ns}-v_0)]^2\) with
 \(\gamma=277.6\,\mathrm{s\,cm^{-2}}\) and
 \(v_0=-0.160\,\mathrm{cm\,s^{-1}}\) from a separate apparatus
-\cite{MastracciGuo2019} gives \(2.57\times10^9\,\mathrm{m^{-2}}\)
+\citep{MastracciGuo2019} gives \(2.57\times10^9\,\mathrm{m^{-2}}\)
 after conversion. Neither value is a measurement in this recording.
 The force exchanges equal and opposite momentum between the fluids and
 removes energy at rate \(\alpha\rho_s\kappa L_0|\vect u_n-\vect u_s|^2\)
@@ -155,11 +148,11 @@ Even a known two-fluid field has a finite residual after spatial
 projection and replacement of the local vortex density by \(L_0\).
 We estimate its scale first in the periodic Fourier basis, then in the
 wall basis. This calibration concerns increments of modal velocity.
-The endpoint noise in Appendix~\ref{app:endpoint} concerns particle
+The endpoint noise in appendix~\ref{app:endpoint} concerns particle
 displacement and is estimated separately.
 
 The periodic estimate uses 95 one-millisecond increments from each of
-the seven training speeds in Appendix~\ref{app:prob-training}. Each
+the seven training speeds in appendix~\ref{app:training}. Each
 increment is the difference between the projected reference state and
 a one-step prediction from the preceding reference state under the
 periodic calibration model. The periodic zero-lag covariance
@@ -204,9 +197,9 @@ at camera times as well as the error of the resolved dynamics.
 With 32 calibration intervals and 325 coefficients per fluid, we
 retain the directions of the transferred metric and estimate only
 their scales. For each fluid separately we form an orthonormal eigenbasis \(e_i\)
-of \(C_0\) with eigenvalues \(s_i^2\). The calibrated RMS scale
+of \(C_0\) with eigenvalues \(s_i^2\). The calibrated r.m.s. scale
 uses the larger of the transferred and measured directional scales, with
-a common lower bound proportional to the root-mean-square (RMS)
+a common lower bound proportional to the r.m.s.
 discrepancy per coefficient,
 \begin{equation}
  s_i^{\rm cal}=\max\!\left(s_i,\
@@ -216,12 +209,12 @@ discrepancy per coefficient,
 \end{equation}
 Here \(r_j^*\) contains the 325 coefficients for one fluid, and the average
 uses the first 32 native intervals. The remaining 17 intervals check
-the standardised residuals within the same realisation. The RMS is
+the standardised residuals within the same realisation. The r.m.s. is
 taken about zero. The squared time mean accounts for approximately
 \(95\%\) of normal-fluid and \(67\%\) of superfluid calibration residual
 energy. The resulting scales include persistent errors in the momentum
 balance, as required for a penalty centred on zero residual. On the
-subsequent 17 intervals the zero-lag RMS of the directionally
+subsequent 17 intervals the zero-lag r.m.s. of the directionally
 standardised residuals is 1.03 for the normal fluid and 0.70 for the
 superfluid.
 
@@ -235,7 +228,7 @@ The quadratic form used in \eqref{eq:mom-loss} is then
 \]
 The map \(R\) rescales each spatial residual before temporal
 whitening. Consequently \(\mathsf B_{\rm res}\) measures tolerated
-model discrepancy, including bias. In the covariance-scaled control in Appendix~\ref{app:protocol},
+model discrepancy, including bias. In the covariance-scaled control in appendix~\ref{app:protocol},
 \(C_0^{1/2}\) also multiplies the network output after division by
 the mode scales. The calibrated reconstruction uses the output map
 in \eqref{eq:neuralfield}.
@@ -251,7 +244,7 @@ and their weights in \eqref{eq:mom-loss} are
 These are the left, midpoint and right samples of the \(M\) steps.
 Each stack is whitened before Simpson averaging so that the normal-fluid
 quadratic form includes correlations between different steps.
-The periodic, CF217 simulation and straight-channel camera windows use
+The periodic simulation, channel simulation and channel recording use
 \(M=95,267,100\), respectively.
 
 For the periodic and straight-channel fits the empirical loss weights and the high-mode
@@ -274,11 +267,10 @@ and 20 for validation and held-out scoring. Starting from the prescribed
 background, we score the validation particles every ten updates. A new
 iterate is selected if it improves the balanced score by more than
 \(10^{-6}\) and each class score stays within \(0.01\) of its background
-score or improves on it. Appendix~\ref{app:protocol} gives the selected
-updates.
+score or improves on it. 
 
 \subsection{Momentum calibration for the cylinder}\label{app:cyl-b}
-The A6 velocity representation uses 153 divergence-free modes per
+The cylinder velocity representation uses 153 divergence-free modes per
 fluid, with transverse and axial orders up to eight. The background
 and the modes impose no penetration at the cylinder and sidewalls for
 both fluids and zero tangential velocity there for normal fluid. Each
@@ -295,8 +287,8 @@ For calibration we projected each of the 50 source velocity fields
 onto the modes by weighted least squares at the fluid quadrature nodes.
 Consecutive coefficient vectors gave a finite-difference tendency and
 a midpoint state at each of 49 native intervals. The first 32 residuals
-set a separate RMS scale for each mode, with a floor equal to one tenth
-of the fluid's overall RMS. We took spatial directions as independent.
+set a separate r.m.s. scale for each mode, with a floor equal to one tenth
+of the fluid's overall r.m.s.. We took spatial directions as independent.
 Within modal orders 0--4 and 5--8 we fitted the temporal correlation
 \[
  K_f(\tau)=(1-\eta_f)\exp[-\tau^2/(2\tau_f^2)]
@@ -304,11 +296,23 @@ Within modal orders 0--4 and 5--8 we fitted the temporal correlation
 \]
 Both bands selected \((\tau_n,\eta_n)=(5\,\mathrm{ms},0.03)\) for
 normal fluid and \((\tau_s,\eta_s)=(1\,\mathrm{ms},0.60)\) for
-superfluid. On the remaining 17 intervals the whitened RMS was
+superfluid. On the remaining 17 intervals the whitened r.m.s. was
 0.702 and 0.994, respectively. All cylinder inversions use this
 same covariance with an outer momentum-loss weight of 0.3. During
 field fitting we added an isotropic displacement variance
 \((0.12\,U\Delta t)^2\) to each Gaussian component. Validation and
 held-out scores use the original observation density.
+
+To make the cylinder normalisation explicit, let \(q_{f,i}\) denote the dimensionless amplitudes, \(h_i\) the larger of the two modal orders and \(\vect b_f\) the vector of perturbation amplitudes. Let \(G_{v,f},G_{\nabla,f}\) be the Gram matrices of the modes and their gradients under normalised fluid quadrature, with speed scaled by \(U\) and length by \(W\). Denote by \(z\) the array of weak residuals divided by their calibrated scales and whitened in time within each band. The normal viscous term is integrated by parts. For particle-weighted mean negative log likelihood \(\mathcal L_{\rm cyl}\) the objective is
+\begin{equation}
+\begin{aligned}
+ \mathcal J_{\rm cyl}={}&\mathcal L_{\rm cyl}
+  +0.3\langle z^2\rangle
+  +0.15\langle (1+h_i^2)q_{f,i}^2\rangle_{t,f,i}\\
+ &+\left\langle\vect b_f^{\mathsf T}
+ (0.5G_{v,f}+0.002G_{\nabla,f})\vect b_f\right\rangle_{t,f}.
+\end{aligned}
+\end{equation}
+The residual mean runs over all sampled times, modes and both fluids. The last two terms penalise large modal amplitudes and spatial gradients. These empirical weights apply to this obstacle basis only.
 
 

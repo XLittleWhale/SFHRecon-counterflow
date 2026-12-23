@@ -1,171 +1,59 @@
 % !TeX root = ../main.tex
-\subsection{Do the two particle populations sample different counterflows?}\label{sec:joint-statistics}
-The channel provides three velocities for each held-out displacement.
-The camera or simulator gives the particle secant velocity
-\(\vect v_{p,j}=(\vect X_{p,j+1}-\vect X_{p,j})/\Delta t\).
-For each fluid we sample the fitted field at the two observed endpoints
-and average the samples,
+\subsection{Joint Eulerian and Lagrangian statistics}\label{sec:joint-statistics}
+We quantify preferential sampling by evaluating both fields along the same held-out particle trajectories. Each observed displacement gives a secant velocity \(\vect v_{p,j}=(\vect x_{p,j+1}-\vect x_{p,j})/\Delta t\), with \(\Delta t\) the frame interval. We average the fluid velocities at its endpoints,
 \begin{equation}
  \vect U_{f,pj}=\tfrac12\left[
- \widehat{\vect u}_f(\vect X_{p,j},t_j)+
- \widehat{\vect u}_f(\vect X_{p,j+1},t_{j+1})\right],\qquad
+ \widehat{\vect u}_f(\vect x_{p,j},t_j)+
+ \widehat{\vect u}_f(\vect x_{p,j+1},t_{j+1})\right],\qquad
  \vect W_{pj}=\vect U_{n,pj}-\vect U_{s,pj}.
  \label{eq:path-sample}
 \end{equation}
-The same operation on the simulated reference tests the estimate at
-exactly the locations visited. This retrospective calculation uses
-the observed endpoint after prediction. It approximates the velocity
-along an inertial particle path, which need not follow a material
-trajectory of either fluid.
-
-Let \(D(b)=\langle b\rangle_{H,\mathrm{free}}-
-\langle b\rangle_{H,\mathrm{captured}}\) use the equal-particle means
-of Appendix~\ref{app:protocol}. For the axial component,
+This retrospective sample follows the particle even when it slips relative to both fluids. For a scalar \(b\), define the free-minus-captured contrast \(D(b)=\langle b\rangle_{H,F}-\langle b\rangle_{H,C}\), weighting particles equally within each class. Then
 \begin{equation}
  D(v_{p,y})=D(U_{n,y})+D(v_{p,y}-U_{n,y}),\qquad
  D(W_y)=D(U_{n,y})-D(U_{s,y}).
  \label{eq:path-contrast}
 \end{equation}
-The first equality separates a difference in sampled normal-fluid
-velocity from a difference in motion relative to that fluid.
-The second tests whether the groups sample different local counterflow.
-We can evaluate it even when neither population is a faithful tracer.
+The first identity separates sampling of the normal flow from slip. The second isolates the part of the sampling difference that survives subtraction of the superfluid velocity. We resample complete particle identities jointly across classes to obtain conditional intervals (appendix~\ref{app:path-statistics}).
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{track_contrasts.pdf}
-\caption{Velocities sampled along held-out paths. Above, each class
-contributes its measured particle velocity and the two fitted velocities
-at the same endpoints. Below, free minus captured contrasts include the
-sampled counterflow and its prescribed background. Diamonds use the
-simulation reference on the same paths. Bars show 95\% intervals from
-resampling whole identities across both classes, conditional on the
-fields (Appendix~\ref{app:path-statistics}).}
+\includegraphics[width=\linewidth]{channel_sampling.pdf}
+\caption{Axial velocities on held-out paths in the simulation and in the two channel windows. Upper panels show the measured particle velocities and sampled component velocities by class. Lower panels give free-minus-captured contrasts, including the sampled relative velocity and its background. Diamonds use the simulation reference on the same paths. Bars show conditional \(95\%\) intervals from particle resampling.}
 \label{fig:track-contrasts}
 \end{figure}
 
-In the CF217 simulation the free particles move faster along the channel
-by \(6.75\,\mathrm{mm\,s^{-1}}\), yet the captured particles sample
-the stronger counterflow (Figure~\ref{fig:track-contrasts}).
-The reference gives \(15.83\) on free paths and
-\(17.31\,\mathrm{mm\,s^{-1}}\) on captured paths. Normal-fluid motion
-is faster on free paths by \(0.81\,\mathrm{mm\,s^{-1}}\), but the
-superfluid velocity there is also more positive by
-\(2.30\,\mathrm{mm\,s^{-1}}\). The stronger return flow on captured
-paths therefore controls the sign of the contrast. Replacing the
-reference by its time-averaged axial profile at the same transverse
-positions gives almost the same contrast (\(-1.51\) versus
-\(-1.48\,\mathrm{mm\,s^{-1}}\)). In this realisation the distribution
-of particle positions across the mean profiles accounts for most of
-the difference.
+In the simulation the free particles travel \(6.75\,\mathrm{mm\,s^{-1}}\) faster along the channel, yet sample weaker counterflow (figure~\ref{fig:track-contrasts}). The reference mean is 15.83 on free paths and \(17.31\,\mathrm{mm\,s^{-1}}\) on captured paths. The sampled normal velocity is \(0.81\,\mathrm{mm\,s^{-1}}\) higher on free paths, while the superfluid velocity is \(2.30\,\mathrm{mm\,s^{-1}}\) more positive. The stronger return flow on captured paths therefore determines the sign of the contrast. Substituting the mean profiles at the same transverse coordinates gives nearly the same contrast as the full reference, \(-1.51\) compared with \(-1.48\,\mathrm{mm\,s^{-1}}\). Restricting both classes to the 67 particles observed in both states reduces the latter contrast to \(-0.13\,\mathrm{mm\,s^{-1}}\). Most of the population difference in this simulation arises from the distribution of paths across the channel.
 
-On these same paths the background gives the opposite sign, \(+0.99\,\mathrm{mm\,s^{-1}}\). The inversion gives
-\(-0.51\,\mathrm{mm\,s^{-1}}\). It recovers the sampled normal-fluid
-contrast closely (\(0.84\)) but underestimates the superfluid contrast
-(\(1.36\,\mathrm{mm\,s^{-1}}\)). This comparison identifies which of
-the two fields limits the inference. It also shows why an apparently
-small difference in reconstructed counterflow can conceal a larger
-physical one.
+The imposed background gives the opposite sign, \(+0.99\,\mathrm{mm\,s^{-1}}\). The reconstructed contrast of \(-0.51\,\mathrm{mm\,s^{-1}}\) has the correct sign but underestimates the magnitude. The fitted value of \(D(U_{n,y})\) is \(0.84\,\mathrm{mm\,s^{-1}}\), close to the reference, whereas \(D(U_{s,y})\) reaches only \(1.36\,\mathrm{mm\,s^{-1}}\). This attenuation must be taken into account when comparing the experimental populations.
 
-The population comparison and a within-particle comparison answer
-different questions. Restricting both classes to the 67 simulated
-identities observed in both states reduces the reference contrast
-from \(-1.48\) to \(-0.13\,\mathrm{mm\,s^{-1}}\)
-(95\% interval \([-0.56,0.23]\)). The particle velocity contrast
-remains \(5.36\,\mathrm{mm\,s^{-1}}\). Much of the original difference
-in sampled counterflow thus depends on which particles enter each
-population. It would be misleading to interpret it as a change in local
-counterflow caused by capture.
+At \(1.85\)--\(1.95\,\mathrm s\) the free and captured particles move at mean axial velocities of 7.62 and \(2.05\,\mathrm{mm\,s^{-1}}\). Of the \(5.57\,\mathrm{mm\,s^{-1}}\) difference, \(0.34\,\mathrm{mm\,s^{-1}}\) comes from the sampled normal velocity and \(5.23\,\mathrm{mm\,s^{-1}}\) from motion relative to that fluid. The captured particles move in the positive direction even though the mean fitted superfluid velocity along their paths is \(-9.14\,\mathrm{mm\,s^{-1}}\). The groups sample counterflows of 16.84 and \(16.76\,\mathrm{mm\,s^{-1}}\), giving \(D(W_y)=0.08\,\mathrm{mm\,s^{-1}}\) with a conditional \(95\%\) interval of \([-0.31,0.48]\,\mathrm{mm\,s^{-1}}\).
 
-In the original CF217 window the mean particle velocities are 7.62 and
-\(2.05\,\mathrm{mm\,s^{-1}}\) for the free and captured classes.
-Their difference of \(5.57\,\mathrm{mm\,s^{-1}}\) comprises only
-\(0.34\,\mathrm{mm\,s^{-1}}\) of fitted normal-fluid contrast and
-\(5.23\,\mathrm{mm\,s^{-1}}\) of contrast in motion relative to that
-fluid. In particular, the captured class moves on average in the positive
-direction where the fitted mean superfluid velocity along those paths
-is \(-9.14\,\mathrm{mm\,s^{-1}}\). Using that class as a direct proxy
-for the superfluid would reverse the sign in this comparison.
+At \(1.45\)--\(1.55\,\mathrm s\) the particle contrast is \(6.24\,\mathrm{mm\,s^{-1}}\), while \(D(W_y)=0.162\,\mathrm{mm\,s^{-1}}\) with interval \([0.005,0.321]\,\mathrm{mm\,s^{-1}}\). Restricting the latter estimate to the 17 identities in both classes gives \(0.101\) with interval \([-0.033,0.236]\,\mathrm{mm\,s^{-1}}\). \explore{Both windows associate a large separation in particle speeds with a much smaller difference in the inferred counterflow. The magnitude of preferential sampling remains sensitive to the population and to errors in the superfluid field.}
 
-The two classes sample estimated counterflows of 16.84 and
-\(16.76\,\mathrm{mm\,s^{-1}}\). The contrast is \(0.08\), with a
-conditional 95\% interval of \([-0.31,0.48]\,\mathrm{mm\,s^{-1}}\).
-The lower-flux estimate is \(0.28\) with interval
-\([-0.61,1.16]\,\mathrm{mm\,s^{-1}}\) and changes sign across fits.
-Both original windows therefore leave the counterflow contrast
-unresolved. Among the 17 higher-flux identities observed in both
-classes, \(D(v_{p,y})\) remains \(4.96\,\mathrm{mm\,s^{-1}}\), while
-\(D(W_y)\) is \(0.03\,\mathrm{mm\,s^{-1}}\). The simulation cautions
-against interpreting small estimates as equal sampling. The labels themselves may use particle motion, so these
-comparisons describe the supplied populations and cannot isolate a
-causal effect of vortex attachment.
-
-In the second CF217 window \(D(v_{p,y})=6.24\,\mathrm{mm\,s^{-1}}\)
-and \(D(W_y)=0.162\,\mathrm{mm\,s^{-1}}\). The conditional interval
-for the latter, \([0.005,0.321]\), lies just above zero.
-Restricting the comparison to the 17 identities observed in both
-states yields \(0.101\) with interval
-\([-0.033,0.236]\,\mathrm{mm\,s^{-1}}\).
-\explore{A small positive contrast is possible in the second window.
-The evidence for it depends on the population being compared and
-does not include uncertainty in the fields or labels.}
-
-\subsection{How unsteady is the particle motion?}
-The positions also retain a purely Lagrangian statistic. For a lag
-of \(\ell\) frame intervals we compute
-\[
- S_{2,p}^{c}(\ell\Delta t)=
- \left\langle|\vect v_{p,j}-\vect v_{p,j-\ell}|^2
- \right\rangle_{H,c}.
-\]
-At one frame the square root is exactly the persistence endpoint RMS
-error divided by \(\Delta t\). This links the prediction control to
-the variation in measured particle velocity. Table~\ref{tab:increments}
-extends the calculation to two and three frames.
+\subsection{Lagrangian velocity increments}
+The measured particle motion also distinguishes the directions of mean transport and short-time variability. For direction \(i=x,y\) let \(\delta v_i=v_{p,j,i}-v_{p,j-1,i}\). The one-frame second moment \(S_{2,i}^c=\langle(\delta v_i)^2\rangle_{H,c}\) uses successive secants from the same trajectory. Multiplying \((S_{2,x}^c+S_{2,y}^c)^{1/2}\) by \(\Delta t\) gives the r.m.s. endpoint error of constant-velocity prediction. In both windows of the channel recording the excess second moment of the captured population is concentrated in the transverse component (table~\ref{tab:increments}). The axial intervals include zero despite the difference in mean axial speeds.
 
 \begin{table}[tbp]
 \centering\small
-\caption{RMS velocity increments of held-out particles in
-\(\mathrm{mm\,s^{-1}}\), with the contributing identity count in
-parentheses. Each velocity is a frame-to-frame secant. The contributing
-population changes with lag.}
-\label{tab:increments}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llrrrr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Window & Class & \(\Delta t\) (ms) & One frame & Two frames & Three frames\\
+Sample & Transverse & Axial\\
 \midrule
-CF217 simulation & Free &5.56&5.59 (67)&5.86 (34)&7.08 (17)\\
- &Captured&5.56&2.52 (103)&2.87 (103)&3.09 (103)\\
-CF113 camera & Free &11.11&0.98 (18)&0.89 (17)&1.14 (12)\\
- &Captured&11.11&2.09 (19)&3.23 (16)&3.32 (11)\\
-CF217 camera & Free &5.56&1.79 (38)&2.26 (29)&2.30 (15)\\
- &Captured&5.56&2.64 (37)&2.44 (17)&2.90 (11)\\
+Simulation & \(-17.22\;[-22.98,-11.99]\) & \(-7.73\;[-10.02,-5.60]\)\\
+Unchanged state & \(-1.77\;[-4.58,0.13]\) & \(-0.34\;[-1.43,0.48]\)\\
+\(1.85\)--\(1.95\,\mathrm s\) & \(3.88\;[1.41,7.87]\) & \(-0.13\;[-1.40,1.26]\)\\
+\(1.45\)--\(1.55\,\mathrm s\) & \(3.54\;[1.81,5.62]\) & \(-0.10\;[-2.66,3.51]\)\\
 \bottomrule
 \end{tabular}
+\caption{Excess mean-square increment \(S_{2,i}^C-S_{2,i}^F=-D((\delta v_i)^2)\) at \(5.56\,\mathrm{ms}\) in \(\mathrm{mm^2\,s^{-2}}\), with \(95\%\) particle intervals. The second row restricts the simulation to unchanged attachment states and, during capture, the same vortex over both displacements.}
+\label{tab:increments}
 \end{table}
 
-At the higher camera flux, the captured class has larger one-frame
-increments. The transverse contributions to \(S_{2,p}\) are 4.59 for
-captured and \(0.71\,\mathrm{mm^2\,s^{-2}}\) for free tracks, whereas
-the axial contributions are 2.35 and \(2.48\,\mathrm{mm^2\,s^{-2}}\).
-Thus the excess in this window is transverse even though the two
-classes differ strongly in mean axial velocity. Localization errors
-enter two successive secants and the class labels are proxies. The
-recording alone cannot assign the excess to a particular force.
+The simulated ordering is reversed. The preceding displacement in the simulation can include a state transition. Restricting it to an unchanged state reduces the transverse difference by an order of magnitude and leaves only 77 free pairs from 39 particles, compared with 3439 captured pairs from 103 particles. In the recording, localisation errors enter successive secants through their common position and the supplied classification may itself depend on motion. The transverse excess is a property of the classified tracks. Its attribution to a particular vortex force would require independent state and localisation measurements.
 
-The simulation gives the reverse ordering. Its scoring protocol
-allows a state change in the displacement preceding a scored interval.
-Requiring the state and, during capture, the vortex identifier to
-remain unchanged over both displacements reduces the simulated one-frame
-values from 5.59 to 1.83 for free particles and from 2.52 to
-\(1.11\,\mathrm{mm\,s^{-1}}\) for captured particles. This sensitivity
-to the track selection limits comparisons of particle dynamics between
-simulation and experiment.
-
-\subsection{What cancels when the two velocities are subtracted?}
-A second use of the inversion is to compare the two fluids at the
-same spatial scale, including locations between tracks. Let \(E_n^y\)
+\subsection{Directional spectra and common motion}
+The common Eulerian grid gives access to the relative phase of the two velocity fields at each wavelength. Let \(E_n^y\)
 and \(E_s^y\) be the axial spectra of the two vector fields and let
 \(E_w^y\) be the spectrum of their difference. The real cross spectrum
 \(E_{ns}^y\) replaces the squared Fourier amplitude in
@@ -187,68 +75,37 @@ does not measure an energy transfer rate.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{counterflow_spectra.pdf}
-\caption{Axial spectra of the two velocities and their difference
-(above), and the normalised cross term in each mode (below). Solid
-curves average three fits and shading spans their range. Dashed curves
-use the CF217 grid reference. The shaded vertical strip marks the
-five modes used for the descriptive slopes in Table~\ref{tab:joint-spectra}.
-The abscissa is logarithmic.}
+\includegraphics[width=\linewidth]{channel_spectra.pdf}
+\caption{Directional velocity spectra along the channel (upper panels) and normalised cross term at each positive mode (lower panels). Columns compare the simulation and the two experimental windows. Solid curves and shading give the mean and range over three fits. Dashed curves denote the simulation reference. The highlighted band contains modes 2--6.}
 \label{fig:joint-spectra}
 \end{figure}
 
+In the channel simulation the two components share most of their low-mode fluctuations (figure~\ref{fig:joint-spectra}). Their subtraction removes \(90\%\) of the summed spectral energy in modes 1--3, compared with \(88\%\) in the fit (table~\ref{tab:joint-spectra}). Relative-velocity skill is nevertheless negative in this band. Agreement in the integrated cross term places little constraint on the spatial position of the small residual.
+
 \begin{table}[tbp]
 \centering\small
-\caption{Cancellation by axial band and slopes of \(\log E^y\) against
-\(\log k\). Channel slopes use \(10\)--\(50\,\mathrm{cm^{-1}}\)
-(modes 2--6). Periodic cases have different wavelengths and are
-included for the mode-band comparison only. Each fitted entry averages
-the three separately calculated statistics.}
-\label{tab:joint-spectra}
-\begin{tabular}{@{}llrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Case & Field & \(A_{1:3}\) & \(A_{4:12}\) & \(p_n\) & \(p_s\) & \(p_w\)\\
+Channel field & \(A_{1:3}\) & \(A_{4:12}\) & \(p_n\) & \(p_s\) & \(p_w\)\\
 \midrule
-Periodic 1.5 & Reference &.575&.176&--&--&--\\
- & Fitted &.642&.176&--&--&--\\
-Periodic 4.0 & Reference &.910&.437&--&--&--\\
- & Fitted &.916&.542&--&--&--\\
-CF217 simulation & Reference &.898&.538&$-1.85$&$-1.68$&$-0.81$\\
- & Fitted &.884&.648&$-2.88$&$-2.88$&$-2.22$\\
-CF113 transfer & Fitted &.248&.342&$-2.93$&$-3.67$&$-3.24$\\
-CF217 (333) & Fitted &.887&.732&$-3.01$&$-2.98$&$-1.67$\\
+Simulation reference &.898&.538&\(-1.85\)&\(-1.68\)&\(-0.81\)\\
+Simulation fit &.884&.648&\(-2.88\)&\(-2.88\)&\(-2.22\)\\
+\(1.85\)--\(1.95\,\mathrm s\) &.887&.732&\(-3.01\)&\(-2.98\)&\(-1.67\)\\
+\(1.45\)--\(1.55\,\mathrm s\) &.913&.798&\(-3.08\)&\(-2.88\)&\(-1.65\)\\
 \bottomrule
 \end{tabular}
+\caption{Cancellation \(A_B\) and descriptive slopes \(p_f\) of \(\log E_f^y\) against \(\log k\) over \(10\)--\(50\,\mathrm{cm^{-1}}\) (modes 2--6). We calculate the statistics for each fit before averaging.}
+\label{tab:joint-spectra}
 \end{table}
 
-In the simulated channel about 90\% of the sum of the two low-mode
-spectral energies cancels on subtraction. The fitted value is 88\%
-(Table~\ref{tab:joint-spectra}). Yet the relative velocity has negative
-skill in this band (Table~\ref{tab:skill}). Both fitted fields can
-share a spatial pattern while the small residual between them is
-misplaced. Agreement in a band average can therefore coexist with
-large local errors.
-
-\explore{The CF217 recording illustrates why one would want both spectra and
-their cross term. Over modes 2--6 the two fitted component spectra
-have slopes close to \(-3\), while their difference has slope
-\(-1.67\). The cross term cancels a larger fraction of the component
-energy at the lower end of the band (Figure~\ref{fig:joint-spectra}).
-Consequently the relative-velocity spectrum falls more slowly.} This
-is a property of the fitted fields. The apparent proximity to
-\(-5/3\) is sensitive to the endpoints of the fit, and the same inversion
-changes the simulated relative-velocity slope from \(-0.81\) to
-\(-2.22\). The second window gives slopes of \(-3.08,-2.88,-1.65\)
-for \(n,s,w\). Its relative slope shifts to \(-1.31\) for modes 2--5
-and \(-2.54\) for modes 3--6. Five modes cannot establish an
-inertial range or a cascade.
+\explore{In both experimental windows the common motion removes a greater fraction of the component energy at long wavelengths. The relative-velocity spectrum consequently decays more slowly over modes 2--6 than either component spectrum.} The relative slope in the earlier window shifts from \(-1.31\) over modes 2--5 to \(-2.54\) over modes 3--6. More importantly, the inversion steepens the simulated relative spectrum from \(-0.81\) to \(-2.22\) over the original band. The proximity of the experimental slopes to \(-5/3\) therefore provides no independent evidence of a cascade.
 
 For a nearby experimental comparison, molecular tagging at
 \(2.00\,\mathrm K\) and \(233\,\mathrm{mW\,cm^{-2}}\) gave a
 normal speed of \(8.6\,\mathrm{mm\,s^{-1}}\) and slopes near
-\(-1.7\) and \(-3.0\) in two ranges \cite{Bao2018}.
+\(-1.7\) and \(-3.0\) in two ranges \citep{Bao2018}.
 That measurement resolves the axial component across the channel.
 Here the transform runs along the channel and includes both in-plane
 components. Counterflow can decorrelate the two fluids differently
-with direction \cite{Biferale2019,Lvov2022Anisotropy}. Equality
+with direction \citep{Biferale2019,Lvov2022Anisotropy}. Equality
 of exponents would therefore be a weak test even at identical flux.

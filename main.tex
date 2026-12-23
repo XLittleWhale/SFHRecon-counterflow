@@ -1,8 +1,7 @@
-% !TeX program = pdflatex
+% !TeX program = xelatex
 % !TeX encoding = UTF-8
-\documentclass[11pt,reqno]{amsart}
+\documentclass[11pt]{article}
 
-% For Chinese additions, enable ctex below and compile with XeLaTeX.
 \newif\ifchinese
 \chinesefalse
 \input{config/preamble}
@@ -11,8 +10,8 @@
 \input{frontmatter/metadata}
 
 \begin{document}
-\input{frontmatter/abstract}
 \maketitle
+\input{frontmatter/abstract}
 \evidencekey
 
 \input{sections/01-introduction}
@@ -35,7 +34,7 @@
 \input{appendices/appendix-d}
 
 \input{frontmatter/declarations}
-\bibliographystyle{unsrt}
+\bibliographystyle{jfm}
 \bibliography{references}
 \end{document}
 

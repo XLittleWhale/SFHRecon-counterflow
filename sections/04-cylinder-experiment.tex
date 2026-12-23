@@ -1,18 +1,11 @@
 % !TeX root = ../main.tex
-\subsection{Which features of the cylinder flow depend on attachment?}
-Particle visualisation has revealed flow around obstacles in helium II
-\cite{ZhangVanSciver2005,ChagovetsVanSciver2013,Duda2014}. Excimer
-imaging can isolate the normal response \cite{Wen2023}. The additional
-quantity here is a local relative velocity averaged over the same
-observation times as the two inferred components. A6 supplies only
-unresolved \(\mathrm{g3}\) trajectories. We compare the same five
-assignments as in the simulation, excluding the recorded-state control
-which is unavailable experimentally.
+\subsection{Counterflow past a circular cylinder}
+Particle visualisation has resolved large-scale flow patterns around obstacles in helium~II \citep{ZhangVanSciver2005,ChagovetsVanSciver2013,Duda2014}, and excimer imaging can isolate the normal-fluid response \citep{Wen2023}. Here the joint reconstruction also estimates local counterflow under each of the five attachment assignments tested in simulation. The normal fluid passes faster along the flanks than in the axial sectors for all five assignments. For example, under capture the mean \(u_{n,y}\) is 41.67 on the flanks and \(19.55\,\mathrm{mm\,s^{-1}}\) in the axial sectors. The inferred direction of superfluid motion is much more sensitive to the assumed particle dynamics (figure~\ref{fig:cyl-exp-g3}).
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=.89\linewidth]{cyl_a6_camera_maps.pdf}
-\caption{A6 recording, frames 44--49. Each map shows signed axial
+\caption{Cylinder recording over \(5\,\mathrm{ms}\). Each map shows signed axial
 velocity and streamlines of the six-frame mean. Rows show the
 prescribed flow and the two limiting assignments. The dashed circle
 at \(3R\) and diagonal lines in the right column define the flank
@@ -25,35 +18,35 @@ The mean axial superfluid velocity in the annulus changes from
 \(-53.29\,\mathrm{mm\,s^{-1}}\) under capture to \(+15.32\)
 for free particles. The normal velocity changes from 30.05 to 41.56.
 The associated axial counterflow falls from 83.34 to
-\(26.24\,\mathrm{mm\,s^{-1}}\) (Figure~\ref{fig:cyl-exp-g3}).
+\(26.24\,\mathrm{mm\,s^{-1}}\) (figure~\ref{fig:cyl-exp-g3}).
 For the all-captured fit the flank and axial-sector averages of
 \(w_y\) are 98.14 and \(69.97\,\mathrm{mm\,s^{-1}}\).
 Across the three mixed assignments these averages span 93.61--110.78
 and 57.04--69.44. The free assignment gives 43.41 and 10.72.
 \explore{The flank excess persists across assumptions, but is already
-present in the background (118.93 and 74.13). The quantities informed
-by the tracks are the amplitudes of the two flows and how they share
-this deflection.}
+present in the background (118.93 and 74.13). The tracks primarily constrain the magnitude of the deflection assigned to each fluid.}
 
-The all-captured field gives the lowest endpoint RMS error
+The all-captured field gives the lowest endpoint r.m.s. error
 (\(18.13\,\mu\mathrm m\)), followed by the mixed assignments and
-the all-free field (Table~\ref{tab:cyl-exp-g3}). The paired
+the all-free field (appendix~\ref{app:cyl-protocol}). The paired
 difference from the second mixed draw includes zero. Even the best
 field-based prediction exceeds persistence by \(4.06\,\mu\mathrm m\)
 (95\% interval 3.46--4.66), and only 7.1\% of its endpoints fall
 inside the nominal 90\% regions. These data cannot select a physical
 attachment fraction. The window spans \(5\,\mathrm{ms}\), about
 0.08 of the advection time \(2R/U\). Identifying a sustained wake
-topology as in coupled two-fluid simulations \cite{Hu2026Wake} would require
+topology as in coupled two-fluid simulations \citep{Hu2026Wake} would require
 longer records and an independent check of the particle states.
 
-\subsection{How much of the cylinder spectrum comes from the boundary?}
+\subsection{Boundary effects on the cylinder spectra}
+The obstacle correction introduces axial harmonics above the order of the underlying basis. We isolate their spatial origin by comparing spectra on all complete axial lines with those on lines farther than \(3R\) from the centre. Figure~\ref{fig:cyl-scales} gives the spectra on complete lines.
+
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{cyl_a6_scale_comparison.pdf}
-\caption{A6 axial velocity spectra of both in-plane vector fields and
-their difference. Top, the known-state inversion and reference in E4.
-Bottom, limiting assignments in E5 with the range of the three mixed
+\caption{Cylinder spectra along the axial direction of both in-plane vector fields and
+their difference. Top, the known-state inversion and reference in the simulation.
+Bottom, limiting assignments in the recording with the range of the three mixed
 assignments. Only full axial lines outside the disk enter the transform.
 The shaded region starts above order eight of the underlying basis.
 The obstacle correction itself produces higher modes.}
@@ -65,8 +58,7 @@ velocity has skill 0.576 for modes 1--8 even though its energy is
 reduces this skill to \(-0.254\). For modes 9--16 on the remaining
 lines the fitted energy falls below \(10^{-10}\,\mathrm{mm^2\,s^{-2}}\),
 whereas the reference retains \(0.359\,\mathrm{mm^2\,s^{-2}}\).
-This spatial test locates much of the apparent high-mode recovery
-at the obstacle (Figure~\ref{fig:cyl-scales}).
+The obstacle correction thus accounts for much of the high-mode content of the fit.
 
 \explore{In the camera fit with all particles captured, the
 relative-velocity slope changes from \(-1.10\) over

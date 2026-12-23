@@ -1,248 +1,49 @@
 % !TeX root = ../main.tex
-\section{Data, training and reproducibility}\label{app:training}
-\subsection{Which data enter each stage?}
-Training uses seven periodic speeds. In ascending order, the speeds in
-\(\mathrm{mm\,s^{-1}}\) are 0.5, 1, 2, 2.5, 3, 5 and 8.5. These runs
-use simulation seeds 3719, 2718, 2718, 2718, 5737, 2718 and 8764,
-respectively. The selection flow uses seed 7755 and the targets
-use 4728 and 6746. The initial coherent fraction is 0.02 at
-\(0.5,1,1.5,2,2.5,5\) and zero at \(3,4,6.5,8.5\).
-The steady checkpoints are identified by digest. Their individual
-spin-up times are incompletely recorded. The training runs contribute 306 particles each, 196\,988 intervals and 105\,888 eligible
-captured transitions. Each speed has one realisation. Several training
-speeds reuse a simulation seed. At \(6.5\,\mathrm{mm\,s^{-1}}\) identities
-with remainders 2--4 modulo five calibrate the displacement law and
-remainder 1 supplies 103 validation particles (9\,034 intervals).
-This flow was also used for earlier prior comparisons, model selection
-and learning-rate tuning. We compared \(10^{-4},3\times10^{-4},10^{-3}\)
-separately for each time representation over 30 updates with seed
-301030, using the mean objective before the last ten updates and
-discarding trial weights. Neither periodic target speed occurs in these
-training and calibration lists. Their prior use in development is
-described in Section~\ref{sec:validation}.
+\section{Data selection and training}\label{app:training}
+\subsection{Simulation and particle partitions}
+The seven periodic training speeds were \(0.5,1,2,2.5,3,5,8.5\,\mathrm{mm\,s^{-1}}\). Each supplied one flow and 306 training particles, yielding 196\,988 intervals and 105\,888 captured transitions in total. Several speeds share an initialisation. The initial coherent fraction was 0.02 at \(0.5,1,1.5,2,2.5,5\) and zero at \(3,4,6.5,8.5\,\mathrm{mm\,s^{-1}}\). The individual spin-up times of the developed periodic flows are incompletely known. The separate selection flow at \(6.5\,\mathrm{mm\,s^{-1}}\) supplied calibration particles and 103 validation particles (9034 intervals). Trials of \(10^{-4},3\times10^{-4},10^{-3}\) over 30 updates on this flow set the learning rates separately for each temporal representation.
+
+Table~\ref{tab:splits} gives the partitions. In the channel simulation the remainder of the identity modulo five assigns particles to observation training (2), fitting (3,4), validation (1) and testing (0). The periodic targets omit group 2. Channel adaptation reuses validation identities during field selection. The transverse and axial evaluation grids are \(40\times40\) in the periodic square, \(65\times32\) in the channel and \(705\times736\) in the cylinder simulation. The cylinder recording uses \(80\times84\) cells.
 
 \begin{table}[tbp]
 \centering\small
-\caption{Distinct identities / eligible intervals. Each row is one
-realisation or camera window. \(F\) supplies observation training.
-For A6 simulation the final refit uses \(I\cup V\). Dashes indicate no
-such role. Class counts can overlap in identity.}
-\label{tab:splits}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Case & \(F\) & \(I\) & \(V\) & \(H\)\\
+Case & \(O\) & \(I\) & \(V\) & \(H\)\\
 \midrule
 Periodic 1.5 & -- &204/19261&103/9723&103/9725\\
 Periodic 4.0 & -- &204/18724&103/9434&103/9438\\
-CF217 simulation &102/4070&204/8125&103/4049&103/4095\\
-CF113 camera &--&49/206&26/100&30/134\\
-CF217 (333) &--&103/419&58/253&58/224\\
-CF217 (261) &--&115/515&59/211&46/190\\
-A6 source &511/20961&--&--&--\\
-A6 target &--&409/16643&101/4156&--\\
-A6 camera &--&255/1021&121/489&143/585\\
+Channel simulation &102/4070&204/8125&103/4049&103/4095\\
+Lower flux &--&49/206&26/100&30/134\\
+Channel, \(1.85\,\mathrm s\) &--&103/419&58/253&58/224\\
+Channel, \(1.45\,\mathrm s\) &--&115/515&59/211&46/190\\
+Cylinder source &511/20961&--&--&--\\
+Cylinder target &--&409/16643&101/4156&--\\
+Cylinder camera &--&255/1021&121/489&143/585\\
 \bottomrule
 \end{tabular}
+\caption{Distinct identities / eligible intervals. Each row is one
+realisation or camera window. \(O\) supplies observation training.
+For the cylinder simulation the final refit uses \(I\cup V\). Dashes indicate no
+such role. Class counts can overlap in identity.}
+\label{tab:splits}
 \end{table}
 
-The periodic targets omit remainder 2 (102 identities each).
-In CF217 the observation stages start from the paired periodic models.
-The channel reference supplies labels, short-window field supervision
-and the residual calibration. The validation identities are reused
-during adaptation and field selection. We compare periodic fields on
-a \(40\times40\) matched grid, CF217 on \(65\times32\) saved nodes,
-and A6 on the native \(705\times736\) grid, in transverse by axial order.
-The A6 recording uses an independent, coarser evaluation grid.
+\subsection{Experimental trajectories}
+The planar tracking scales are \(12.65\,\mu\mathrm m\) per pixel in the straight channel and \(30\,\mu\mathrm m\) per pixel in the cylinder recording. We calculate velocities from coordinates and frame intervals. The supplied two-class channel labels identify putative captured and free segments. The classifier's temporal support, sheet thickness, particle-size distribution and independent localisation errors are unknown. The comparisons therefore condition on the supplied classes.
 
-\subsection{Camera data and class assumptions}
-We use the supplied version 3 two-class trajectory workbooks for CF113
-and CF217. The scales are \(12.65\,\mu\mathrm m\) per pixel for the
-channel and \(30\,\mu\mathrm m\) per pixel for A6. Pixel size alone
-does not determine localisation uncertainty. The records available
-for analysis do not establish independent localisation errors, the
-particle-size distribution, sheet thickness or whether the original
-classifier used future frames. In particular the simulated particle
-radius is a model input. We treat \(\mathrm{g1}\) as captured and
-\(\mathrm{g2}\) as free, conditional on these supplied labels.
+At 113 and \(217\,\mathrm{mW\,cm^{-2}}\), respectively, 3528 of 3979 and 6313 of 7051 identities change class. Splitting at gaps and class changes and requiring at least three frames leaves 9189 and 14\,259 segments. The original window selection maximises the minimum class count across identity groups before considering coverage. It includes held-out counts and pools remainders 2--4, although group 2 is omitted from the subsequent camera fit. For the alternative window we maximise the smaller class count in the fitting set alone, resolving ties by total class counts, interval count and then earliest start. The two windows have one held-out identity in common.
 
-Of 3\,979 and 7\,051 identities, respectively, 3\,528 and 6\,313
-have more than one class in the source files. Splitting at gaps or
-class changes excludes 7\,761 and 27\,214 segments shorter than three
-frames, leaving 9\,189 and 14\,259 before window selection. Matching
-positions in the alternative four-class workbooks gives different
-label strings for 23\,689 of 67\,557 and 43\,604 of 105\,187 rows.
-The vocabularies differ, so these counts cannot estimate misclassification.
-The window search prioritises the smallest available class-by-group
-particle count and then coverage, using counts from held-out particles
-without using their prediction errors. The original search pools
-remainders 2--4, although remainder 2 is discarded in the camera
-inversion. The two original windows start at frames 184 (CF113) and
-333 (CF217). For the additional CF217 window we maximise the smaller
-of the two class counts in fitting identities, breaking ties by their
-sum, interval count and then earliest start. We reproduced the original
-observation tensors to within \(6\times10^{-13}\) before applying
-this rule. In A6 the window uses fitting
-coverage and the first scored intervals can use two earlier displacements
-for history. Analysis of the unresolved \(\mathrm{g3}\) population is
-conditional on the five assignments in Appendix~\ref{app:cyl-protocol}.
+Fitting-particle coverage determines the cylinder window. The first scored intervals may use two preceding displacements. Of 241\,915 positions in the corresponding trajectory export, 209\,153 occur in the supplied filtered data. Among candidate starting positions with two successive intervals the median forward speeds for retained and omitted points are 29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively. \evidencegap{The original filtering rule and acquisition identifiers are unavailable.} The measured population is consequently subject to selection by track quality or motion.
 
-\subsection{Training and selection}
-Captured-state pretraining used AdamW with step size \(3\times10^{-4}\),
-weight decay \(10^{-4}\), batch size 1024 and gradient cap 5.
-Seeds 261026 and 261027 ran 240 and 60 epochs, selecting epochs 224
-and 3. The first won on validation. Subsequent calibration used 160
-Adam updates at 0.03. Table~\ref{tab:epochs} records the four later
-stages in order of observation seeds 411040--411042, paired with
-field seeds 301030--301032.
+\subsection{Optimisation and parameter selection}
+Pretraining the capture law used AdamW with step size \(3\times10^{-4}\), weight decay \(10^{-4}\), batches of 1024 and gradient norm cap 5. Validation selected epoch 224 of the longer of two fits, followed by 160 calibration updates with Adam at 0.03. In the subsequent stages (appendix~\ref{app:short-window}) validation at each epoch uses a tolerance of \(10^{-5}\). The marginal criterion balances the two endpoint classes and the transition criterion scores captured endpoints. The channel transition stage retained the inherited model in all three fits. Closure and joint training use two windows per case and epoch. Selection combines a field-error ratio with two exponentiated changes in class negative log likelihood relative to initialisation and a full-window stability check.
 
-\begin{table}[tbp]
-\centering\small
-\caption{Observer fitting. The second column gives updates per epoch.
-An adopted epoch of zero retains the inherited transition model at that
-stage. Joint training can subsequently change it.}
-\label{tab:epochs}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Stage & Updates & Limit & Last epochs & Adopted epochs\\
-\midrule
-Periodic marginal &199&80&80/80/80&80/80/79\\
-Transition &106&80&53/80/80&33/75/74\\
-Closure &14&40&20/20/20&5/9/6\\
-Joint &14&40&40/40/40&40/37/38\\
-CF217 marginal &5&80&80/80/80&80/80/80\\
-Transition &4&80&40/40/40&0/0/0\\
-Closure &2&40&40/40/40&40/40/40\\
-Joint &2&40&40/40/40&40/40/40\\
-\bottomrule
-\end{tabular}
-\end{table}
+Field fitting uses all eligible fitting tracks at every step in the periodic square and channel. For the channel simulation the selected updates were 60, 70 and 60 of 200. The later channel window reached the budget in all three fits. The earlier window selected updates 80, 90 and 80. A final-iterate selection provides no evidence of convergence beyond the imposed budget.
 
-Both geometries use the stage settings in Appendix~\ref{app:short-window}
-with validation each epoch and an improvement tolerance of \(10^{-5}\).
-The marginal criterion balances the two endpoint classes and the transition
-criterion scores captured endpoints. Closure and joint training use two
-windows per case and epoch with Adam. Selection averages a field-error
-ratio and two exponentiated changes in class NLL relative to initialisation,
-with a full-window stability check. Figure~\ref{fig:observation-audit}
-shows the resulting histories.
+The cylinder observation network has widths \(6,40,40,13\). Full-batch AdamW at 0.002 used a fixed budget of 700 updates without validation. Each field update samples 768 intervals with replacement, with equal total probability per particle, and three uniformly sampled times. Adam uses a step size of 0.001 and gradient norm cap 5. Validation every 20 steps includes the initial state. Among three initialisations, the lowest validation negative log likelihood selects the fit within 600 updates for simulation and 200 for experiment. For each simulation assignment we refit all eligible particles from the selected initialisation to the selected step.
 
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{training_audit_observation.pdf}
-\caption{Validation histories by observation stage for periodic training
-and channel adaptation. Scores have different definitions across columns.
-Markers identify retained epochs.}
-\label{fig:observation-audit}
-\end{figure}
-
-The periodic and channel field fits use all fitting tracks at each step.
-The 12 periodic run records and nine channel records show zero updates
-to observation weights during inversion. Nonfinite fields or gradients
-trigger an error. An ineligible candidate cannot replace the current
-selection. We cannot infer a failure rate because the archive does not
-enumerate all interrupted attempts. CF217 simulation selected steps
-60/70/60 out of 200. At step 200 the mean relative errors were 26.95\%
-and 29.33\%. In the original higher-flux window all three validation choices
-reach the budget, so the curves do not establish convergence. For the
-additional window starting at 261 we retained steps 80, 90 and 80
-from three 200-step runs, again with zero observation updates.
-
-A6 has a separate observation network of widths 6, 40, 40 and 13,
-trained full-batch with AdamW at 0.002 and seed 301030 for 700 steps
-without validation. Each field update samples 768 intervals with replacement,
-giving each particle equal total probability, and three uniformly random
-times. Adam uses step size 0.001 and gradient cap 5. The added dimensionless
-variance \(0.12^2\) applies only during fitting. Native validation NLL
-is evaluated every 20 steps including initialisation. In the order known,
-captured, free and draws 1--3 the simulation selects seeds ending in
-32, 31, 31, 31, 32, 32 at steps 320, 600, 580, 40, 540, 20. The camera
-omits the known state and selects endings 31, 30, 30, 32, 30 at steps
-160, 200, 200, 200, 200.
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{training_audit_fields.pdf}
-\caption{Field optimisation histories. Lines summarise three fits and
-shading spans their range. Selection uses validation at the saved
-updates. The periodic and channel fitting objectives precede the
-corresponding updates. The A6 camera example uses the all-captured
-assignment and shows validation only.}
-\label{fig:field-audit}
-\end{figure}
-
-\subsection{Parameter provenance and cost}
-\begin{table}[tbp]
-\centering\small
-\caption{Origin of quantities entering the inversion. Calibration is
-conditional on geometry, resolution and the simulated regime.}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.325\linewidth}@{}}
-\toprule
-Origin & Examples & Interpretation and limitation\\
-\midrule
-Physical inputs & Heat flux, temperature, helium properties, wall geometry & Set mean fluxes and hard boundary conditions.\\[3pt]
-Instrument and tracking & Frame interval, scale, class, track history & Determine endpoint timing and branch. Label uncertainty is unresolved.\\[3pt]
-Simulation calibration & Force distributions, transition law, residual covariance & Fix before field fitting. Transfer can fail when sampling or vortex statistics change.\\[3pt]
-Model assumptions & Two dimensions, spatial order 12 or 8, A6 collar to \(3R\) & Limit spatial content and change the near-wall estimate.\\[3pt]
-Empirical weights & Endpoint weight 0.1, joint weights in Appendix~\ref{app:short-window}, field penalties in Appendix~\ref{app:time-grids} & Balance losses and damp high modes. Their values have no universal physical interpretation.\\[3pt]
-Numerical safeguards & Covariance floors, gradient cap 5, quadrature orders 12/20 & Control conditioning and cost. Floors also change predicted widths.\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[tbp]
-\centering\small
-\caption{Computational record. Hours sum recorded worker durations,
-including in-stage validation where timed. Concurrent work, preparation
-and restarts prevent conversion to total elapsed time. A dash denotes
-unverified timing.}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.325\linewidth}>{\raggedright\arraybackslash}p{.425\linewidth}r@{}}
-\toprule
-Stage & Device or provenance & Hours\\
-\midrule
-Periodic simulation & FP32, device unverified &--\\
-Captured prior training & Two traces, device unverified &0.29\\
-Periodic observation stages & CPU, verified training paths &3.81\\
-Periodic PINN, 1.5 / 4.0 & CPU, 3 workers, 2 threads each, FP64 &3.24 / 4.18\\
-Periodic spline, 1.5 / 4.0 & Same CPU configuration &2.95 / 4.14\\
-CF217 simulation & RTX 5090, 31.36 GiB, FP32 &--\\
-CF217 observation stages & RTX 5090 D at acceptance test &4.14\\
-CF217 field & CUDA at acceptance test &8.73\\
-CF113 / CF217 recordings & CPU, full-budget diagnostic runs &0.94 / 1.16\\
-CF217 (261) & CPU, same budget, double precision &1.15\\
-A6 source / target simulation & FP32, device unverified &4.13 / 4.11\\
-A6 observation / field & CPU, 4 / 3 threads &--\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The channel simulator recorded Python 3.10.8, PyTorch 2.14.0 and CUDA
-13.0. Acceptance hardware does not identify every production device.
-The A6 simulation timings cover the recorded invocation only. Historical CPU models and peak memory are incompletely documented.
-The new window ran on an Intel Core i5-12600K with Python 3.12.16,
-CPU PyTorch 2.14.0, three workers and two threads per worker.
-Elapsed time was 1400 s.
-
-
-The CPU implementation of all four periodic observation stages is
-identified by matching the training sources to the archived protocol
-and tracing the selected weights. Python 3.12.14 and PyTorch 2.14.0
-are documented for the marginal stage. The short regularisation study
-used CPU PyTorch in double precision, four workers with two threads
-each and a wall time of 990 s.
-\pendingrun{Replays of the periodic and cylinder reference runs,
-periodic pretraining and two channel workflows have been prepared
-for a common GPU platform.}
-\evidencegap{One historical channel observation source digest differs
-from the distributed release. This branch permits a release-level
-comparison only.}
-
-The A6 camera workbook retains 209\,153 of 241\,915 rows from a
-corresponding trajectory export. The retained positions match by
-identity and frame. \evidencegap{The full filtering rule and original
-acquisition identifiers are unavailable.} Among candidate starting points with two successive
-intervals in the source, the median speeds for retained and omitted
-points are 29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively.
-Selection may therefore affect even population averages. We form
-velocities from positions and native frame intervals independently
-of any tabulated velocity or acceleration.
+The material properties, flux and geometry enter as physical inputs. The observation law and momentum metric are estimated from simulation, conditional on the reference model. The anchor construction, modal orders and obstacle correction are modelling choices. The loss weights control the relative strength of the constraints, while covariance floors, gradient caps and quadrature orders control conditioning and approximation error. Covariance floors can also change the predicted widths.
+% Platform replay: reconcile source versions and matched numerical summaries in the reproducibility material before changing any estimates.
+\pendingrun{\par\smallskip\noindent\textit{Computational replication.} Check matched numerical summaries and source versions on the common platform.}

@@ -1,116 +1,18 @@
 % !TeX root = ../main.tex
 \section{Discussion}\label{sec:discussion}
-\subsection{What the two fields add to particle tracking}
-The distinction between the two populations is clearest in particle
-velocity. The contrast in the fluid velocities sampled by those
-populations is much smaller. In the simulated channel, the difference in sampled counterflow has the opposite
-sign to the difference in particle velocity. A return flow that is more negative on captured paths
-can outweigh a faster normal flow on free paths. This is testable
-because the same tracks give the spatial sampling of both components.
-A direct experimental check would measure the normal-fluid profile
-independently, for example by molecular tagging \cite{Marakov2015},
-and sample it at the transverse positions of the two particle classes.
-One could then test the normal-fluid contribution in
-\eqref{eq:path-contrast} without assuming that free particles follow
-the normal fluid exactly.
+\subsection{Identifiability of the two velocity fields}
+In a single carrier, particle inertia introduces a memory of the flow that can help constrain particle properties as well as the fluid velocity \citep{ZhouGrauer2026}. In counterflow the same memory depends on two velocities and on the history of attachment. Viscous drag couples free particles directly to the normal component. The superfluid enters their motion through acceleration, and gains a further, sign-dependent coupling through the Magnus force during capture. Integrating over the unresolved geometry retains this dependence in the displacement likelihood. The cylinder comparison shows that the observed paths alone can accommodate markedly different superfluid fields if the attachment state is changed.
 
-Similarly, a spectrum of one velocity cannot determine the spectrum
-of the difference. Existing counterflow measurements have resolved
-velocity statistics across the channel \cite{Bao2018}. The spectra in
-Figure~\ref{fig:joint-spectra} instead use axial wavenumbers and both
-in-plane velocity components. Direction matters in anisotropic
-counterflow \cite{Biferale2019}. Our low-mode cross term is a candidate
-for testing across independent flows. A common model error can increase
-apparent alignment, so agreement on individual spectra would still
-leave the cross term to be checked.
+Three sources of information constrain different parts of the solution. Heat transport and wall conditions fix the mean fluxes and much of the deflection around an obstacle. The distribution of displacements then constrains broad spatial variations. The momentum balance links regions with different particle coverage, with a tolerance determined in part by persistent model error. These roles explain the value of evaluating departures from the prescribed flow and of comparing fields along common paths. The channel results distinguish the large difference in measured particle speeds from the small inferred difference in sampled counterflow. The cross spectrum provides a complementary spatial measure, since common fluctuations can cancel even when the two mean velocities oppose one another.
 
-\subsection{What is identifiable from a particle path?}
-The same particle can respond to normal-fluid drag, acceleration of
-both components and forces exerted by a vortex. Its displacement
-constrains a combination of these effects. Boundary conditions and
-the projected momentum equations restrict how the two velocity fields
-can share that constraint. In CF217 the fitted fields agree well enough
-with their respective references to recover much of each mean profile.
-Yet their difference loses skill once the axial mean is removed.
-Small component errors need not cancel in a difference, particularly
-when the reference fluctuations of the two fluids are correlated.
+The projection errors show where increasing spatial order is likely to be productive. In the cylinder domain the normal field has a large representation error, while the dominant superfluid error lies within the existing basis. Additional superfluid modes would introduce poorly constrained amplitudes unless accompanied by more informative observations. Errors in the retained space also include the effects of optimisation and smoothing. A comparison across spatial orders requires a new residual calibration for each basis and evaluation at common physical wavelengths.
 
-The comparison across geometries also depends on access to labels.
-For the periodic tests the observation law and momentum scales use
-other speeds. CF217 is a more favourable calibration problem because
-the very same simulated velocity history enters short-window training
-and residual estimation. Holding out particle identities cannot remove
-that dependence. A6 has a separate target realisation but a different
-one-frame law and a different boundary construction. It tests sensitivity
-to attachment, leaving transfer of the straight-channel model to a new
-realisation open.
+\subsection{Mutual friction and vortex-line density}
+The reduced cylinder simulation has a line density more than two orders of magnitude below the equilibrium estimate at the imposed flux. The independent-realisation test thus quantifies performance for a particular momentum coupling. In two-fluid calculations with evolving line density, friction near the shoulders can modify the wake \citep{Hu2026Wake}. A local increase in \(|\vect w|\) need not imply stronger friction if \(L\) decreases in the same region.
 
-\subsection{Why a displacement test is necessary but insufficient}
-A particle that retains its velocity over a frame interval makes
-persistence difficult to beat. This baseline needs neither fluid field.
-Its success on captured tracks limits how much a small endpoint error
-alone can establish about the underlying velocities. Moreover, in the
-recordings the supplied classifications may themselves encode trajectory
-information beyond the prediction time. An independent measurement of
-one component, or simultaneous imaging of attachment, would help separate
-errors in the particle model from errors in the flow.
+A natural extension is to constrain a transported line density by a Vinen-type production and decay law \citep{Vinen1957}. In a partially polarised tangle the net vorticity in a Hall--Vinen--Bekarevich--Khalatnikov description cannot by itself count oppositely oriented lines. Independent second-sound attenuation could constrain an appropriate path average of \(L\) \citep{MastracciGuo2019}, reducing the ambiguity between the friction coefficient and density. Measurements of vortex-ring dissipation and comparisons of two-way coupling laws offer additional tests of the force model \citep{Tang2023Rings,Kobayashi2024Friction}. Changes in the friction law would require a corresponding recalibration of the residual.
 
-Undercoverage occurs even with simulated observations. Possible sources
-include imperfect force distributions, unmodelled temporal dependence
-and evaluating the law at a single estimated field. In the camera
-recordings projection, localisation and classification add further
-uncertainty. The momentum covariance describes errors of the coarse
-equations on simulations. It supplies neither a predictive coverage
-guarantee nor confidence bands for the experimental velocities.
+An extension including entropy transport and the relative-velocity contribution to the chemical potential \citep{Hu2026Wake} must also account for the projection in \eqref{eq:residual}. At constant densities a pure gradient has zero projection on the divergence-free modes with impermeable boundaries. Thermal measurements and a consistent thermodynamic balance would therefore be important for identifying additional couplings.
 
-
-\subsection{From planar counterflow to vortex-line density}
-The A6 reference makes explicit a physical input that a velocity
-fit alone cannot resolve. Its imposed vortex population gives
-\(1.57\times10^8\,\mathrm{m^{-2}}\), over two orders of magnitude
-below the equilibrium estimate used for comparison in
-Appendix~\ref{app:cyl-b}. A good fit to this reduced reference does
-not establish the momentum transfer in the apparatus.
-Recent two-fluid calculations coupled to a Vinen equation predict
-that friction near the cylinder shoulders can alter the wake
-\cite{Hu2026Wake}. Resolving that mechanism would require distinguishing
-the roles of local relative velocity and local line density in the
-friction term.
-
-A natural extension is to fit a transported vortex-line density
-\(L\) alongside both velocities, with production and decay constrained
-by a Vinen-type balance \cite{Vinen1957}. Coarse vorticity
-alone cannot count oppositely oriented lines in a tangle.
-A comparison with a Hall--Vinen--Bekarevich--Khalatnikov
-(HVBK) closure would therefore need an explicit assumption about
-polarisation. A further test is to retain the entropy transport
-and relative-velocity contribution to the chemical potential in
-the macroscopic equations \cite{Hu2026Wake} and measure their
-effect on the projected residual. Second-sound attenuation
-could constrain the appropriate path average of \(L\)
-\cite{MastracciGuo2019}. A spatially uniform \(L\) inferred from the
-imposed flux would supply no independent observation. The coarse
-momentum law could then be tested against alternatives informed by
-self-consistent vortex--normal-fluid coupling \cite{Galantucci2020}
-and vortex-ring dissipation measurements \cite{Tang2023Rings}.
-Each change of the friction law requires recalibrating the residual
-covariance. Otherwise a change in model error could be absorbed into
-the inferred motion.
-
-\subsection{Resolution and observation design}
-The projection test distinguishes spatial truncation from the error
-in the retained amplitudes. The latter may reflect sparse paths,
-misspecified forces, regularisation or incomplete optimisation.
-Appendix~\ref{app:sensitivity} quantifies the dependence on order
-and spectral penalty. Neither test establishes an inertial range.
-A bandwidth comparison would need fresh residual calibration and
-a common reference at the same physical wavelengths.
-
-Multiple views or volumetric tracking could constrain the third
-velocity component, reduce loss of particles through the sheet and
-test for anisotropy outside the plane. A probabilistic state model
-could marginalise over capture and release, using independent
-attachment labels to calibrate transition rates. Repeating the
-inversion over independent flows and plausible tracking errors would
-then separate between-flow variability from uncertainty in the
-observation law and the fitted velocities.
+\subsection{Particle states and measurement uncertainty}
+The predictive regions understate the observed scatter of experimental endpoints. Localisation, the distribution of tracer sizes, motion through the illuminated sheet and errors in state assignment all affect this scatter. Volumetric tracking could constrain the third component and distinguish loss through the sheet from genuine changes of attachment. Independent examples of capture and release would allow state transitions to enter the likelihood probabilistically. Repeated observations in independent flows would then separate variation between realisations from the conditional sampling intervals estimated here.

@@ -1,47 +1,31 @@
 % !TeX root = ../main.tex
-\section{Counterflow and particle dynamics}\label{sec:theory}
-
-We use \(\vect u_n(\vect x,t)\) and \(\vect u_s(\vect x,t)\) for the
-normal-fluid and superfluid velocities at a point \(\vect x=(x,y)\).
-The velocity of a tracked particle is \(\vect v_p(t)\). The reference
-simulation resolves the positions of individual vortices, so it can
-supply both the particle motion seen by the camera and the forces and
-velocities used to interpret it.
-
-\subsection{Thermal counterflow}
-Let \(y\) point along the heat flux \(Q\), and let \(\rho_n,\rho_s\)
-denote the normal and superfluid densities at temperature \(T\), with
-\(\rho=\rho_n+\rho_s\). Entropy is transported by the normal component.
-If \(s_{\rm He}\) is the entropy per unit total mass and
-\(U=\langle u_{n,y}\rangle_\Omega\) is the area-averaged normal
-velocity, the heat and mass balances give
+\section{Physical formulation and joint inversion}\label{sec:theory}
+\subsection{Two-fluid counterflow}
+Let \(\vect u_n\) and \(\vect u_s\) denote the in-plane normal and superfluid velocities at \(\vect x=(x,y)\) and time \(t\), with \(y\) directed along the heat flux \(Q\). For component densities \(\rho_n,\rho_s\), total density \(\rho=\rho_n+\rho_s\), absolute temperature \(T\) and entropy per unit total mass \(s_{\rm He}\), entropy transport and zero net mass flux give
 \begin{equation}
- Q=\rho s_{\rm He} T U,\qquad
- \rho_n U+\rho_s\langle u_{s,y}\rangle_\Omega=0,\qquad
- U_{ns}=U-\langle u_{s,y}\rangle_\Omega=\frac{\rho}{\rho_s}U .
+ Q=\rho s_{\rm He} T U,\qquad \rho_n U+\rho_s U_s=0,\qquad
+ U_{ns}=U-U_s=\frac{\rho}{\rho_s}U .
  \label{eq:flux}
 \end{equation}
-These relations specify the mean counterflow in the channel. We impose
-the same zero-mass-flux condition in the periodic simulations, where
-\(U\) is prescribed directly.
+Here \(U\) and \(U_s\) are the nominal velocities obtained by dividing the component volume fluxes per unit depth by the unobstructed width. Around a cylinder the mean over the remaining fluid area can differ from this nominal value. In the periodic square we prescribe \(U\) directly. We seek the spatial variations of both velocities and of their difference \(\vect w=\vect u_n-\vect u_s\).
 
-\subsection{Two-dimensional vortex dynamics}
+\subsection{Reference simulations of quantised vortices and normal flow}
 Following the planar description of counterflow
-\cite{Galantucci2015,Varga2014}, a vortex crossing the plane at
+\citep{Galantucci2015,Varga2014}, a vortex crossing the plane at
 \(\vect X_j(t)\) carries circulation \(\sigma_j\kappa\), where
 \(\kappa\) is the quantum of circulation and \(\sigma_j=\pm1\)
 specifies its orientation. Two spatial scales enter the calculation.
 At the numerical core scale \(h\), regularising each point gives the
 vorticity that induces the superfluid velocity. At the mean intervortex
 spacing \(\ell\), averaging the same points gives the unsigned areal
-density \(L\) and the signed vorticity \(\omega_\ell\) that enter the
+density \(L\) and the signed vorticity \(\overline\omega_s\) that enter the
 mutual friction. With \(\eta_h\) and \(\eta_\ell\) the corresponding
 unit-integral kernels, these fields are
 \begin{equation}
  \begin{aligned}
  \omega_s(\vect x)&=\kappa\sum_j\sigma_j\eta_h(\vect x-\vect X_j),\\
  L(\vect x)&=\sum_j\eta_\ell(\vect x-\vect X_j),\qquad
- \omega_\ell(\vect x)=\kappa\sum_j\sigma_j\eta_\ell(\vect x-\vect X_j).
+ \overline\omega_s(\vect x)=\kappa\sum_j\sigma_j\eta_\ell(\vect x-\vect X_j).
  \end{aligned}\label{eq:densities}
 \end{equation}
 For either component \(f=n,s\), let \(\omega_f=\partial_xu_{f,y}-
@@ -55,8 +39,7 @@ velocity from the perturbation streamfunction \(\psi_f\) through
  \label{eq:sourcepoisson}
 \end{equation}
 The imposed superfluid background carries the compensating flux set by
-\eqref{eq:flux}. With relative velocity \(\vect w=\vect u_n-\vect u_s\)
-and in-plane rotation \(J(w_x,w_y)=(-w_y,w_x)\), the velocity of a free
+\eqref{eq:flux}. With the in-plane rotation \(J(w_x,w_y)=(-w_y,w_x)\), the velocity of a free
 vortex of sign \(\sigma\) and the vorticity equation of the normal fluid are
 \begin{equation}
  \begin{aligned}
@@ -65,7 +48,7 @@ vortex of sign \(\sigma\) and the vorticity equation of the normal fluid are
  (\partial_t+\vect u_n\cdot\nabla)\omega_n
    &=\nu_n\Delta\omega_n+\rho_n^{-1}\operatorname{curl}\vect F_{ns},\\
  \vect F_{ns}&=-\alpha\rho_s\kappa L\vect w
-               +\alpha'\rho_s\omega_\ell J\vect w+\delta\vect F_{\rm pin}.
+               +\alpha'\rho_s\overline\omega_s J\vect w+\delta\vect F_{\rm pin}.
  \end{aligned}\label{eq:sourceflow}
 \end{equation}
 Here \(\alpha,\alpha'\) are the mutual-friction coefficients and
@@ -75,11 +58,11 @@ transverse forces carry opposite signs. A pinned vortex follows the
 particle, \(\vect X_j=\vect x_p\) and \(\dot{\vect X}_j=\vect v_p\).
 At such sites \(\delta\vect F_{\rm pin}\) replaces the free-vortex
 contribution by the reaction to segment friction
-(Appendix~\ref{app:reference}).
+(appendix~\ref{app:reference}).
 
 \subsection{Motion of free and captured particles}
 Vortex attachment changes the force balance on a tracer
-\cite{Mineda2013}. Consider a sphere of radius \(a_p\), density
+\citep{Mineda2013}. Consider a sphere of radius \(a_p\), density
 \(\rho_p\) and volume \(V_p=4\pi a_p^3/3\). Its effective mass,
 \(m_p^*=(\rho_p+\rho/2)V_p\), includes the added mass of the fluid. For a particle at \(\vect x_p\) with velocity \(\vect v_p\),
 the two balances can be written together as
@@ -103,13 +86,11 @@ The periodic solver uses
 \(\vect A_f=\partial_t\vect u_f+\nabla(|\vect u_f|^2/2)\).
 For the same field the two advective terms differ by
 \(-\vect u_f\times(\nabla\times\vect u_f)\) (channel minus periodic,
-with planar vectors embedded in three dimensions). Each observation
-operator uses the convention of its reference solver for the particle
-force. Both geometries use convective transport in the macroscopic
+with planar vectors embedded in three dimensions). The force-based likelihood below retains this distinction. All geometries use convective transport in the macroscopic
 momentum balance.
 
 Following the decomposition of the force on an attached vortex segment
-in Ref.~\cite{Mineda2013}, we write
+in \citet{Mineda2013}, we write
 \(\vect F_{\rm v}=\vect F_{\rm M}+\vect F_{\rm mf}+\vect F_{\rm T}\)
 for the Magnus force, segment friction and line tension, respectively.
 The effective length of the attached segment is \(\ell_e\).
@@ -125,59 +106,11 @@ circulation sign, the three contributions are
  \vect F_{\rm T}  &=2T_\ell\,\vect b/\sqrt{h_a^2+|\vect b|^2}.
  \end{aligned}\label{eq:capturedforce}
 \end{equation}
-The last expression is the sum of the in-plane components of the two
-tangent forces. It vanishes for a centred particle and points toward
+Here \(\Gamma,\Gamma'\) are the longitudinal and transverse friction coefficients of a segment and \(T_\ell\) is its tension. The last expression is the sum of the in-plane components of the two
+tangent forces. It vanishes for a centred particle and points towards
 the anchors when the particle is displaced. We set \(\ell_e=2a_p\).
 Appendix~\ref{app:reference} gives the segment coefficients and the
 evolution of the virtual anchors.
 Thus even at fixed fluid velocities, the sign \(\sigma\) changes the
 transverse force and the offset \(\vect b\) changes the tension. Neither
 quantity is recorded in a planar particle track.
-
-\subsection{Simulation cases}\label{sec:cases}
-Table~\ref{tab:simulation-conditions} gives the domain, mean speed,
-vortex population and camera sampling for each geometry. All simulations
-use helium II at \(2\,\mathrm K\), \(\kappa=9.97\times10^{-8}\,\mathrm{m^2\,s^{-1}}\),
-and 512 particles, of which 128 are attached at seeding.
-In the periodic and straight-channel cases the particle radius is
-\(2.3\,\mu\mathrm m\) and the density is \(145.6\,\mathrm{kg\,m^{-3}}\).
-In the doubly periodic square the
-backgrounds are uniform, and each seeding run reads a flow checkpoint
-classified as steady by the simulator. We use the last 96 of the
-101 stored particle frames, leaving five intervals for history. In the straight-channel simulation at \(217\,\mathrm{mW\,cm^{-2}}\) (CF217), the walls at \(x=0,W\) enforce normal-fluid no slip and
-superfluid impermeability, and \(y\) is periodic. The normal background is
-\(6U(x/W)(1-x/W)\vect e_y\). The heat flux
-\(217\,\mathrm{mW\,cm^{-2}}\) sets \(U\) by \eqref{eq:flux}.
-We seed this transient channel after \(1\,\mathrm s\) of unseeded evolution.
-
-\begin{table}[!ht]
-\centering
-\caption{Simulation conditions at particle seeding. \(W\) and \(L_y\)
-are the transverse and streamwise dimensions. \(U\) is the imposed mean normal-fluid speed and \(f_{\rm cam}\) is the frame rate.}
-\label{tab:simulation-conditions}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Case & \(W\times L_y\) (\(\mathrm{mm}^2\)) & \(U\) (\(\mathrm{mm\,s^{-1}}\))
- & Vortices & \(f_{\rm cam}\) (Hz) \\
-\midrule
-Periodic & \(10\times10\) & 1.5 & 7\,768 & 1000\\
-Periodic & \(10\times10\) & 4.0 & 55\,238 & 1000\\
-CF217    & \(16\times8\)  & 7.47 & 246\,330 & 180\\
-Cylinder A6 & \(20\times21\) & 31.3 & 65\,536 & 1000\\
-\bottomrule
-\end{tabular}
-\end{table}
-The periodic reconstructions use 96 evaluation frames spanning \(95\,\mathrm{ms}\).
-CF217 records 50 frames starting at seeding. Its first displacement
-initialises the particle velocity, leaving 49 evaluation frames.
-
-In the cylinder recording (A6), the obstacle has radius \(R=1\,\mathrm{mm}\)
-and its centre is at laboratory coordinates \((10,100)\,\mathrm{mm}\). The two
-cylinder realisations use the same heat flux
-(\(910\,\mathrm{mW\,cm^{-2}}\)), particle radius (\(1.7\,\mu\mathrm m\))
-and particle density (\(160.16\,\mathrm{kg\,m^{-3}}\)). Each evolves for
-\(1\,\mathrm s\) before seeding and records 50 frames over the next
-\(49\,\mathrm{ms}\). Normal fluid satisfies no slip on the cylinder and
-sidewalls. Both surfaces are impermeable to the superfluid and allow
-tangential slip. The window
-is periodic in \(y\). The two realisations differ in random initialisation.

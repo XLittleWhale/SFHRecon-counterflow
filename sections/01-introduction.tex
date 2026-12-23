@@ -1,129 +1,14 @@
 % !TeX root = ../main.tex
 \section{Introduction}\label{sec:introduction}
 
-Below the lambda transition, liquid \(^{4}\mathrm{He}\) (helium~II) can
-be described as two interpenetrating fluids. The viscous normal component
-carries entropy, while the inviscid superfluid supports vortex lines of
-quantised circulation. Heating one end of a channel drives the normal
-fluid away from the heater. At zero net mass flux the superfluid flows
-back toward it. At sufficient relative velocity a tangle of quantised
-vortices develops and transfers momentum between the components through
-mutual friction \cite{Vinen1957,Galantucci2015}. At a given temperature
-the heat flux fixes both mean velocities. Their transverse profiles and fluctuations depend on the local exchange
-of momentum between the components.
+In helium~II the viscous normal fluid transports entropy and the superfluid supports vortices of quantised circulation. Heating one end of a closed channel drives the normal fluid away from the heater and induces a compensating superflow. Above a critical relative speed a vortex tangle mediates the exchange of momentum between the components through mutual friction \citep{Vinen1957,Galantucci2015}. Although the heat flux fixes the mean transport at a given temperature, the local relative velocity also depends on the distribution of vorticity and the boundary conditions. In particular, two components flowing in opposite directions on average may fluctuate together over part of the channel. Determining the spatial scales of this common motion requires both velocities in the same frame of reference.
 
-A basic ambiguity arises when two groups of tracer particles have
-different mean velocities. They may visit parts of the channel with
-different local counterflow. They may also move differently relative
-to the same surrounding fluids. A histogram of particle velocities
-alone cannot distinguish these contributions. To ask how the fluid
-environment differs between the groups, we need to evaluate both
-velocities at the places and times visited by the particles.
+Particle image velocimetry (PIV) measures the displacement of tracer patterns between successive exposures \citep{KeaneAdrian1992}. In thermal counterflow past a cylinder, \citet{ZhangVanSciver2005} used PIV to reveal large eddies on both sides of the obstacle. Particle tracking velocimetry (PTV) preserves the identities of individual tracers, allowing both Lagrangian and Eulerian statistics to be evaluated from their motion \citep{Tang2020}. Solid hydrogen particles can also decorate quantised vortices \citep{Bewley2006}. Attachment gives rise to distinct populations in the particle velocity distribution \citep{Paoletti2008}, whose separation has provided estimates of normal-fluid motion and intervortex spacing \citep{Mastracci2019,MastracciGuo2019}. Molecular tagging velocimetry (MTV) provides a complementary measurement of normal-fluid profiles and fluctuations \citep{Marakov2015,Bao2018}.
 
-Particle image velocimetry (PIV) estimates local displacements by
-correlating tracer patterns in successive images \cite{KeaneAdrian1992}.
-In helium~II, Zhang and Van Sciver used PIV to reveal large eddies both
-upstream and downstream of a cylinder in thermal counterflow
-\cite{ZhangVanSciver2005}. Particle tracking velocimetry (PTV) follows
-individual particles across frames, so that tracers crossing the same
-region can be distinguished by their motion. Solid hydrogen particles
-can collect on quantised vortices and make the vortex lines visible
-\cite{Bewley2006}. In counterflow, tracking revealed distinct populations
-of particles moving with the normal fluid and particles carried by
-vortices \cite{Paoletti2008}. Separating these populations has allowed
-measurements of normal-fluid motion at low heat flux and estimates of
-the mean intervortex spacing \cite{Mastracci2019,MastracciGuo2019}.
+The interpretation of a difference between particle populations depends on the flows that they sample. Two populations may preferentially visit regions of different counterflow, or experience different forces in a similar fluid environment. A free particle responds to viscous drag and to the acceleration of both fluids. Capture introduces transverse forces and line tension \citep{Mineda2013,Varga2014}, and the transporting vortex can slip relative to the local superfluid \citep{SanjeevaTsuji2026}. Even a perfectly localised particle centre in an illuminated sheet leaves the orientation and curvature of the attached filament unresolved. Filament and Gross--Pitaevskii calculations describe aspects of the underlying dynamics \citep{Schwarz1985,Giuriato2020}, whereas coarse-grained two-fluid models describe momentum exchange over many vortices \citep{Galantucci2020}. Connecting these descriptions to an observed displacement is central to inferring both carrier velocities.
 
-PTV itself supports both Lagrangian and Eulerian statistics. Tang
-et al.\ compared velocity increments along individual tracks with
-spatial increments between particles in mechanically driven helium~II
-\cite{Tang2020}. Molecular tracers can also probe the normal fluid
-directly in counterflow \cite{Marakov2015,Bao2018}. Here the missing
-information is the pair of local fluid velocities associated with a
-given displacement. A particle can slip relative to each fluid. Even an
-accurate map of particle velocity leaves their local difference unknown.
+Flow reconstruction exploits the governing equations to extend information from observed paths into the surrounding fluid. Variational data assimilation constrains the evolution of the state over an observation window \citep{LeDimetTalagrand1986,Gronskis2013}. Physics-informed neural networks (PINNs) incorporate dynamical residuals into an optimisation over continuous fields \citep{Raissi2019,Cai2021} and have recovered velocity and pressure from sparse tracks \citep{ClarkDiLeoni2023}. Joint estimates of trajectories and flow can exploit the kinematics of passive advection \citep{Wan2026}. In stochastic particle advection velocimetry, \citet{Zhou2023SPAV} integrate over localisation uncertainty to obtain a likelihood for particle observations. For inertial particles, \citet{ZhouGrauer2026} infer particle properties together with the Eulerian carrier velocity by coupling the two equations of motion.
 
-A particle track constrains a carrier velocity through the particle's
-equation of motion. For a passive tracer, the velocity along the path
-equals the fluid velocity at that position. Wan et al.\ use this
-relation to infer a flow field and trajectories from sparse observations
-\cite{Wan2026}. Inertial particles retain a memory of the fluid velocities
-they have encountered. Zhou and Grauer coupled particle dynamics to an
-Eulerian field and tested how well the same tracks could determine both
-carrier velocity and particle properties as inertia, seeding density
-and measurement noise varied \cite{ZhouGrauer2026}.
+In helium~II a further ambiguity persists even for known particle properties and positions. Several pairs of fluid velocities can produce the same displacement through different histories of vortex attachment and unresolved forcing. We formulate a joint inversion in which simulated particle dynamics determine the conditional distribution of displacements given both velocities. Projected momentum equations couple the admissible velocity pairs across space and time. With particle states supplied or prescribed, a single differentiable fit maps the tracks to two planar Eulerian fields.
 
-The flow equations also convey information from sampled positions into
-the surrounding fluid. Variational assimilation adjusts the initial
-state or other controls to fit observations over a time window
-\cite{LeDimetTalagrand1986,Gronskis2013}. Physics-informed neural
-networks (PINNs) represent the unknown fields with a network and
-penalise departures from the governing equations
-\cite{Raissi2019,Cai2021}. This approach has recovered velocity and
-pressure from sparse, noisy tracks in a single fluid
-\cite{ClarkDiLeoni2023}.
-
-Transferring these reconstruction methods to helium~II counterflow
-raises three difficulties. The first concerns the measurement geometry.
-A single camera viewing an illuminated sheet, as in planar helium~II
-PTV \cite{Tang2020}, records only the two in-plane coordinates of a
-three-dimensional path. Motion perpendicular to the sheet is unmeasured,
-and a track can end when its particle leaves the sheet. Even perfect
-localisation in the image therefore leaves the out-of-plane velocity
-and the variation of the flow through the sheet undetermined.
-
-The second difficulty is the relation between a particle and the two
-fluid velocities. A free particle responds to normal-fluid drag and
-to the acceleration of both components. Once trapped, it also experiences
-transverse forces and tension from the attached vortex
-\cite{Mineda2013,Varga2014}. The circulation sense and the directions
-in which the filament leaves the particle affect those forces. A
-state label identifies which force balance applies. The local filament
-geometry is still unknown from the particle centre alone, so several
-displacements are compatible with the same in-plane velocities.
-
-The third difficulty is the range of spatial scales. Many vortex lines
-contribute to the momentum balance over a channel cross-section, as in
-coarse-grained two-fluid descriptions
-\cite{Galantucci2020}. The force on a captured particle depends on
-how one line bends at its surface. Filament calculations resolve the
-line shape \cite{Schwarz1985,Mineda2013}, and Gross--Pitaevskii
-calculations resolve trapping and release at the core scale
-\cite{Giuriato2020}. A reconstruction at the scale of the channel needs
-the effect of this local geometry on displacement.
-
-Our contribution is a joint inverse problem for two Eulerian velocities
-conditioned on the same set of particle histories. A displacement has
-a distribution even at fixed trial velocities. We learn that distribution
-from simulations, marginalising over unresolved forces and, for captured
-particles, vortex geometry. In each target window the endpoint likelihood
-then drives both fields through a single differentiable objective.
-This is the sense in which the reconstruction is end to end. The input
-is a set of tracks with supplied or hypothesised particle states. Image
-processing, state assignment and simulation calibration precede the fit.
-
-This formulation addresses a different ambiguity from that in
-single-carrier inertial inversion \cite{ZhouGrauer2026}. Even with
-known particle properties, a measured displacement can admit several
-pairs of carrier velocities. A vortex carrying a particle need not
-follow the local superfluid velocity \cite{SanjeevaTsuji2026}.
-The two-fluid constraints link these admissible pairs across positions
-and times. In turn, the inferred fields allow us to ask where the
-motion shared by the fluids cancels in their difference.
-
-We ask how much of the departure from the imposed flow is recoverable,
-and whether that information survives subtraction of the mean profile.
-Periodic simulations separate training speeds from reconstruction
-speeds. The straight channel tests particle transfer within a flow.
-A second cylinder realisation tests transfer between flows and exposes
-the role of attachment assumptions. Camera recordings test the predicted
-displacements, for which simple persistence provides a demanding control.
-Table~\ref{tab:case-overview} summarises these roles.
-
-We then use the joint output in two ways
-(Section~\ref{sec:joint-statistics}). Along each held-out trajectory we
-compare particle motion with the two velocities sampled by that particle.
-On the Eulerian grid we ask how much of the variation at each wavelength
-is shared by the two fluids and cancels in their difference. The first
-question requires retaining particle identity. The second requires the
-relative phase of two fields in the same coordinate system.
+We quantify the departure from the imposed flow recovered in periodic, channel and cylinder simulations, distinguishing the mean profile from fluctuations at individual wavelengths. We then combine reconstructed fields with experimental tracks to compare the counterflow sampled by different particle populations, measure the contribution of common motion to the relative-velocity spectrum and determine the sensitivity of the inferred flow around a cylinder to vortex attachment.
