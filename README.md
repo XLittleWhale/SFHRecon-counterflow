@@ -1,20 +1,30 @@
-# Two-fluid counterflow reconstruction
+# Two-fluid reconstruction of helium-II counterflow from inertial particle tracks
 
-## Manuscript baseline · 2026-11-22
+This repository contains the LaTeX sources, bibliography and publication figures for the full manuscript and the short note. The documents compile independently of the simulation workspace.
 
-The current manuscript compares the **periodic two-fluid PINN at 1.5 and 4.0 mm/s**
-with the **calibrated CF217 channel PINN at 2 K**. The paper reports validation-selected
-fields from the 600-update periodic runs and 200-update CF217 runs. The particle
-observation model is frozen during field optimization. The CF217 reconstruction uses
-a channel basis, a reference-calibrated directional residual tolerance, and a
-separate scale for the field output.
+| Document | Review copy | Clean copy |
+| --- | --- | --- |
+| Full manuscript | [main.tex](main.tex) | [main_clean.tex](main_clean.tex) |
+| Short note | [note.tex](note.tex) | [note_clean.tex](note_clean.tex) |
 
-- [Methods, case selection and workspace commands](docs/MANUSCRIPT_BASELINE.md)
-- [Published figures, tables and metrics](results/manuscript_20261122/)
-- [Version and artifact fingerprints](config/manuscript_baseline.json)
-- `python -m workspace_runtime.manuscript --list` lists the manuscript cases from this checkout.
-- `python -m workspace_runtime.manuscript --workspace <SFHFlow>` verifies the external assets in the organized workspace.
+## Build
 
-This version reports simulation results. Experimental reconstruction remains future
-work. New runs use their own numbered output directories; the published cases read
-the validation-selected checkpoints identified in the manuscript manifest.
+Use a recent TeX Live distribution with pdfLaTeX, BibTeX and latexmk. Run the following commands from the repository root, choosing the documents you need.
+
+```sh
+latexmk -pdf main.tex
+latexmk -pdf note.tex
+latexmk -pdf main_clean.tex
+latexmk -pdf note_clean.tex
+```
+
+Alternatively, run `tectonic main.tex` or pass any of the other three entry points to Tectonic. In Overleaf, set the main document to the desired entry point and select pdfLaTeX.
+
+## Editing
+
+- Edit the full paper in [sections](sections/) and [appendices](appendices/). Edit the short version in [note.tex](note.tex).
+- Both versions use [frontmatter](frontmatter/) for the abstract and declarations, [references.bib](references.bib) for citations, and [figures](figures/) and [result_figures](result_figures/) for figures and tables.
+- [config/evidence.tex](config/evidence.tex) defines the review annotations. Blue marks conditional interpretations, red marks gaps in the evidence, and orange marks pending calculations. The clean entry points suppress review colours and internal reminders while retaining scientific qualifications.
+- Keep the PDF figures under version control. Compiled documents and temporary build files are ignored.
+
+Simulation software, experimental data, trained models and analysis scripts are maintained separately from this writing project.

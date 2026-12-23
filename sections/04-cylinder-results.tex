@@ -1,0 +1,62 @@
+% !TeX root = ../main.tex
+\subsection{Transfer to an independent cylinder flow}\label{sec:cyl-results}
+Counterflow around a cylinder diverts the two fluids around a common
+obstacle. At the heat flux of A6, all camera tracks belong to the
+unresolved category \(\mathrm{g3}\). A given path could therefore
+reflect normal-fluid drag on a free particle or the motion of an
+attached vortex. We first test the consequences of this ambiguity in
+simulations with known fields. The first cylinder realisation supplies
+a separately trained one-frame observation law and the momentum
+calibration. We use both unchanged in an independent realisation and
+in the recording. The simulation has a reduced vortex population
+(Appendix~\ref{app:cyl-b}).
+
+In the independent simulation, nearly three quarters of eligible
+intervals are spent in capture. The recorded-state and all-captured fits
+both recover the prevailing superfluid return flow. Assigning all tracks
+to free motion instead produces a broad region of positive axial
+superfluid velocity (Figure~\ref{fig:cyl-sim-g3}). Randomly assigning
+half the particle identities to capture gives fields that vary with the
+identities selected. Even with the recorded states, the normal-fluid error within three
+radii of the cylinder centre exceeds twice its whole-window average
+(Table~\ref{tab:cyl-sim-g3}). Thus the branches of the particle law
+place different constraints on how the two fluids pass the cylinder.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=\linewidth]{cyl_a6_simulation_g3_fields.pdf}
+ \caption{Cylinder simulation, averaged over 50 frames from 0 to
+ \(49\,\mathrm{ms}\) after seeding. Colour shows axial velocity and white
+ streamlines follow the mean velocity vector. Normal fluid is above and
+ superfluid below, with a common colour scale across each row. The grey
+ disk has radius \(R=1\,\mathrm{mm}\). The dashed circle marks \(r=3R\).
+ The first column is the simulated reference field. The next four are
+ inversions of the same tracks. The random column shows draw 1 of the three assignments in Table~\ref{tab:cyl-sim-g3}.}
+ \label{fig:cyl-sim-g3}
+\end{figure}
+
+
+With the recorded states, the full-field errors fall for all three
+velocities (Table~\ref{tab:recovery}). The mean-profile skills are
+0.876, 0.743 and 0.869 for \(n,s,w\) on the 634 complete axial lines.
+Removing each local time mean gives much lower skills of
+\(0.060,-1.027,-0.142\) on the fluid grid. The independent test
+thus supports a spatial reconstruction more strongly than a history
+of the fluctuations.
+
+The relative velocity is particularly sensitive to the force law.
+Its full-field error is \(8.82\,\mathrm{mm\,s^{-1}}\) with the recorded
+states, 11.37 for all captured, 86.35 for all free and 14.79, 42.30
+and 17.26 for the three random assignments. Inside \(R<r\leq 3R\)
+the recorded-state error rises to \(21.14\,\mathrm{mm\,s^{-1}}\)
+against 45.76 for the imposed flow. Even in this region, where
+the obstacle determines much of the pattern, the particles help
+set the amplitude.
+
+We separate the flanks, \(|x-x_c|>|y-y_c|\), from the two axial
+sectors of this annulus. The reference mean \(w_y\) is 81.71 on the
+flanks and \(48.77\,\mathrm{mm\,s^{-1}}\) in the axial sectors.
+The background already produces the same ordering (117.12 and 72.98).
+The inversion reduces both values towards the reference (92.58 and
+53.37). This comparison motivates measuring the same contrast in the
+camera window, where only the tracks are observed.

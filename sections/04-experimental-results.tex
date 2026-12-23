@@ -1,0 +1,114 @@
+% !TeX root = ../main.tex
+\section{From camera tracks to two-fluid observables}\label{sec:experiment}
+\subsection{Where does the inferred counterflow depart from the imposed profile?}
+The CF217 recording matches the simulation in temperature, heat
+flux and frame rate. We retain the simulated particle law, momentum
+tolerance and imposed mean velocities. Only the time-dependent fields
+are fitted to the camera tracks. The original \(100\,\mathrm{ms}\)
+window starts at frame 333. Its selection balanced population counts
+across identity groups, including held-out identities
+(Appendix~\ref{app:training}).
+
+All three fits reduce the centreline normal velocity from the
+prescribed \(11.2\) to \(8.50\)--\(8.61\,\mathrm{mm\,s^{-1}}\).
+At 1 mm from the left and right walls the corresponding ranges are
+7.74--7.97 and 5.86--6.07, compared with
+\(2.62\,\mathrm{mm\,s^{-1}}\) for the parabolic background.
+The superfluid centre velocity spans \(-7.23\) to
+\(-6.85\,\mathrm{mm\,s^{-1}}\). The velocity difference therefore
+remains positive even where the normal flow slows near the wall
+(Figure~\ref{fig:profiles}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{cf217_camera_maps.pdf}
+\caption{CF217 camera reconstruction. Maps show the time and
+three-fit means of signed axial velocity. Profiles also average over
+the axial coordinate. Shading spans the three fits of the same
+particles. The imposed profiles already enforce the bulk flux.
+The wall values follow the boundary model.}
+\label{fig:profiles}
+\end{figure}
+
+\explore{The flatter central profile is consistent in shape with a
+class of normal-fluid profiles seen by molecular tagging
+\cite{Marakov2015}. The two shoulders need not represent a persistent
+asymmetry.} The normal component in the simulated channel shows only
+a modest improvement within 1 mm of the walls. Further, the mean
+normal speed falls near the lower end of the particle-population
+transition reported at this temperature \cite{MastracciGuo2018}.
+\evidencegap{There is no co-registered velocity measurement with
+which to determine the bias in either experimental profile.}
+
+\subsection{What can be checked on other particles?}
+Held-out endpoints test an observable consequence of each field.
+In the original CF217 window the fitted normal and superfluid fields together
+reduce free-particle RMS error from 12.21 to \(9.21\,\mu\mathrm m\).
+Persistence gives \(9.93\,\mu\mathrm m\). For comparison we transfer the same calibration to CF113
+(\(113\,\mathrm{mW\,cm^{-2}}\), 90 Hz), changing the flux and
+doubling the time between frames. \explore{This tests extrapolation
+in the observation process.} The paired interval for the
+difference from persistence includes zero at both fluxes. For captured
+particles persistence is more accurate at both fluxes
+(Figure~\ref{fig:endpoint}). The excess errors of the field prediction
+are \(13.11\,\mu\mathrm m\) in CF113 and \(5.52\,\mu\mathrm m\) in CF217. In the simulated
+channel, too, the fitted error for captured particles exceeds persistence
+(16.29 versus \(13.98\,\mu\mathrm m\)), whereas free particles benefit
+from the field fit (15.70 versus \(31.08\,\mu\mathrm m\)).
+A gain over the background alone would miss this distinction.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{endpoint_comparison.pdf}
+\caption{Paired changes in held-out endpoint RMS error relative to
+two controls. Negative values favour the fitted fields. Intervals
+resample whole particles while keeping the fitted fields fixed. The
+A6 rows apply different state assignments to the same particles.}
+\label{fig:endpoint}
+\end{figure}
+
+The distributional check is more demanding. At nominal 90\% coverage,
+only 11\% of free and 21\% of captured endpoints fall inside the
+predicted regions at the lower flux. At the higher flux the fractions
+are 41\% and 78\%. Even the simulated channel falls short
+(Table~\ref{tab:coverage}). Thus a lower negative log likelihood (NLL)
+can accompany severe undercoverage. The fitted likelihood can weight
+displacements for inversion, but its nominal regions are unreliable
+for prediction.
+
+\subsection{Repeating the inversion with a window chosen from fitting tracks alone}
+We repeated the full CF217 inversion with the window chosen solely
+by the availability of fitting identities. This moves the start
+from frame 333 to 261. Both windows span 18 frame intervals and use
+the same frozen models. They do not overlap in time but share the
+same recording and one held-out identity. This is a check on
+window selection, not replication on a separate experimental run.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{cf217_window_profiles.pdf}
+\caption{CF217 profiles under the original selection and a separate
+selection based on fitting identities alone. Each line averages three
+fits, shading gives the range and the dashed line is common to both
+windows. Velocities are averaged over time and the axial coordinate.}
+\label{fig:window-check}
+\end{figure}
+The centreline normal speed now spans \(8.96\)--\(9.01\,\mathrm{mm\,s^{-1}}\),
+still below the parabolic value (Figure~\ref{fig:window-check}).
+The middle of the relative-velocity profile is more sensitive.
+In the original window \(w_y\) averages 15.62 at the centre and
+17.10 and \(17.22\,\mathrm{mm\,s^{-1}}\) at \(x=1,15\,\mathrm{mm}\).
+The corresponding values become 16.33, 16.47 and 16.51.
+\explore{The departure of the normal profile from the imposed parabola
+persists across windows. A central depression in the relative speed
+has much weaker support.}
+
+On the new held-out tracks the free-particle error is
+\(10.25\,\mu\mathrm m\) against 13.07 for the background and 10.97
+for persistence. For captured particles the corresponding errors are
+20.99, 24.28 and 15.05. The paired 95\% intervals for the excess over
+persistence are \([-1.62,0.19]\) and \([2.78,8.97]\,\mu\mathrm m\).
+At nominal 90\% coverage the two fractions are 32\% and 70\%.
+The ordering of predictors and undercoverage therefore recur.
+Unless specified, the following channel figures use the original
+window to retain the same sample for all diagnostics.

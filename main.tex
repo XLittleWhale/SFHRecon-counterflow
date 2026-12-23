@@ -1,0 +1,41 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,reqno]{amsart}
+
+% For Chinese additions, enable ctex below and compile with XeLaTeX.
+\newif\ifchinese
+\chinesefalse
+\input{config/preamble}
+\input{config/macros}
+\input{config/evidence}
+\input{frontmatter/metadata}
+
+\begin{document}
+\input{frontmatter/abstract}
+\maketitle
+\evidencekey
+
+\input{sections/01-introduction}
+\input{sections/02-theory}
+\input{sections/03-methods}
+\input{sections/03-validation}
+\input{sections/04-results}
+\input{sections/04-cylinder-results}
+\input{sections/04-experimental-results}
+\input{sections/04-track-statistics}
+\input{sections/04-cylinder-experiment}
+\input{sections/05-discussion}
+\input{sections/06-conclusion}
+
+\clearpage
+\appendix
+\input{appendices/appendix-a}
+\input{appendices/appendix-b}
+\input{appendices/appendix-c}
+\input{appendices/appendix-d}
+
+\input{frontmatter/declarations}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
+

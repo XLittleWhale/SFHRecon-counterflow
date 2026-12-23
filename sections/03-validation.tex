@@ -1,0 +1,80 @@
+% !TeX root = ../main.tex
+\section{What the observations can test}\label{sec:validation}
+\subsection{Reference fields and a physical baseline}
+The heat flux already constrains both mean velocities. A small error
+relative to the total speed can therefore coexist with little information
+from the tracks. We report dimensional vector RMS error and the gain over
+the prescribed background \(\vect u_0\) evaluated on the same grid.
+We also evaluate the relative velocity \(\vect w=\vect u_n-\vect u_s\)
+directly, using the difference of the two backgrounds. Separate errors
+for the two components cannot determine the error of their difference.
+
+For each field the two errors are
+\[
+ e=\|\widehat{\vect u}-\vect u^*\|,\qquad
+ e_{\rm rel}=e/\|\vect u^*\|,\qquad
+ \|b\|^2=\sum_{j,i}w_{ji}|b(\vect x_i,t_j)|^2,\quad \sum_{j,i}w_{ji}=1 .
+\]
+The vector norm sums both in-plane components. We use the native
+reference nodes and uniform frame weights, with spatial quadrature
+specified in Appendix~\ref{app:field-diagnostics}. Comparing estimators
+requires a common observation operator, time horizon and reference
+\cite{DuWangZaki2023}. The spline control isolates the choice of
+temporal representation together with its optimisation settings.
+The background tests how much can be gained beyond the prescribed flux
+and geometry.
+
+For any of these three quantities let \(P\) select the part of the
+field being tested. Write \(a=P(\vect u^*-\vect u_0)\) for the reference
+departure and \(d=P(\widehat{\vect u}-\vect u_0)\) for the estimate.
+The inner product uses the space--time quadrature in
+Appendix~\ref{app:field-diagnostics}. With nonzero denominators,
+\begin{equation}\label{eq:skill}
+ S_P=1-\frac{\|d-a\|^2}{\|a\|^2},\qquad
+ R_P=\frac{\|d\|^2}{\|a\|^2},\qquad
+ C_P=\frac{\langle a,d\rangle}{\|a\|\,\|d\|}.
+\end{equation}
+The background has \(S_P=0\), exact recovery gives 1 and negative
+values quantify deterioration. When \(d\ne0\),
+\(S_P=2\sqrt{R_P}C_P-R_P\). For example, a reconstruction with the
+correct energy but zero alignment has \(S_P=-1\).
+The normalised error spectrum is \(1-S_m\) for individual axial modes.
+This distinguishes recovery of structure from spectral amplitude
+\cite{ClarkDiLeoni2023,ZhouGrauer2026}.
+
+We test the full vector, the axial component averaged over time and
+axial position, the vector after subtracting its instantaneous axial
+average, and the vector after subtracting its local time average.
+These last two tests overlap. We additionally resolve axial modes 1--3
+and 4--12. Their wavelengths span 3.33--10 and 0.83--2.50 mm in the
+periodic box, 2.67--8 and 0.67--2 mm in the channel. We compute scores
+before averaging over paired fits. The periodic reference has already
+been restricted to the fitted bandwidth. For CF217 and A6 we retain the full
+saved references and isolate the spatial projection error. This is
+a lower bound on the given grid. A continuum discretisation error
+would require paired, finer-grid simulations. In A6 the obstacle
+correction gives the background nonzero axial modes. We therefore
+distinguish the ratio of total modal energies from \(R_P\), which
+uses departures from that background.
+
+\subsection{Particle prediction and independence}
+We optimise on fitting identities \(I\), choose iterates on \(V\), and
+score other identities \(H\). A particle contributes equal total weight
+within a class. In the cylinder simulation validation instead selects an
+initialisation and duration for a refit on all eligible particles,
+evaluated against independent field truth. Table~\ref{tab:splits} details
+the partitions. Historical scores and reference fields had already been
+inspected during method development. These retrospective comparisons
+cannot serve as a blind confirmation of the final design.
+
+For each held-out endpoint, the background and fitted fields drive the
+same observation law. Persistence repeats the preceding measured
+displacement at the native frame interval. The field fit uses other
+tracks throughout the window, including later times. This is conditional
+prediction with a known track history. It does not test forecasting a
+future flow. To compare RMS errors we resample whole held-out identities
+within each class 10\,000 times, pairing both predictions and all seeds.
+We take each root before averaging over fits and report the 2.5th and
+97.5th percentiles of the paired differences. These pointwise intervals
+condition on the fitted fields, selected window and supplied classes.
+They exclude between-flow variability and have no multiplicity adjustment.

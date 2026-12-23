@@ -1,0 +1,37 @@
+
+\begin{table}[tbp]
+\centering\small
+\caption{Experimental design at \(2\,\mathrm K\). Mean normal speed
+\(U\) is in \(\mathrm{mm\,s^{-1}}\) and heat flux \(Q\) in
+\(\mathrm{mW\,cm^{-2}}\). A recording supplies tracks only.
+E2 separates a calibration check from the test on a new flow.}
+\label{tab:case-overview}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.205\linewidth}
+>{\raggedright\arraybackslash}p{.285\linewidth}
+>{\raggedright\arraybackslash}p{.365\linewidth}@{}}
+\toprule
+ & Target & Observation law and residual & What is tested\\
+\midrule
+E1 & Periodic simulations, \(U=1.5,4\)
+ & Seven other speeds for training, \(6.5\) for selection and calibration
+ & Fields at held-out speeds, matched bandwidth, background and spline controls.\\[3pt]
+E2 & Channel simulation, \(Q=217\), 180 Hz
+ & Adapt E1 on one labelled flow and calibrate on that flow
+ & New particles in the calibration flow. \pendingrun{Independent realisation and ablations pending.}\\[3pt]
+E3 & Channel camera, \(Q=217\), 180 Hz
+ & Freeze E2 at matched flux and cadence
+ & Held-out displacements, sampled velocities, profiles and spectra.\\[3pt]
+E4 & Cylinder simulation, \(Q=910\), 1 kHz
+ & Train and calibrate on seed 262016
+ & Independent flow (262017), known and reassigned particle states, field truth after refitting.\\[3pt]
+E5 & Cylinder camera, \(Q=910\), 1 kHz
+ & Freeze E4 source model
+ & Same tracks under five attachment assumptions. Held-out displacement check.\\
+\midrule
+\explore{X} & Channel camera, \(Q=113\), 90 Hz
+ & Freeze E2, rescale imposed flow
+ & \explore{Transfer across both flux and cadence.}\\
+\bottomrule
+\end{tabular}
+\end{table}

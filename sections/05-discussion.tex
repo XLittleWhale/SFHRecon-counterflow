@@ -1,0 +1,116 @@
+% !TeX root = ../main.tex
+\section{Discussion}\label{sec:discussion}
+\subsection{What the two fields add to particle tracking}
+The distinction between the two populations is clearest in particle
+velocity. The contrast in the fluid velocities sampled by those
+populations is much smaller. In the simulated channel, the difference in sampled counterflow has the opposite
+sign to the difference in particle velocity. A return flow that is more negative on captured paths
+can outweigh a faster normal flow on free paths. This is testable
+because the same tracks give the spatial sampling of both components.
+A direct experimental check would measure the normal-fluid profile
+independently, for example by molecular tagging \cite{Marakov2015},
+and sample it at the transverse positions of the two particle classes.
+One could then test the normal-fluid contribution in
+\eqref{eq:path-contrast} without assuming that free particles follow
+the normal fluid exactly.
+
+Similarly, a spectrum of one velocity cannot determine the spectrum
+of the difference. Existing counterflow measurements have resolved
+velocity statistics across the channel \cite{Bao2018}. The spectra in
+Figure~\ref{fig:joint-spectra} instead use axial wavenumbers and both
+in-plane velocity components. Direction matters in anisotropic
+counterflow \cite{Biferale2019}. Our low-mode cross term is a candidate
+for testing across independent flows. A common model error can increase
+apparent alignment, so agreement on individual spectra would still
+leave the cross term to be checked.
+
+\subsection{What is identifiable from a particle path?}
+The same particle can respond to normal-fluid drag, acceleration of
+both components and forces exerted by a vortex. Its displacement
+constrains a combination of these effects. Boundary conditions and
+the projected momentum equations restrict how the two velocity fields
+can share that constraint. In CF217 the fitted fields agree well enough
+with their respective references to recover much of each mean profile.
+Yet their difference loses skill once the axial mean is removed.
+Small component errors need not cancel in a difference, particularly
+when the reference fluctuations of the two fluids are correlated.
+
+The comparison across geometries also depends on access to labels.
+For the periodic tests the observation law and momentum scales use
+other speeds. CF217 is a more favourable calibration problem because
+the very same simulated velocity history enters short-window training
+and residual estimation. Holding out particle identities cannot remove
+that dependence. A6 has a separate target realisation but a different
+one-frame law and a different boundary construction. It tests sensitivity
+to attachment, leaving transfer of the straight-channel model to a new
+realisation open.
+
+\subsection{Why a displacement test is necessary but insufficient}
+A particle that retains its velocity over a frame interval makes
+persistence difficult to beat. This baseline needs neither fluid field.
+Its success on captured tracks limits how much a small endpoint error
+alone can establish about the underlying velocities. Moreover, in the
+recordings the supplied classifications may themselves encode trajectory
+information beyond the prediction time. An independent measurement of
+one component, or simultaneous imaging of attachment, would help separate
+errors in the particle model from errors in the flow.
+
+Undercoverage occurs even with simulated observations. Possible sources
+include imperfect force distributions, unmodelled temporal dependence
+and evaluating the law at a single estimated field. In the camera
+recordings projection, localisation and classification add further
+uncertainty. The momentum covariance describes errors of the coarse
+equations on simulations. It supplies neither a predictive coverage
+guarantee nor confidence bands for the experimental velocities.
+
+
+\subsection{From planar counterflow to vortex-line density}
+The A6 reference makes explicit a physical input that a velocity
+fit alone cannot resolve. Its imposed vortex population gives
+\(1.57\times10^8\,\mathrm{m^{-2}}\), over two orders of magnitude
+below the equilibrium estimate used for comparison in
+Appendix~\ref{app:cyl-b}. A good fit to this reduced reference does
+not establish the momentum transfer in the apparatus.
+Recent two-fluid calculations coupled to a Vinen equation predict
+that friction near the cylinder shoulders can alter the wake
+\cite{Hu2026Wake}. Resolving that mechanism would require distinguishing
+the roles of local relative velocity and local line density in the
+friction term.
+
+A natural extension is to fit a transported vortex-line density
+\(L\) alongside both velocities, with production and decay constrained
+by a Vinen-type balance \cite{Vinen1957}. Coarse vorticity
+alone cannot count oppositely oriented lines in a tangle.
+A comparison with a Hall--Vinen--Bekarevich--Khalatnikov
+(HVBK) closure would therefore need an explicit assumption about
+polarisation. A further test is to retain the entropy transport
+and relative-velocity contribution to the chemical potential in
+the macroscopic equations \cite{Hu2026Wake} and measure their
+effect on the projected residual. Second-sound attenuation
+could constrain the appropriate path average of \(L\)
+\cite{MastracciGuo2019}. A spatially uniform \(L\) inferred from the
+imposed flux would supply no independent observation. The coarse
+momentum law could then be tested against alternatives informed by
+self-consistent vortex--normal-fluid coupling \cite{Galantucci2020}
+and vortex-ring dissipation measurements \cite{Tang2023Rings}.
+Each change of the friction law requires recalibrating the residual
+covariance. Otherwise a change in model error could be absorbed into
+the inferred motion.
+
+\subsection{Resolution and observation design}
+The projection test distinguishes spatial truncation from the error
+in the retained amplitudes. The latter may reflect sparse paths,
+misspecified forces, regularisation or incomplete optimisation.
+Appendix~\ref{app:sensitivity} quantifies the dependence on order
+and spectral penalty. Neither test establishes an inertial range.
+A bandwidth comparison would need fresh residual calibration and
+a common reference at the same physical wavelengths.
+
+Multiple views or volumetric tracking could constrain the third
+velocity component, reduce loss of particles through the sheet and
+test for anisotropy outside the plane. A probabilistic state model
+could marginalise over capture and release, using independent
+attachment labels to calibrate transition rates. Repeating the
+inversion over independent flows and plausible tracking errors would
+then separate between-flow variability from uncertainty in the
+observation law and the fitted velocities.

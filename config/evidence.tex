@@ -1,0 +1,21 @@
+\usepackage{xcolor}
+\definecolor{inference}{RGB}{22,75,149}
+\definecolor{missing}{RGB}{168,28,37}
+\definecolor{awaiting}{RGB}{174,78,0}
+% Mark claims in the review version. Clean mode keeps scientific qualifications.
+\ifdefined\cleanversion
+  \newcommand{\explore}[1]{#1}
+  \newcommand{\evidencegap}[1]{#1}
+  \newcommand{\pendingrun}[1]{#1}
+  \newcommand{\reviewonly}[1]{}
+\else
+  \newcommand{\explore}[1]{{\color{inference}#1}}
+  \newcommand{\evidencegap}[1]{{\color{missing}#1}}
+  \newcommand{\pendingrun}[1]{{\color{awaiting}#1}}
+  \newcommand{\reviewonly}[1]{#1}
+\fi
+\newcommand{\evidencekey}{\reviewonly{\par\smallskip
+  \noindent{\footnotesize\textbf{Review copy.} Black indicates documented results,
+  \explore{blue a conditional interpretation},
+  \evidencegap{red a gap in the evidence} and
+  \pendingrun{orange a pending calculation}.}\par\smallskip}}

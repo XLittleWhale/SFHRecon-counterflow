@@ -1,0 +1,598 @@
+% !TeX root = ../main.tex
+\section{Verification against reference fields and held-out tracks}
+\label{app:protocol}
+
+\subsection{Independent particles and reference fields}
+A held-out particle and an independent flow realisation test different
+forms of transfer. In the periodic and straight-channel benchmarks the
+reported field errors average the two-dimensional velocity over a grid.
+The particle score averages over observations along tracks. The cylinder
+protocol in Appendix~\ref{app:cyl-protocol} additionally separates the
+realisation used for training and calibration from the one used to test
+field recovery.
+In the CF217 simulation the remainder after dividing the particle identifier by five
+determines its use. Remainder 2 is
+used for observation training, remainders 3 and 4 for field fitting
+(\(I\)), remainder 1 for validation (\(V\)) and remainder 0 for
+held-out scoring (\(H\)). Each of the three observation checkpoints
+is paired with one initialisation of the field network. All positions
+and class segments for a given particle stay in one set. The test
+therefore measures prediction for new particles in the same CF217
+realisation used for observation training and momentum calibration.
+
+For any particle set \(S\) and class \(c\), write \(J_{p,c}\) for the
+eligible intervals of particle \(p\) in that class and \(S_c\) for the
+particles in \(S\) with at least one such interval. The class mean of
+an interval quantity \(a_{p,j}\) in \eqref{eq:balanced} is
+\[
+ \langle a\rangle_{S,c}
+   =\frac{1}{|S_c|}\sum_{p\in S_c}\frac{1}{|J_{p,c}|}
+                     \sum_{j\in J_{p,c}}a_{p,j}.
+\]
+Track length therefore does not change a particle's total weight within
+its class. The score on \(V\) selects the field (Appendix~\ref{app:time-grids})
+and the score on \(H\) evaluates its predictions.
+
+At \(1\,\mathrm{ms}\) sampling, the \(95\,\mathrm{ms}\) periodic runs select updates 600, 600 and 550 at the lower speed and 530, 540 and 510 at the higher speed.
+The time-spline control uses a learning rate of \(10^{-4}\). CF217
+uses 49 evaluation frames beginning one camera interval after seeding.
+The \(267\,\mathrm{ms}\) fit grid covers the \(48/180\,\mathrm s\)
+spanned by those frames.
+
+For the periodic benchmarks at \(U=1.5\) and \(4.0\,\mathrm{mm\,s^{-1}}\),
+normalising the vector RMS errors by the reference RMS speed gives
+\(11.2\%\) and \(12.8\%\) for normal fluid, and \(16.3\%\) and \(14.7\%\)
+for superfluid, respectively. In CF217, fitting changes these errors
+from \(45.6\%\) to \(26.2\%\) and from \(64.4\%\) to \(28.8\%\).
+The likelihood scores in Table~\ref{tab:latest-simulation-performance} use displacements scaled by \(U\delta_0\)
+and are compared on the same observations.
+
+\input{result_figures/performance_table}
+
+\subsection{Experimental windows and endpoint errors}\label{app:camera-protocol}
+The CF217 camera tables in this appendix refer to the original window starting
+at frame 333. Figure~\ref{fig:window-check} and the accompanying text
+give the separate fitting-only window check.
+The original analysis takes one \(100\,\mathrm{ms}\) window from each recording with both classes represented in all three active splits. The lower-flux window begins at
+frame 184 (\(2.0444\,\mathrm{s}\), \(90\,\mathrm{Hz}\)), and the higher-flux
+window at frame 333 (\(1.850\,\mathrm{s}\), \(180\,\mathrm{Hz}\)).
+Remainders 3 and 4 supply fitting tracks, 1 supplies validation tracks,
+and 0 supplies held-out tracks. A gap or class change starts a new segment;
+its first displacement initialises the particle velocity. Only subsequent
+native endpoints contribute to the scores. Internal integration steps
+are at most \(1\,\mathrm{ms}\).
+
+For a particle and interval let \(\vect e_{p,j}\) be the predictive mean
+displacement minus the observed displacement in physical units. For each
+seed and class the endpoint error in Table~\ref{tab:camera-endpoints} is
+\(\langle|\vect e_{p,j}|^2\rangle_{H,c}^{1/2}\), with equal weight per
+particle as defined above. The table averages these RMS values across
+seeds after taking the square root. Counts below refer to distinct
+identities within each class and to scored native intervals. The same
+observations enter all three paired fits.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{Held-out camera observations and class-specific negative log
+ likelihood per millisecond, averaged across seeds. Heat flux is given
+ in \(\mathrm{mW\,cm^{-2}}\).}
+ \label{tab:camera-classes}
+ \begin{tabular}{@{}rlrrrr@{}}
+ \toprule
+ Flux & Class & Particles & Intervals & Background & Fitted\\
+ \midrule
+ 113 & Free     & 18 & 65  & 4.038 & 2.664\\
+     & Captured & 19 & 69  & 1.907 & 1.384\\
+ 217 & Free     & 38 & 119 & 1.427 & 0.946\\
+     & Captured & 37 & 105 & 1.043 & 0.808\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Figure~\ref{fig:profiles} shows the three-fit summary for CF217.
+Both original windows used the CF217 spatial transform, the first \(100\,\mathrm{ms}\)
+of its temporal factor and a budget of 200 updates. In seed order
+301030--301032 the selected updates were 140, 140 and 170 at the lower
+flux and 200 for all three at the higher flux. Fields were exported
+every \(2\,\mathrm{ms}\) on 65 wall-normal and 32 periodic nodes.
+In CF113 the three centreline superfluid estimates were \(-8.69\),
+\(+1.65\) and \(+2.52\,\mathrm{mm\,s^{-1}}\). The ambiguous sign
+motivates treating this lower-flux case as a transfer diagnostic.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{Prediction of the next observed displacement in each camera window.
+ Errors are RMS distances in \(\mu\mathrm m\) between measured endpoints and
+ predictive means for free (\(F\)) and captured (\(C\)) particles. The last
+ column gives the class-balanced negative log likelihood per millisecond.
+ Each value averages three paired fits. A lower value in any score column indicates better prediction.}
+ \label{tab:camera-endpoints}
+ \begin{tabular}{@{}rlrrr@{}}
+ \toprule
+ \(Q\) (\(\mathrm{mW\,cm^{-2}}\)) & Field & Free & Captured & NLL/ms\\
+ \midrule
+ 113 & Background & 10.81 & 40.48 & 2.973\\
+     & Fitted     & 10.06 & 36.30 & 2.024\\
+ 217 & Background & 12.21 & 22.88 & 1.235\\
+     & Fitted     &  9.21 & 20.16 & 0.877\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The gain varies across individual particles (Figure~\ref{fig:camera-pids}).
+At the higher flux, 30 of 38 free and 28 of 37 captured particles have
+smaller endpoint errors after fitting. At the lower flux the respective
+counts are 9 of 18 and 12 of 19. The free-particle RMS error there falls
+even though only half of those particles improve.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.82\linewidth]{camera_particle_error_changes.pdf}
+ \caption{Distribution of the change in endpoint error across held-out
+ particles. Each curve gives the fraction of a class with an error change at
+ or below the indicated value. Each particle contributes one difference
+ averaged over the three paired seeds. Negative values favour the fit.}
+ \label{fig:camera-pids}
+\end{figure}
+
+\subsection{Predictive coverage at a camera endpoint}\label{app:coverage}
+For each channel case we evaluate the entire predictive distribution at each
+held-out displacement, before updating the captured state by
+\eqref{eq:filter}. Let \(F_x\) be the predicted marginal distribution
+function for its first coordinate and \(F_{y\mid x}\) the conditional
+distribution function for its second. For the mixture in
+\eqref{eq:endpoint-mixture} the latter weights each component in
+proportion to \(w_a\) times its marginal density at the observed \(d_x\).
+Writing \(\Phi\) for the standard normal distribution function, the
+Rosenblatt transform \cite{Rosenblatt1952} gives the coverage criterion
+\[
+ \big[\Phi^{-1}(F_x(d_x))\big]^2+
+ \big[\Phi^{-1}(F_{y\mid x}(d_y\mid d_x))\big]^2
+ \ \leq\ \chi^2_{2,0.90}\simeq 4.605 .
+\]
+Under the predictive law the transformed coordinates are independent
+standard normals. The criterion thus defines a nominal \(90\%\)
+region, whose shape in displacement coordinates depends on the full
+density. We average its indicator over held-out intervals within each
+particle and then over particles of the same class. We repeat the calculation at four probability levels, then average
+over paired fits. The spread is the particle-weighted mean of the
+square root of the trace of the predictive covariance in physical units.
+For A6 we use the selected native law without the extra variance used
+during optimisation. We report coverage only for A6.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Empirical coverage (\%) at four nominal levels, and mean
+predictive spread in \(\mu\mathrm m\). A6 rows use the same held-out
+particles with different state assignments.}
+\label{tab:coverage}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Window & State & 50\% & 80\% & 90\% & 95\% & Spread\\
+\midrule
+CF217 simulation & Free &13.3&23.6&29.3&35.4&4.13\\
+& Captured &21.8&42.8&54.8&64.0&9.54\\
+CF113 camera & Free &5.0&9.3&11.3&14.9&2.25\\
+& Captured &7.2&12.9&21.2&24.2&21.39\\
+CF217 camera & Free &12.9&26.5&41.2&46.8&4.07\\
+& Captured &38.2&63.3&78.0&83.5&21.11\\
+A6 camera & All captured &2.4&5.6&7.1&9.1&--\\
+& All free &1.4&2.6&4.0&4.8&--\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Field projection and spectral diagnostics}\label{app:field-diagnostics}
+For reconstruction \(\widehat{\vect u}_f\) and reference \(\vect u_f^*\),
+the dimensional and relative full-window errors are
+\begin{equation}
+ \mathrm{RMSE}_f=\|\widehat{\vect u}_f-\vect u_f^*\|_W,\qquad
+ \varepsilon_f=\mathrm{RMSE}_f/\|\vect u_f^*\|_W,\qquad
+ \|\vect w\|_W^2=\langle|\vect w|^2\rangle_{t,\Omega}.
+ \label{eq:fieldmetric}
+\end{equation}
+The brackets denote a normalised space--time average of the squared
+Euclidean vector norm. The CF217 grid gives the two sidewall columns
+half weight and the periodic direction uniform weight. The periodic values in \eqref{eq:fieldmetric} use the bandwidth-matched reference and the channel values use the full saved grid. For the channel projection diagnostic, let \(P_f\) be the weighted orthogonal projector onto the perturbation basis, applied separately at each saved time. Its best fit is \(\vect u_f^\dagger=\vect u_{f,0}+P_f(\vect u_f^*-\vect u_{f,0})\), so
+\begin{equation}
+ \underbrace{\|\widehat{\vect u}_f-\vect u_f^*\|_W^2}_{\text{total error}}
+    =\underbrace{\|\vect u_f^\dagger-\vect u_f^*\|_W^2}_{\text{spatial truncation}}
+     +\underbrace{\|\widehat{\vect u}_f-\vect u_f^\dagger\|_W^2}_{\text{error in retained modes}} .
+ \label{eq:projectionerror}
+\end{equation}
+The difference between reference and projection is orthogonal to the
+retained modes under this quadrature. The first
+term on the right is the minimum squared field error attainable in the
+basis, even if every coefficient is chosen separately at each time.
+The second measures how far the fitted coefficients lie from that
+optimum. It includes the combined effects of the observations, momentum
+constraint, regularisation and optimisation.
+
+To localise the fluctuation energy in wavelength, let \(\widetilde{\vect u}_{f,m}\) be the
+normalised discrete Fourier coefficient of the two-component velocity
+along the periodic direction \(y\). For \(k_m=2\pi m/L_y\) and \(\Delta k=2\pi/L_y\), the one-sided streamwise energy spectrum is
+\begin{equation}
+ E_f^y(k_m)=\frac{\gamma_m}{2\Delta k}
+     \big\langle|\widetilde{\vect u}_{f,m}(x,t)|^2\big\rangle_{x,t},
+ \qquad
+ R_f^{4:12}=
+  \frac{\sum_{m=4}^{12}E_{f,\mathrm{rec}}^y(k_m)}
+       {\sum_{m=4}^{12}E_{f,\mathrm{ref}}^y(k_m)} .
+ \label{eq:spectrum}
+\end{equation}
+Here \(\gamma_m=2\) for paired frequencies and 1 for the zero and
+Nyquist modes. With this normalisation,
+\(\sum_{m\ge0}E_f^y(k_m)\Delta k=\tfrac12\langle|\vect u_f|^2\rangle\)
+is kinetic energy per unit mass of component \(f\). The zero mode contains the instantaneous axial mean.
+For modes 4--12 the mean energy ratios of the normal fluid and
+superfluid are 0.741 and 0.247 at the lower speed, 0.665 and 0.410
+at the higher speed, and 0.171 and 0.118 in CF217. The corresponding
+alignments are 0.522 and 0.290, 0.645 and 0.577, and 0.107 and 0.122.
+The simulation diagnostics retain all twelve individual modes, including
+those with negative skill. There is no reference energy denominator in
+the recordings.
+
+\subsection{Matched-budget controls}
+Table~\ref{tab:periodic} compares the same tracks, likelihood, spatial
+basis and update budgets. The global time spline has 119\,808 parameters
+and the network 196\,320. Step sizes were selected separately
+(Appendix~\ref{app:training}). In CF217, the transferred covariance and
+covariance-scaled output give mean relative errors of \(45.50\%\)
+(normal) and \(63.95\%\) (superfluid) at 200 updates. With the same
+frozen observation models, channel calibration and gradient-based
+output scaling give errors of \(26.18\%\) and \(28.79\%\), respectively.
+The corresponding class-balanced held-out scores decrease from
+\(6.023\) to \(2.613\) per millisecond.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{Full-window vector RMS errors in \(\mathrm{mm\,s^{-1}}\) for the periodic simulations. Each row averages the errors of three validation-selected fields. \(U\) is in \(\mathrm{mm\,s^{-1}}\).}
+ \label{tab:periodic}
+ \begin{tabular}{@{}rrlrr@{}}
+ \toprule
+ \(U\) & Update budget & Time representation & Normal fluid & Superfluid \\
+ \midrule
+ 1.5 & 200 & Spline & 0.901 & 0.928 \\
+ 1.5 & 200 & Neural network & 0.413 & 0.380 \\
+ 1.5 & 600 & Spline & 0.900 & 0.899 \\
+ 1.5 & 600 & Neural network & 0.196 & 0.338 \\
+ 4.0 & 200 & Spline & 2.141 & 2.413 \\
+ 4.0 & 200 & Neural network & 0.643 & 0.850 \\
+ 4.0 & 600 & Spline & 2.091 & 2.264 \\
+ 4.0 & 600 & Neural network & 0.581 & 0.809 \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Straight-channel controls and variation across initialisations}
+Table~\ref{tab:ablation} varies two choices separately. The residual
+metric sets the penalty for a given momentum imbalance. The output
+scale sets the change in field coefficients for a given network
+output. This exploratory comparison cannot separate stable main effects or establish convergence. Over 20 updates with a single seed, both field errors fall
+substantially only when the calibrated metric is paired with the
+gradient-based mode scale. Table~\ref{tab:channelseeds} gives the
+corresponding three-seed results at the longer budget.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{CF217 factorial comparison using seed 301030. Errors and
+ held-out scores use the checkpoint selected within 20 updates.
+ The last column is the class-balanced held-out negative log likelihood
+ per millisecond.}
+ \label{tab:ablation}
+ \begin{tabular}{@{}llrrr@{}}
+ \toprule
+ Residual prior & Output scale & Normal (\%) & Superfluid (\%) & Test NLL/ms\\
+ \midrule
+ Projected  & Covariance-scaled & 45.49 & 64.28 & 6.171\\
+ Calibrated & Covariance-scaled & 45.50 & 64.69 & 6.184\\
+ Projected  & Gradient-based    & 45.16 & 64.43 & 6.053\\
+ Calibrated & Gradient-based    & 29.54 & 43.97 & 3.103\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+ \centering
+ \caption{CF217 calibrated PINN results at the selected checkpoints in the
+ 200-update runs. The two central columns give relative vector RMS
+ errors in percent. The final column uses the held-out score of
+ Table~\ref{tab:ablation}.}
+ \label{tab:channelseeds}
+ \begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ Seed & Selected update & Normal & Superfluid & Test NLL/ms\\
+ \midrule
+ 301030 & 60 & 26.23 & 28.92 & 2.653\\
+ 301031 & 70 & 26.21 & 28.84 & 2.611\\
+ 301032 & 60 & 26.10 & 28.62 & 2.574\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Spatial order and regularisation}\label{app:sensitivity}
+In the A6 target simulation we project each reference frame onto the
+same obstacle-adapted spaces used in the fit, varying only the order.
+For orders 6, 8 and 10 the normal-fluid RMS floors are 6.556, 6.110
+and \(5.284\,\mathrm{mm\,s^{-1}}\). The corresponding superfluid
+floors are 1.840, 1.729 and \(1.688\,\mathrm{mm\,s^{-1}}\).
+At order eight the recorded-state fit leaves retained errors of
+2.778 and \(4.506\,\mathrm{mm\,s^{-1}}\), respectively. Spatial
+truncation accounts for 83\% of the normal-fluid squared error but
+only 13\% of the superfluid error. Orders six and ten are projections
+with access to the truth, not additional inversions.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Short-budget periodic sensitivity at \(U=4\,\mathrm{mm\,s^{-1}}\).
+Triples are \(n,s,w\), averaged after scoring three separate fits.
+The ratio \(R\) and skill \(S\) refer to modes 4--12.}
+\label{tab:sensitivity}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Factor & RMS error (\(\mathrm{mm\,s^{-1}}\)) & \(R\) & \(S\)\\
+\midrule
+0 &1.449 / 1.545 / 1.178 &.948 / 1.170 / .925 &$-.182$ / $-.559$ / $-.541$\\
+1 &1.351 / 1.350 / 1.060 &.926 / .624 / .573 &$-.116$ / $-.113$ / $-.260$\\
+4 &1.288 / 1.180 / 1.025 &.611 / .289 / .274 &.162 / .153 / $-.002$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\explore{We multiply only \(\lambda_h\) in \eqref{eq:objective}
+by the indicated factor. With unchanged initialisations and
+validation rules all nine fits select the last of 40 updates.
+The unmodified runs reproduce the original validation scores through
+that update. Stronger smoothing improves early error while removing
+energy (Table~\ref{tab:sensitivity}). In particular, nearly equal
+high-band energies without smoothing can conceal poor alignment.}
+The 600-step comparison uses the original weight throughout.
+
+\subsection{Sensitivity of directional spectra}\label{app:bands}
+We regress \(\log E\) on \(\log k\) with an intercept and equal mode
+weights, using both velocity components. Axial wavenumbers are
+\(2\pi m/L_y\) and transverse cosine wavenumbers are \(\pi m/L_x\).
+The channel band 10--50 \(\mathrm{cm^{-1}}\) includes only axial modes
+2--6. Three of the five lie in the poorly recovered upper band.
+For the CF113 superfluid the axial slope varies from \(-4.01\) to
+\(-3.28\) across fits. In A6 we fit every assignment over the whole
+band and on both sides of 22, 25 and \(28\,\mathrm{cm^{-1}}\), allowing
+separate intercepts. The all-captured axial superfluid slope over
+10--50 is \(-9.26\). Moving the upper edge of the lower band from 22
+to 28 changes its slope from \(-1.82\) to \(-5.91\). The central split
+falls between axial orders 8 and 9. Beyond order 8 the cylinder wall
+correction itself adds spatial variation.
+
+The A6 grid has \(80\times84\) cell centres. For the axial Fourier
+transform we retain the 72 complete columns that miss the disk. For the
+transverse cosine transform we retain the 76 complete rows. We compute
+the energy on each line before averaging over lines and frames 44--49.
+The resulting spectra sample different parts of the fluid in the two
+directions. In particular, the axial average excludes the strip directly
+downstream of the cylinder. Table~\ref{tab:a6-slopes} reports the directional slopes.
+
+\begin{table}[!htbp]
+ \centering
+ \caption{A6 finite-band exponents \(p\) in \(E(k)\propto k^p\) for each
+ assignment of the experimental tracks. Subscripts \(n,s\) identify the
+ normal fluid and superfluid.}
+ \label{tab:a6-slopes}
+ \begin{tabular}{llrrrr}
+ \toprule
+ Assignment & \(k\) (\(\mathrm{cm^{-1}}\)) & \(p_{n,y}\) & \(p_{s,y}\) & \(p_{n,x}\) & \(p_{s,x}\)\\
+ \midrule
+ All captured & 10--25 & -1.75 & -1.55 & -4.76 & -4.52\\
+  & 25--50 & -6.61 & -6.59 & -4.91 & -5.01\\
+ All free & 10--25 & -1.91 & -4.27 & -4.30 & -4.06\\
+ & 25--50 & -6.58 & -7.76 & -4.72 & -6.33\\
+ Random draw 1 & 10--25 & -1.44 & -2.68 & -4.56 & -4.67\\
+  & 25--50 & -7.52 & -7.49 & -4.63 & -4.93\\
+ Random draw 2 & 10--25 & -2.18 & -2.42 & -4.42 & -3.87\\
+  & 25--50 & -7.89 & -8.33 & -5.07 & -5.22\\
+ Random draw 3 & 10--25 & -1.38 & -3.15 & -4.35 & -4.41\\
+  & 25--50 & -5.25 & -7.80 & -4.13 & -5.13\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Paired particle-state assignments in the cylinder}\label{app:cyl-protocol}
+The source and target simulations used seeds 262016 and 262017. Of the
+20\,799 retained target intervals, 15\,343 had a recorded attachment. We fixed
+the eligible intervals (Appendix~\ref{app:cyl-obs}) before assigning
+states. In the known-state control each interval retained its physical
+label. Each random draw assigned half the identities in each split
+(rounded down) to capture and the rest to free motion, keeping each
+label fixed through the window. Draws 1, 2 and 3 use seeds 71001, 71002 and 71003, respectively.
+
+For all assignments, each identity carried equal total weight. The
+minimum validation NLL selected the field across three initialisations
+(301030--301032) and their iterates, including the background at step
+zero. In simulation, 409 particles supplied the fit and 101 the
+validation score over 600 updates. We refitted all 510 particles from
+the chosen initialisation to the selected step. For each fluid we average the squared vector difference over
+50 frames and the fluid nodes of the \(705\times736\) reference grid (transverse by axial),
+then take the square root. The two sidewall columns have half weight.
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{Cylinder simulation. Velocity vector RMS errors
+ (\(\mathrm{mm\,s^{-1}}\)) over the full fluid domain and in the annulus
+ \(R<r\leq3R\) about the cylinder centre.}
+ \label{tab:cyl-sim-g3}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+ & \multicolumn{2}{c}{Full domain} & \multicolumn{2}{c}{Annulus}\\
+ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+ Field or assignment & Normal & Superfluid & Normal & Superfluid\\
+ \midrule
+ Background   & 14.43 &   8.06 & 38.36 & 10.06\\
+ Known states &  6.71 &   4.83 & 17.07 &  9.16\\
+ All captured &  8.23 &   5.83 & 18.25 &  9.19\\
+ All free     & 23.28 & 104.58 & 20.13 & 77.07\\
+ Random, draw 1 & 10.31 &   8.23 & 18.49 & 12.97\\
+ Random, draw 2 & 16.17 &  48.95 & 16.62 & 31.21\\
+ Random, draw 3 & 10.99 &   8.69 & 25.07 &  9.66\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+Fitting-particle coverage determined the camera window. The fit,
+validation and test splits contained 255, 121 and 143 particles
+(1\,021, 489 and 585 intervals). Validation selected the iterate within
+200 updates. For each paired confidence interval we resampled the test identities
+10\,000 times, keeping all endpoints and both predictions for each
+particle. The 2.5th and 97.5th percentiles describe particle sampling
+variation within this window with the fitted fields held fixed.
+
+\begin{table}[!htbp]
+ \centering\small
+ \caption{A6 held-out endpoint RMS errors (\(\mu\mathrm m\)). Each row
+ uses its assigned branch for both the background and fitted fields.
+ Differences are relative to the all-captured fit. NLL uses the native
+ density of displacement scaled by \(U\Delta t\).}
+ \label{tab:cyl-exp-g3}
+ \begin{tabular}{@{}lrrrrl@{}}
+ \toprule
+ Assignment & Background & Fitted & NLL & Difference & 95\% interval\\
+ \midrule
+ All captured & 22.19 & 18.13 & 120.34 & 0.00 & \textemdash\\
+ All free     & 30.34 & 24.05 & 806.36 & 5.92 & \([2.13,9.69]\)\\
+ Random, draw 1 & 26.18 & 20.43 & 750.43 & 2.30 & \([0.31,4.69]\)\\
+ Random, draw 2 & 25.98 & 20.03 & 838.29 & 1.90 & \([-0.26,4.78]\)\\
+ Random, draw 3 & 26.25 & 21.17 & 794.34 & 3.04 & \([1.11,5.05]\)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+\subsection{Denominators and paired checks}
+Table~\ref{tab:denominators} gives the signal scale in each skill
+calculation. For example, the normal-fluid temporal signal at the lower
+periodic speed is only \(0.025\,\mathrm{mm\,s^{-1}}\). Scores for this
+part of the field can change substantially with small absolute errors.
+Table~\ref{tab:paired-checks} adds the simulation controls to the paired camera intervals in
+Figure~\ref{fig:endpoint}. The lower-flux free-particle comparison with
+the background also includes zero.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{RMS amplitude of the reference departure \(\|a\|\) in
+\(\mathrm{mm\,s^{-1}}\) for Table~\ref{tab:skill}. Each triple gives
+normal fluid, superfluid and relative velocity.}
+\label{tab:denominators}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity & Periodic 1.5 & Periodic 4.0 & CF217\\
+\midrule
+Mean profile & .815 / .777 / .244 & 1.149 / 1.337 / .338 & 3.242 / 7.155 / 6.167\\
+Axial variation & .386 / .545 / .465 & 1.825 / 2.102 / .989 & 2.942 / 2.957 / 1.761\\
+Time variation & .025 / .121 / .124 & .262 / .657 / .633 & 1.873 / 2.024 / 1.670\\
+Modes 1--3 & .374 / .490 / .402 & 1.778 / 1.999 / .805 & 2.681 / 2.613 / 1.196\\
+Modes 4--12 & .095 / .239 / .234 & .410 / .648 / .576 & 1.152 / 1.263 / 1.162\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Persistence RMS error and paired 95\% intervals for fitted
+minus control RMS error in \(\mu\mathrm m\). The two rightmost columns
+identify the control subtracted.}
+\label{tab:paired-checks}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Case & Assignment & Persistence & vs.\ background & vs.\ persistence\\
+\midrule
+CF217 sim. & Free &31.08&$[-10.09,-4.18]$&$[-19.10,-11.77]$\\
+ &Captured &13.98&$[-9.04,-6.83]$&$[1.47,3.24]$\\
+CF113 camera &Free &10.90&$[-3.03,1.36]$&$[-2.56,0.89]$\\
+ &Captured &23.19&$[-7.38,-1.01]$&$[8.24,17.93]$\\
+CF217 camera &Free &9.93&$[-4.10,-1.91]$&$[-1.58,0.14]$\\
+ &Captured &14.64&$[-4.62,-0.91]$&$[3.20,7.56]$\\
+A6 camera &All captured &14.07&$[-5.09,-3.06]$&$[3.46,4.66]$\\
+ &All free &14.07&$[-8.59,-4.10]$&$[6.27,13.80]$\\
+ &Draw 1 &14.07&$[-7.68,-3.84]$&$[4.40,8.72]$\\
+ &Draw 2 &14.07&$[-7.97,-3.97]$&$[3.82,8.76]$\\
+ &Draw 3 &14.07&$[-6.86,-3.23]$&$[5.17,9.15]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Particle sampling and spectral checks}\label{app:path-statistics}
+The three channel datasets use the same held-out intervals as the
+endpoint evaluation. We match the original particle identifier and
+frame to the trajectory archive, verifying both the target displacement
+and the preceding secant. For the simulation we use the recorded
+positions within the same periodic segment. In the camera data the
+source coordinates use the scale given in Appendix~\ref{app:training}.
+For \eqref{eq:path-sample} we interpolate linearly in time and bilinearly
+in space on the stored grids, extending the axial coordinate periodically.
+The history pilot used for prediction in Appendix~\ref{app:endpoint}
+is not an observed path. We therefore use the measured coordinates at
+both endpoints for these retrospective statistics. The comparison
+with a mean profile first averages each field over axial position and
+time, then evaluates that profile at the two measured transverse
+coordinates.
+
+For each class we average the eligible intervals of a particle and
+then give every particle in that class equal weight. A particle that
+changes state may contribute to both class means. For cross-class
+contrasts we resample the union of held-out identities with replacement
+10\,000 times (seed 17193). Both class means use the same multiplicity
+for a shared identity and their own denominators. All three fitted
+fields use the same resample. The statistic is the mean of the three
+contrasts, with pointwise percentile intervals conditional on the
+fields. This differs from resampling within a single class for a
+comparison between predictors. Neither procedure includes uncertainty
+in the original labels.
+
+For the within-particle check we keep only identities with eligible
+intervals in both classes, giving 67, 7 and 17 identities in the
+simulation, CF113 and CF217 recordings, respectively. Each identity
+contributes a single paired difference between its two class means.
+We repeat the resampling on these identities. The fitted contrasts
+\(D(W_y)\) are \(-0.26\), \(0.40\) and \(0.03\,\mathrm{mm\,s^{-1}}\),
+with respective intervals \([-0.48,-0.05]\), \([-0.32,1.04]\)
+and \([-0.31,0.34]\). In simulation the fitted interval excludes
+zero while the reference interval includes it. Resampling particles
+does not account for reconstruction bias. The two states occur at
+different times and positions, and the comparison excludes particles
+seen in only one state.
+
+Using just the first endpoint changes \(D(W_y)\)
+from \(-0.514\) to \(-0.508\,\mathrm{mm\,s^{-1}}\) in simulation,
+from 0.277 to 0.300 in CF113 and from 0.080 to 0.086 in CF217.
+With both endpoints, the respective ranges across paired fits are
+\([-0.519,-0.505]\), \([-0.390,1.318]\) and
+\([0.040,0.129]\,\mathrm{mm\,s^{-1}}\).
+The fitted mean profiles alone give \(-0.378,-0.113,0.103\)
+in the same order. In particular, the lower-flux contrast depends on
+the fitted realisation of the observation model and field network.
+
+For the particle structure function at lag \(\ell\) we require
+\(\ell\) consecutive scored intervals of one class within the same
+segment, and the preceding history displacement. Each particle with
+an eligible pair receives equal total weight at that lag. In the
+simulation the additional history restriction in
+Section~\ref{sec:joint-statistics} leaves 77 of 173 free intervals
+(39 particles) and 3439 of 3922 captured intervals (103 particles)
+at lag one. With this restriction the reference and fitted \(D(W_y)\)
+are \(-1.33\) and \(-0.67\,\mathrm{mm\,s^{-1}}\), respectively.
+In the recordings the original segmentation already breaks at supplied
+label changes. The available histories become short at large lags.
+At eight frames CF217 camera data have just one free and two captured
+identities with qualifying pairs. We restrict the table to the first
+three lags, for which each group has at least ten contributing identities.
+
+For the spectral diagnostic we compute the cross term directly from
+the complex Fourier coefficients and check \eqref{eq:cancellation}
+against the spectrum of the pointwise difference. All three auto-spectra
+integrate to half the corresponding mean-square velocity in each band
+using the quadrature of \eqref{eq:spectrum}. Slopes use the regressions
+in Appendix~\ref{app:bands}. In the CF217 recording the relative-velocity
+slopes across the three fits span \(-1.78\) to \(-1.53\) for modes 2--6.
+Omitting mode 6 gives \(-1.54\) to \(-1.37\), and omitting mode 2
+gives \(-2.11\) to \(-1.75\). These checks vary the fitted interval
+on fixed fields. Testing the effect of the spatial basis would require
+new inversions.

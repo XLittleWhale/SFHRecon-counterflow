@@ -1,0 +1,245 @@
+% !TeX root = ../main.tex
+\section{Reconstruction from particle tracks}\label{sec:methodology}
+
+For each usable interval the camera supplies two positions and a time
+increment. The particle-likelihood PINN infers the velocity fields that make the observed
+displacements likely and satisfy the two-fluid momentum balance to
+within its calibrated error. Two sets of parameters play different
+roles in Figure~\ref{fig:workflow}. The parameters \(\phi\) describe the
+response of a particle to a given flow and are learned from simulations.
+The parameters \(\theta\) describe the time evolution of the unknown
+flow and are fitted to the target tracks.
+
+The calculation has two stages. First, the reference solver of
+Section~\ref{sec:theory} supplies fields, tracks and hidden force
+labels. We fit the conditional particle law to these labels and
+displacements, project the reference fields onto the admissible modes
+and calibrate the covariance of their momentum residuals. Second,
+we freeze the observation law and the residual weights. Only the
+field parameters change in the target fit. A held-out displacement
+and an error against simulated velocity truth then test different
+consequences of the same solution (Section~\ref{sec:validation}).
+
+\begin{figure}[!ht]
+ \centering
+ \input{figures/reconstruction-workflow}
+ \caption{Reconstruction of the two velocity fields from classified tracks.
+ Labelled simulations fix the particle law \(\widehat\phi\) and the residual
+ metric \(\mathsf B_{\rm res}^{-1}\). For each fluid, \(D_t\vect u_f=\partial_t\vect u_f+
+ (\vect u_f\!\cdot\!\nabla)\vect u_f\).
+ The vector \(r_{\theta,\ell}\) stacks the projected increments of both fluids
+ on time grid \(\ell\). \(\mathcal R\) collects the modal regularisers.
+ Validation tracks select \(\widehat\theta\). The fitted fields can then be
+ sampled on a common grid or along held-out paths. The tracks and flow panels
+ are schematic. Shading shows relative axial speed within each panel.
+ Streamline arrows indicate the opposing mean flows.}
+ \label{fig:workflow}
+\end{figure}
+
+\subsection{Particle observation model}\label{sec:probability}
+
+Given a trial flow \(\vect u=(\vect u_n,\vect u_s)\), the observation
+model predicts the probability density of a particle's next displacement.
+The force balance maps each possible history of the unresolved forces
+to a displacement. We learn the distribution of those histories from
+labelled simulations and integrate over them to obtain the camera likelihood
+in the periodic and straight-channel cases described below. For the
+cylinder we learn a one-frame displacement density directly from a
+separate realisation (Appendix~\ref{app:cyl-obs}).
+
+Consider successive positions \(\vect x_j,\vect x_{j+1}\) at times
+\(t_j,t_{j+1}\) on a segment of known class \(c\) (free or captured).
+Write \(\mathcal H_j=\{(t_i,\vect x_i)\}_{i\le j}\) for the available
+track history and \(Z\) for the hidden quantities over the interval.
+In units of \(U\delta_0\), with mean normal speed \(U\) and
+\(\delta_0=1\,\mathrm{ms}\), the observed and predicted displacements are
+\begin{equation}
+ \vect d_j=\frac{\vect x_{j+1}-\vect x_j}{U\delta_0},\qquad
+ \vect D_{j,c}(\vect u,Z)=\frac{1}{U\delta_0}\int_{t_j}^{t_{j+1}}
+                 \vect v_{p,c}(t;\vect u,Z)\,\dd t .
+ \label{eq:camera-data}
+\end{equation}
+Here \(\vect v_{p,c}\) solves the class-\(c\) force balance \eqref{eq:particle} on the measured interval
+\(\Delta_j=t_{j+1}-t_j\), starting from the velocity estimated over the preceding frame interval
+\(\bar{\vect v}_j=(\vect x_j-\vect x_{j-1})/(t_j-t_{j-1})\).
+With isotropic Gaussian endpoint noise, the predictive density is
+\begin{equation}
+ p_\phi(\vect d_j\mid\mathcal H_j,\vect u,c)
+ =\int
+   \underbrace{\mathcal N_2\!\left(\vect d_j;\vect D_{j,c}(\vect u,Z),
+                           \sigma_{{\rm obs},c}^2 I_2\right)}
+              _{\text{conditional endpoint density}}
+   \,\underbrace{\mathbb P_{\phi,c}(\dd Z\mid\mathcal H_j,\vect u)}
+              _{\text{hidden-state law}} .
+ \label{eq:likelihood}
+\end{equation}
+Here \(\mathcal N_2\) is a bivariate normal density,
+\(\sigma_{{\rm obs},c}\) is the noise standard deviation in each scaled
+coordinate and \(I_2\) is the planar identity. The integral includes a sum over discrete vortex
+signs during capture. A camera interval contributes one observed
+displacement, irrespective of the number of internal force evaluations.
+
+The hidden variables follow from \eqref{eq:particle}. For a free
+particle, write \(\dot{\vect v}_p=-\vect v_p/\tau_p+\vect a_F\), with
+drag relaxation time \(\tau_p\). The full simulation fields and their
+modal projection give different values of \(\vect a_F\) at the same
+point and time. For a captured particle the vortex sign \(\sigma\)
+sets the direction of the transverse force, and the anchor offset
+\(\vect b\) sets the tension. The corresponding training label at a force evaluation is
+\begin{equation}
+ z_c=
+ \begin{cases}
+  \dfrac{\tau_p}{U}(\vect a_F^{\rm full}-\vect a_F^{\rm res})\in\R^2,
+       &c=F\quad\text{(free)},\\[4pt]
+  (\sigma,\widetilde{\vect b}),\quad \sigma\in\{-1,+1\},\quad \widetilde{\vect b}=\vect b/a_p,
+       &c=C\quad\text{(captured)} .
+ \end{cases}
+ \label{eq:hidden-quantities}
+\end{equation}
+The free correction adds \(Uz_F/\tau_p\) to the resolved acceleration.
+During capture the model also integrates over a Gaussian force
+correction with fixed simulation statistics.
+
+We query the flow along \(\vect x_j+(t-t_j)\bar{\vect v}_j\).
+The input \(X\) combines five recent track samples, the two slips
+\((\vect u_f-\bar{\vect v}_j)/U\), the gradients \(\delta_0\nabla\vect u_f\),
+and fixed case parameters. For each class a recurrent encoder reads
+the track samples and a feedforward network combines them with the flow
+inputs. The network outputs and the densities they define are
+\begin{equation}
+ \begin{aligned}
+ (\mu_F,\Sigma_F)&=\mathrm{NN}_{\phi,F}(X),&
+ g_{\phi,F}(z_F\mid X)&=\mathcal N_2(z_F;\mu_F,\Sigma_F),\\
+ (\pi_\sigma,\mu_\sigma,\Sigma_\sigma)_{\sigma=\pm1}&=\mathrm{NN}_{\phi,C}(X),&
+ g_{\phi,C}(\sigma,\widetilde{\vect b}\mid X)&=\pi_\sigma\,\mathcal N_2(\widetilde{\vect b};\mu_\sigma,\Sigma_\sigma).
+ \end{aligned}
+ \label{eq:caplaw}
+\end{equation}
+Here \(\pi_\sigma\) is the probability of sign \(\sigma\), and \(\mu,\Sigma\)
+are conditional means and covariances. For free motion the density of
+the force history in \eqref{eq:likelihood} is
+\(\prod_k g_{\phi,F}(z_{F,k}\mid X_k)\), with \(k\) indexing successive
+queries. Because the displacement is affine in the free-force corrections, its
+conditional distribution is Gaussian.
+During capture a third network propagates the sign and offset from one
+query to the next. The first sign and offset follow the calibrated
+captured marginal. Quadrature over the offset and propagation of
+sign-conditional moments approximate the integral. Each measured
+endpoint updates the state distribution for the next interval
+(Appendices~\ref{app:prob-training} and~\ref{app:endpoint}).
+
+Training proceeds from individual force evaluations to complete camera
+intervals. Simulated labels determine the free-particle correction and
+the distribution of captured offsets and signs. Consecutive captured
+labels determine how the hidden state evolves between evaluations.
+On short simulation windows we refine these distributions together with
+an auxiliary momentum correction, scoring displacements on particles
+excluded from the initial-field fit. Appendix~\ref{app:short-window}
+gives the losses and separates the particles used to fit each field
+from those used to score it. During target reconstruction the
+observation parameters remain fixed at \(\widehat\phi\).
+
+\subsection{Physics-informed reconstruction of the two velocity fields}\label{sec:representation}
+
+We represent both velocities by spatial modes and use one neural
+network to determine their time-dependent amplitudes. The observation
+model constrains these amplitudes along measured tracks. The projected
+momentum equations constrain their evolution across the domain.
+
+For fluid \(f=n,s\), let \(\vect u_{f,0}\) be the background carrying
+the prescribed flux and let \(\vect\Phi_{f,i}\) be a divergence-free
+velocity mode satisfying the boundary conditions with zero perturbation
+flux. In the periodic and straight-channel cases, on a window of
+duration \(T_w\), the velocity and its dimensionless coefficients are
+\begin{equation}
+ \begin{aligned}
+ \vect u_{\theta,f}(\vect x,t)&=\vect u_{f,0}(\vect x)+
+         \sum_{i=1}^{N_f}q_{\theta,f,i}(t)\,\vect\Phi_{f,i}(\vect x),\\
+ q_{\theta,f,i}(t)&=\frac{[\mathrm{NN}_\theta(\chi(t))]_{f,i}}{k_{f,i}},
+ \qquad \partial_t\vect u_{\theta,f}
+          =\sum_i\dot q_{\theta,f,i}\vect\Phi_{f,i}.
+ \end{aligned}\label{eq:neuralfield}
+\end{equation}
+Here \(\chi(t)\) contains the normalised time \(2t/T_w-1\) and its
+Fourier harmonics, \(N_f\) counts the modes and \(k_{f,i}\) is their
+dimensionless spatial frequency scale (Appendix~\ref{app:basis}).
+Incompressibility, flux and wall conditions hold for any weights
+\(\theta\). Spatial derivatives follow from the modes. Together with
+\(\partial_t\vect u_{\theta,f}\) they give the carrier accelerations in
+\eqref{eq:particle} under the convention for each geometry.
+
+The time evolution of the modes is constrained by the two momentum
+equations. Write \(\vect u_f=\vect u_{\theta,f}\) below, and let
+\(\mathcal P_f\) project an acceleration onto the modes of fluid \(f\)
+in coefficient units. The residuals of the normal and superfluid
+equations, expressed as increments over \(\delta_0\), are
+\begin{equation}
+ \begin{aligned}
+ r_{\theta,n}&=\delta_0\mathcal P_n\!\left[
+     \partial_t\vect u_n+(\vect u_n\cdot\nabla)\vect u_n
+     -\nu_n\Delta\vect u_n-\vect F_{ns}^{\,{\rm res}}/\rho_n\right],\\
+ r_{\theta,s}&=\delta_0\mathcal P_s\!\left[
+     \partial_t\vect u_s+(\vect u_s\cdot\nabla)\vect u_s
+     +\vect F_{ns}^{\,{\rm res}}/\rho_s\right],\\
+ \vect F_{ns}^{\,{\rm res}}&=-\alpha\rho_s\kappa L_0(\vect u_n-\vect u_s).
+ \end{aligned}\label{eq:residual}
+\end{equation}
+This macroscopic balance closes mutual friction with a scalar vortex
+line density \(L_0\) fixed at its equilibrium value for the mean slip in
+the periodic square and straight channel. For A6 we use the line
+density of the reduced cylinder simulation (Appendix~\ref{app:cyl-b}).
+Individual vortex positions enter the reference simulation in
+Section~\ref{sec:theory}. In the field fit their collective effect is
+represented by \(\vect F_{ns}^{\,{\rm res}}\). Projection removes the pressure
+gradients and uniform axial drives (Appendix~\ref{app:momentum}).
+Spatial truncation and the uniform-density friction law leave a measurable
+residual even on the projected reference velocities. Its magnitude and
+temporal correlation determine the momentum tolerance.
+
+The fit combines a track loss with a momentum loss. Let \(I\) be the
+fitting particles and let \(r_{\theta,\ell}\) stack both residuals in
+\eqref{eq:residual} over time grid \(\ell\). The two contributions are
+\begin{align}
+ \mathcal L_{\rm track}(\theta)
+ &=-\tfrac12\sum_{c\in\{F,C\}}\left\langle
+ \frac{\delta_0}{\Delta_j}\log p_{\widehat\phi}
+     (\vect d_j\mid\mathcal H_j,\vect u_\theta,c)\right\rangle_{I,c},
+       \label{eq:balanced}\\
+ \mathcal L_{\rm mom}(\theta)
+ &=\frac{1}{2n_I}\sum_\ell\omega_\ell\,
+     r_{\theta,\ell}^{\mathsf T}\mathsf B_{\rm res}^{-1}r_{\theta,\ell}.
+       \label{eq:mom-loss}
+\end{align}
+In the track loss we average within each particle, then across
+particles of the same class, and give the two classes equal weight.
+The factor \(\delta_0/\Delta_j\) puts observations at different
+camera intervals on a one-millisecond time basis. In the momentum
+loss, \(\mathsf B_{\rm res}\) sets the scale and time correlation of
+the discrepancy observed on projected reference fields. Thus a
+residual in a well-predicted mode carries more weight than the same
+residual in a poorly predicted mode. The weights \(\omega_\ell\)
+integrate over time. The denominator \(n_I\) is the total observed
+duration of fitting intervals in units of \(\delta_0\). The objective is
+\begin{equation}
+ \begin{aligned}
+ \mathcal J(\theta)={}&\lambda_d\mathcal L_{\rm track}(\theta)
+                    +\lambda_m\mathcal L_{\rm mom}(\theta)\\
+ &+\lambda_a\underbrace{\langle\|q_f(t)\|^2\rangle}_{\text{amplitude}}
+ +\lambda_t\underbrace{\langle\|q_f(t+\delta_0)-q_f(t)\|^2\rangle}
+                       _{\text{temporal variation}}
+ +\lambda_h\underbrace{\left\langle\sum_{i:\,k_{f,i}>k_c}
+        (k_{f,i}/k_c)^4q_{f,i}^2\right\rangle}_{\text{high spatial modes}} .
+ \end{aligned}\label{eq:objective}
+\end{equation}
+Here \(q_f=q_{\theta,f}\), \(k_c\) is the threshold above which the spatial penalty increases, and the last
+three averages run over both fluids and the applicable time nodes.
+Starting from the prescribed background flow, we fit the modal amplitudes
+with Adam. The update budgets are 600 in the periodic square and 200 in
+the straight channel. Validation particles select the iterate
+\(\widehat\theta\) and hence the reconstructed fields
+\(\widehat{\vect u}_f=\vect u_{\widehat\theta,f}\).
+Both channel recordings inherit the CF217 particle law and residual
+calibration. Their respective heat fluxes set the backgrounds
+(Appendices~\ref{app:calibration} and~\ref{app:time-grids}). In A6,
+obstacle-adapted modes and equal track weight per particle apply to
+both the simulated and experimental inversions (Appendix~\ref{app:cyl-b}).

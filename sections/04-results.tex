@@ -1,0 +1,120 @@
+% !TeX root = ../main.tex
+\section{Results}\label{sec:results}
+\subsection{What changes between calibration and reconstruction?}
+Table~\ref{tab:case-overview} separates four sources of new information.
+A new particle can traverse an already calibrated flow. A new
+realisation changes that flow at fixed controls. A new imposed speed
+also changes the operating point. Finally, a recording changes the
+observation process and removes access to the fluid velocities.
+Each comparison below states which of these changes it tests.
+\input{result_figures/case_overview}
+
+\subsection{Recovering a departure from the imposed flow}
+The two periodic tests ask whether the particle histories convey
+information beyond the known mean velocities. They do for both fluids
+(Table~\ref{tab:recovery}). At \(4.0\,\mathrm{mm\,s^{-1}}\), for example,
+the normal-fluid error falls from 2.159 to \(0.581\,\mathrm{mm\,s^{-1}}\).
+The corresponding reduction in squared error is 93\%. For the relative
+velocity the reduction is only 49\%. Subtraction removes part of the
+signal common to the two fluids, making this a more stringent test.
+
+\input{result_figures/recovery_table}
+
+Figure~\ref{fig:periodic40} shows the higher speed, where absolute
+errors are larger. We use the first paired seed (301030) and a middle
+frame for the periodic and channel cases to avoid selecting maps by field
+agreement. The spline control shares the particle law and spatial
+basis. At 600 updates its errors are 2.091 and \(2.264\,\mathrm{mm\,s^{-1}}\)
+at the higher speed. The advantage of the neural representation persists
+at both budgets tested (Table~\ref{tab:periodic}). This comparison
+also changes the parameter count and optimiser step size.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.93\linewidth]{periodic_4p0_fields.pdf}
+\caption{Periodic flow at \(4.0\,\mathrm{mm\,s^{-1}}\) and \(48\,\mathrm{ms}\).
+Left and centre show the signed axial component and streamlines of
+the instantaneous reference and fitted fields. The right column shows
+the magnitude of the vector error on the matched grid.}
+\label{fig:periodic40}
+\end{figure}
+
+\subsection{The channel separates profile recovery from fluctuation recovery}
+In CF217, separate particles probe the same realisation that supplied
+the observation and momentum calibrations. The imposed normal-fluid
+profile is too peaked at the centre and too slow near the walls
+(Figure~\ref{fig:channel}). Fitting reduces the mean-profile squared
+error by 89\% for the normal fluid and 88\% for the superfluid.
+On all grid nodes within 1 mm of either wall the normal-fluid vector
+error falls only from 3.389 to \(2.917\,\mathrm{mm\,s^{-1}}\).
+The superfluid error there falls from 14.073 to \(6.682\,\mathrm{mm\,s^{-1}}\).
+
+The full saved reference includes structure outside the basis. A weighted
+projection at each time accounts for 56\% and 32\% of the total squared
+errors of the normal fluid and superfluid, respectively
+(\eqref{eq:projectionerror}). For the normal fluid the floor and remaining RMS error are
+\(1.904\) and \(1.702\,\mathrm{mm\,s^{-1}}\), respectively.
+For the superfluid they are \(1.951\) and \(2.877\,\mathrm{mm\,s^{-1}}\).
+Even unrestricted temporal coefficients
+would leave this spatial error. Conversely, the larger retained error
+of the superfluid cannot be explained by spatial truncation alone.
+\pendingrun{An independent channel realisation with frozen calibration
+is required to quantify transfer and isolate the contributions of
+the observation and momentum terms.}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.95\linewidth]{cf217_fields.pdf}\par
+\includegraphics[width=.91\linewidth]{cf217_mean_profile.pdf}
+\caption{CF217 simulation at \(133.33\,\mathrm{ms}\), with the same map
+convention as Figure~\ref{fig:periodic40}. The lower panels compare
+signed axial velocities averaged over the periodic direction and 49
+frames for the same fit.}
+\label{fig:channel}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Mean skill of individual fits. Each triple gives normal fluid,
+superfluid and relative velocity, in that order. Axial and temporal
+variations subtract the respective means before scoring.}
+\label{tab:skill}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity & Periodic 1.5 & Periodic 4.0 & CF217\\
+\midrule
+Mean profile & .981 / .993 / .704 & .960 / .978 / .709 & .894 / .876 / .813\\
+Axial variation & .826 / .635 / .498 & .916 / .866 / .472 & .418 / .395 / $-.249$\\
+Time variation & .060 / $-.058$ / $-.067$ & .331 / .302 / .225 & .023 / .035 / $-.243$\\
+Modes 1--3 & .869 / .776 / .671 & .944 / .923 / .627 & .518 / .514 / $-.470$\\
+Modes 4--12 & .158 / .041 / $-.012$ & .387 / .329 / .169 & $-.083$ / $-.034$ / $-.074$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The relative velocity in CF217 illustrates why the decomposition matters.
+After removing the instantaneous axial average, the signal has RMS
+amplitude \(1.761\,\mathrm{mm\,s^{-1}}\) and the error is
+\(1.968\,\mathrm{mm\,s^{-1}}\). Removing the time average instead
+gives amplitudes of 1.670 and \(1.862\,\mathrm{mm\,s^{-1}}\), respectively.
+Both skills are negative despite a full-field skill of 0.724
+(Table~\ref{tab:skill}). Even in the periodic box, temporal variation
+is recovered less consistently than spatial variation.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{field_diagnostics.pdf}
+\caption{Axial skill and energy ratio by mode. Lines show three-fit
+means and shading the range. Dashed lines indicate zero gain in squared
+error and equal energy, respectively. A ratio near one can coexist with
+poor phase or vector alignment.}
+\label{fig:diagnostic}
+\end{figure}
+
+The periodic normal fluid at the lower speed retains 74\% of the
+reference energy in modes 4--12, yet its alignment is only 0.522
+and its skill is 0.158. CF217 is more restrictive. Both fluids have
+negative skill in this band (Figure~\ref{fig:diagnostic}). We therefore
+treat the high-mode content of the camera fits as a property of the
+estimator and its inputs.

@@ -1,0 +1,314 @@
+% !TeX root = ../main.tex
+\section{Two-fluid inversion and calibration of the momentum residual}
+\label{app:discretization}
+
+The modal basis sets the finest spatial structures the inversion can
+represent. A second choice sets the tolerance on their evolution.
+We obtain this tolerance by projecting reference velocities onto the
+basis and measuring their departures from the resolved momentum
+equations. The periodic calibration, its transfer to the straight
+channel, and the separate cylinder calibration are given below.
+
+\subsection{Spatial modes and their time dependence}\label{app:basis}
+
+In the periodic square, let \(\vect k=2\pi(m_x,m_y)/W\), with
+\(-12\le m_x,m_y\le12\) and \((m_x,m_y)\ne(0,0)\). Each pair
+\(\{\vect k,-\vect k\}\) supplies one real sine and one real cosine
+mode with polarisation perpendicular to \(\vect k\). These modes have
+zero divergence and zero mean. The \(25^2-1=624\) amplitudes per fluid
+use the shell index \(k_{f,i}=\max(|m_x|,|m_y|)\) in
+\eqref{eq:neuralfield}.
+
+In the channel each velocity mode is the rotated gradient \(\nabla^\perp\) of a
+streamfunction. The streamfunction is separable in \(x\) and \(y\), with
+a wall-normal polynomial and a constant, sine or cosine in the periodic
+coordinate. With \(P_j\) the Legendre polynomial evaluated at
+\(2x/W-1\), the wall-normal factors are
+\begin{equation}
+ \chi_{n,j}=P_j-\frac{2(2j+5)}{2j+7}P_{j+2}
+                     +\frac{2j+3}{2j+7}P_{j+4},\qquad
+ \chi_{s,j}=P_j-P_{j+2}.
+ \label{eq:wallbasis}
+\end{equation}
+Since \(\chi_{f,j}=0\) on both walls, the streamfunction is constant
+along each wall and takes the same value on both. Its tangential
+derivative therefore gives zero normal velocity, and the integrated
+streamwise perturbation flux vanishes. For the normal fluid
+\(\partial_x\chi_{n,j}=0\) there as well, enforcing no slip.
+Using \(j=0,\ldots,12\), an axially
+constant term, and sine and cosine terms at frequencies \(1,\ldots,12\)
+gives \(13(1+2\cdot12)=325\) velocity modes per fluid.
+
+Write \((a,b)_\Omega\) for the area average of the pointwise inner
+product. In both geometries the modes are normalised so that
+\((\vect\Phi_{f,i},\vect\Phi_{f,j})_\Omega=(U^2/2)\delta_{ij}\).
+Consequently \((U^2/2)\|q_f\|^2\) is the mean squared perturbation
+speed.
+
+For the channel basis we diagonalise the gradient Gram matrix in
+these normalised coordinates. If \(\lambda_{f,i}\) is the ratio of gradient energy to
+velocity energy of mode \(i\), define
+\(k_{f,i}=\max(1,\sqrt{\lambda_{f,i}}/k_*)\) with
+\(k_*=2\pi/(10\,\mathrm{mm})\). This gives a dimensionless measure of
+spatial variation for a wall mode that has no single Fourier wavevector.
+Dividing the network output by \(k_{f,i}\) reduces the initial response
+of rapidly varying modes to a weight update. Every retained mode remains
+accessible to the fit.
+
+The time network \(N_\theta\) in \eqref{eq:neuralfield} acts on
+\(M_\nu=8\) harmonics of \(\tau=2t/T_w-1\),
+\begin{equation}
+ \begin{aligned}
+ h^{(0)}&=\chi(t)=[\,\tau,(\sin m\pi\tau)_{m=1}^{M_\nu},
+                              (\cos m\pi\tau)_{m=1}^{M_\nu}\,],\\
+ h^{(l)}&=\tanh(W_l h^{(l-1)}+b_l),\qquad 1\le l\le 3,\\
+ N_\theta(\chi(t))&=W_{\rm out}h^{(3)}+b_{\rm out}.
+ \end{aligned}\label{eq:time-network}
+\end{equation}
+The 17 time features feed three hidden layers of width 128. The output
+weights and bias are initialised to zero, giving \(q_{\theta,f,i}=0\)
+for both fluids.
+The output layer supplies \(2\times624\) values in the periodic square
+and \(2\times325\) in the channel. The chain rule propagates time derivatives through each hidden
+layer as \(\dot h^{(l)}=(1-(h^{(l)})^2)\odot
+(W_l\dot h^{(l-1)})\), where \(\odot\) is elementwise
+multiplication. The input derivative includes \(\dd\tau/\dd t=2/T_w\).
+The output derivative uses the same modal scale as the amplitude.
+
+\subsection{Projected momentum tendency}\label{app:momentum}
+For the resolved field, write \(D_f=\partial_t+\vect u_f\cdot\nabla\)
+and \(\nu_n=\mu_n/\rho_n\). The momentum equations used in the target fit are
+\begin{equation}
+ \begin{aligned}
+ D_n\vect u_n&=-\nabla\pi_n+\nu_n\Delta\vect u_n
+                   +\vect F_{ns}^{\,{\rm res}}/\rho_n+\vect g_n,\\
+ D_s\vect u_s&=-\nabla\pi_s-\vect F_{ns}^{\,{\rm res}}/\rho_s+\vect g_s,\qquad
+               \nabla\cdot\vect u_f=0 .
+ \end{aligned}
+ \label{eq:momentum}
+\end{equation}
+The kinematic pressures \(\pi_f\) enforce incompressibility and the
+uniform streamwise drives \(\vect g_f\) maintain the prescribed mean
+fluxes. In the periodic square and straight channel, the positive equilibrium of
+Vinen's production--decay balance at mean slip speed \(U_{ns}\) sets the vortex-line density
+\cite{Vinen1957},
+\begin{equation}
+ 0=\alpha_v U_{ns}L_0^{3/2}-\beta_v L_0^2,\qquad
+ L_0=(\alpha_v U_{ns}/\beta_v)^2,\qquad
+ \vect F_{ns}^{\,{\rm res}}=-\alpha\rho_s\kappa L_0(\vect u_n-\vect u_s).
+ \label{eq:friction}
+\end{equation}
+At \(2\,\mathrm K\) the production and decay coefficients are
+\(\alpha_v=0.17150\) and \(\beta_v=6.5085\times10^{-8}\,\mathrm{m^2\,s^{-1}}\).
+These values come from the property fits used in the simulator.
+\evidencegap{The original fit tables and uncertainties are unavailable
+in the present archive.} At the CF217 bulk relative speed
+\(U_{ns}=1.665\,\mathrm{cm\,s^{-1}}\) the zero-intercept model gives
+\(1.92\times10^9\,\mathrm{m^{-2}}\). As an external scale check,
+the relation \(L=[\gamma(U_{ns}-v_0)]^2\) with
+\(\gamma=277.6\,\mathrm{s\,cm^{-2}}\) and
+\(v_0=-0.160\,\mathrm{cm\,s^{-1}}\) from a separate apparatus
+\cite{MastracciGuo2019} gives \(2.57\times10^9\,\mathrm{m^{-2}}\)
+after conversion. Neither value is a measurement in this recording.
+The force exchanges equal and opposite momentum between the fluids and
+removes energy at rate \(\alpha\rho_s\kappa L_0|\vect u_n-\vect u_s|^2\)
+per unit volume. In the reference simulations the local vortex
+distribution and pinned sites determine this exchange.
+
+Testing \eqref{eq:momentum} against mode \(\vect\Phi_{f,i}\) gives
+component \(i\) of the projection \(\mathcal P_f\) in \eqref{eq:residual}.
+Since \(\mathcal P_f\partial_t\vect u_{\theta,f}=\dot q_{\theta,f}\),
+the residual can also be written
+\(r_{\theta,f}=\delta_0[\dot q_{\theta,f}-\mathcal F_f(q_\theta)]\),
+where the projected momentum tendency is
+\begin{equation}
+ \tfrac{U^2}{2}\mathcal F_{f,i}(q)=
+ \big(\vect\Phi_{f,i},-(\vect u_f\cdot\nabla)\vect u_f
+    +\nu_f\Delta\vect u_f+s_f\vect F_{ns}^{\,{\rm res}}/\rho_f\big)_\Omega,
+ \quad s_n=1,\quad s_s=-1,\quad\nu_s=0 .
+ \label{eq:galerkin}
+\end{equation}
+The sign \(s_f\) accounts for the equal and opposite forces on the two fluids.
+For either pressure, integration by parts gives
+\[
+ (\vect\Phi_{f,i},\nabla\pi_f)_\Omega
+ =|\Omega|^{-1}\int_{\partial\Omega}\pi_f\vect\Phi_{f,i}\cdot\vect n\,\dd s
+       -(\nabla\cdot\vect\Phi_{f,i},\pi_f)_\Omega=0 .
+\]
+Periodic boundary terms cancel and each wall mode has zero normal
+velocity.
+The uniform drive has zero projection on every zero-flux mode.
+In the channel we evaluate advection in skew form. For a test mode
+\(\Phi=\vect\Phi_{f,i}\) and the full velocity \(u=\vect u_f\) this gives
+\[
+ -\tfrac12\big(\Phi,(u\cdot\nabla)u\big)_\Omega+
+  \tfrac12\big((u\cdot\nabla)\Phi,u\big)_\Omega .
+\]
+The two contributions are equal by integration by parts for the
+continuous fields. With the advected velocity as the test function the
+skew form contributes zero to its kinetic-energy balance. Normal viscosity contributes
+\(-\nu_n(\nabla\Phi,\nabla u)_\Omega\).
+
+\subsection{Calibrating the tolerance of the momentum equation}\label{app:calibration}
+
+Even a known two-fluid field has a finite residual after spatial
+projection and replacement of the local vortex density by \(L_0\).
+We estimate its scale first in the periodic Fourier basis, then in the
+wall basis. This calibration concerns increments of modal velocity.
+The endpoint noise in Appendix~\ref{app:endpoint} concerns particle
+displacement and is estimated separately.
+
+The periodic estimate uses 95 one-millisecond increments from each of
+the seven training speeds in Appendix~\ref{app:prob-training}. Each
+increment is the difference between the projected reference state and
+a one-step prediction from the preceding reference state under the
+periodic calibration model. The periodic zero-lag covariance
+\(C_{\rm per}\) is diagonal, with one variance for each Fourier shell
+\(k=\max(|m_x|,|m_y|)\) and fluid. For the normal fluid we average the
+squared increments over time and shell members. For the superfluid we
+first subtract each coefficient's time mean. At an intermediate speed
+we interpolate the log variance linearly in \(\log U\).
+
+For the normal component the correlation between two increments in the
+same Fourier coefficient is modelled by
+\begin{equation}
+ T_g(t,t')=(1-\eta_g)\exp[-(t-t')^2/(2\tau_g^2)]
+                     +\eta_g\mathbf 1_{\{t=t'\}} .
+ \label{eq:timekernel}
+\end{equation}
+The correlation time \(\tau_g\) and white-variance fraction \(\eta_g\)
+were selected per shell by Gaussian likelihood over complete increment
+sequences, giving each training speed equal weight. Shells 1--4 give
+\((\tau_g,\eta_g)=(10\,\mathrm{ms},0.10)\) and shells 5--12 give
+\((5\,\mathrm{ms},0.03)\). The superfluid model takes increments at
+distinct times to be independent.
+
+For each fluid let \(\mathsf P\) take the weighted least-squares
+projection of the source Fourier velocity onto the normalised wall
+modes. The source modes retain their \(10\,\mathrm{mm}\) period when
+evaluated at physical channel coordinates. The transferred zero-lag
+covariance is \(C_0=\mathsf P C_{\rm per}\mathsf P^{\mathsf T}\).
+At nonzero lag each normal-fluid shell contributes its projected
+covariance multiplied by \eqref{eq:timekernel}.
+
+At consecutive native camera times let \(q_j^*,q_{j+1}^*\) denote the
+projected reference amplitudes. Their measured change gives the
+one-millisecond equivalent discrepancy
+\begin{equation}
+ r_j^*=\delta_0\left[\frac{q_{j+1}^*-q_j^*}{\Delta_j}
+             -\mathcal F\!\left(\tfrac12(q_{j+1}^*+q_j^*)\right)\right].
+ \label{eq:referenceincrements}
+\end{equation}
+This finite difference includes the effect of sampling the reference
+at camera times as well as the error of the resolved dynamics.
+With 32 calibration intervals and 325 coefficients per fluid, we
+retain the directions of the transferred metric and estimate only
+their scales. For each fluid separately we form an orthonormal eigenbasis \(e_i\)
+of \(C_0\) with eigenvalues \(s_i^2\). The calibrated RMS scale
+uses the larger of the transferred and measured directional scales, with
+a common lower bound proportional to the root-mean-square (RMS)
+discrepancy per coefficient,
+\begin{equation}
+ s_i^{\rm cal}=\max\!\left(s_i,\
+ \sqrt{\langle(e_i^{\mathsf T}r_j^*)^2\rangle_j},\
+ 0.1\sqrt{\langle\|r_j^*\|^2/325\rangle_j}\right).
+ \label{eq:covcalibration}
+\end{equation}
+Here \(r_j^*\) contains the 325 coefficients for one fluid, and the average
+uses the first 32 native intervals. The remaining 17 intervals check
+the standardised residuals within the same realisation. The RMS is
+taken about zero. The squared time mean accounts for approximately
+\(95\%\) of normal-fluid and \(67\%\) of superfluid calibration residual
+energy. The resulting scales include persistent errors in the momentum
+balance, as required for a penalty centred on zero residual. On the
+subsequent 17 intervals the zero-lag RMS of the directionally
+standardised residuals is 1.03 for the normal fluid and 0.70 for the
+superfluid.
+
+At each time node the calibration acts by the spatial map
+\(R_f=\sum_i(s_i/s_i^{\rm cal})e_i e_i^{\mathsf T}\) for fluid \(f\).
+Let \(R\) apply the two maps throughout a stacked time grid, and let
+\(W_0\) denote the transferred spatial and temporal whitening operator.
+The quadratic form used in \eqref{eq:mom-loss} is then
+\[
+ r^{\mathsf T}\mathsf B_{\rm res}^{-1}r=\|W_0 Rr\|_2^2 .
+\]
+The map \(R\) rescales each spatial residual before temporal
+whitening. Consequently \(\mathsf B_{\rm res}\) measures tolerated
+model discrepancy, including bias. In the covariance-scaled control in Appendix~\ref{app:protocol},
+\(C_0^{1/2}\) also multiplies the network output after division by
+the mode scales. The calibrated reconstruction uses the output map
+in \eqref{eq:neuralfield}.
+
+\subsection{Time grids and normalisation of the target loss}\label{app:time-grids}
+
+For a window \(T_w=M\delta_0\), the three stacked residual vectors
+and their weights in \eqref{eq:mom-loss} are
+\[
+ r_{\theta,\ell}=\big(r_\theta((j+\ell/2)\delta_0)\big)_{j=0}^{M-1},
+ \qquad (\omega_0,\omega_1,\omega_2)=(1,4,1)/6 .
+\]
+These are the left, midpoint and right samples of the \(M\) steps.
+Each stack is whitened before Simpson averaging so that the normal-fluid
+quadratic form includes correlations between different steps.
+The periodic, CF217 simulation and straight-channel camera windows use
+\(M=95,267,100\), respectively.
+
+For the periodic and straight-channel fits the empirical loss weights and the high-mode
+threshold in \eqref{eq:objective} are
+\[
+ \lambda_d=\lambda_m=0.08,\qquad
+ (\lambda_a,\lambda_t,\lambda_h)=\tfrac{1}{24}(0.003,0.03,0.03),
+ \qquad k_c=2 .
+\]
+Here \(n_I=\sum_{p\in I}\sum_j\Delta_{p,j}/\delta_0\) counts elapsed
+observation time across fitting particles. The amplitude and spectral
+penalties average over both fluids and all \(M+1\) nodes. The temporal
+penalty averages over both fluids and the \(M\) consecutive differences.
+The high-mode penalty grows as \(k_{f,i}^4\) above \(k_c\). It can
+therefore attenuate fluctuations even within the represented band.
+
+Adam uses a learning rate of \(10^{-3}\) and gradient norm cap 5.
+The Gauss--Hermite order for captured endpoints is 12 during fitting
+and 20 for validation and held-out scoring. Starting from the prescribed
+background, we score the validation particles every ten updates. A new
+iterate is selected if it improves the balanced score by more than
+\(10^{-6}\) and each class score stays within \(0.01\) of its background
+score or improves on it. Appendix~\ref{app:protocol} gives the selected
+updates.
+
+\subsection{Momentum calibration for the cylinder}\label{app:cyl-b}
+The A6 velocity representation uses 153 divergence-free modes per
+fluid, with transverse and axial orders up to eight. The background
+and the modes impose no penetration at the cylinder and sidewalls for
+both fluids and zero tangential velocity there for normal fluid. Each
+streamfunction approaches a constant on the disk. Its radial derivative
+also vanishes there for normal fluid. Outside the collar \(R<r<3R\)
+the fluid modes take their straight-channel form. Two hidden layers of
+width 48 map normalised time to modal amplitudes.
+The weak momentum residual uses a uniform vortex line density of
+\(1.57\times10^8\,\mathrm{m^{-2}}\), the point-vortex count divided
+by the fluid area. The equilibrium estimate at the imposed heat flux
+is \(3.38\times10^{10}\,\mathrm{m^{-2}}\).
+
+For calibration we projected each of the 50 source velocity fields
+onto the modes by weighted least squares at the fluid quadrature nodes.
+Consecutive coefficient vectors gave a finite-difference tendency and
+a midpoint state at each of 49 native intervals. The first 32 residuals
+set a separate RMS scale for each mode, with a floor equal to one tenth
+of the fluid's overall RMS. We took spatial directions as independent.
+Within modal orders 0--4 and 5--8 we fitted the temporal correlation
+\[
+ K_f(\tau)=(1-\eta_f)\exp[-\tau^2/(2\tau_f^2)]
+            +\eta_f\,\mathbf{1}_{\tau=0}.
+\]
+Both bands selected \((\tau_n,\eta_n)=(5\,\mathrm{ms},0.03)\) for
+normal fluid and \((\tau_s,\eta_s)=(1\,\mathrm{ms},0.60)\) for
+superfluid. On the remaining 17 intervals the whitened RMS was
+0.702 and 0.994, respectively. All cylinder inversions use this
+same covariance with an outer momentum-loss weight of 0.3. During
+field fitting we added an isotropic displacement variance
+\((0.12\,U\Delta t)^2\) to each Gaussian component. Validation and
+held-out scores use the original observation density.
+
+
