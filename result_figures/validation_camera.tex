@@ -1,17 +1,14 @@
 \begin{table}[tbp]
 \centering\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Assignment & \(u_{n,y}\) & \(u_{s,y}\) & \(w_y\) & Base & Fit & Coverage (\%)\\
+Assignment & \(u_{n,y}\) & \(u_{s,y}\) & \(w_y\) & Base & Fit & Coverage (\%) & Log loss\\
 \midrule
-Marginal & 46.73 & $-$48.55 & 95.28 & 26.23 & 22.36 & 77.0\\
-All C & 45.83 & $-$50.17 & 96.00 & 30.45 & 29.70 & 28.1\\
-All F & 52.36 & $-$46.59 & 98.95 & 29.34 & 23.93 & 74.3\\
-Random 1 & 49.34 & $-$50.94 & 100.27 & 28.86 & 27.05 & 46.4\\
-Random 2 & 47.89 & $-$50.84 & 98.73 & 29.13 & 27.20 & 47.5\\
-Random 3 & 49.40 & $-$49.04 & 98.44 & 29.76 & 28.42 & 45.3\\
+Marginal & 29.06 & $-$37.93 & 67.00 & 27.64 & 19.29 & 72.0 & 9.45\\
+All C & 26.53 & $-$49.43 & 75.96 & 25.82 & 19.51 & 43.4 & 14.92\\
+All F & 23.87 & $-$54.67 & 78.55 & 27.57 & 17.99 & 54.9 & 8.86\\
 \bottomrule
 \end{tabular}
-\caption{Cylinder recording. Three-fit mean velocities in \(R<r\leq3R\) (\(\mathrm{mm\,s^{-1}}\)), held-out displacement errors under the background and fit (\(\mu\mathrm m\)) and coverage at \(90\%\) under the fit. Each assignment is applied consistently to both predictions.}
+\caption{Cylinder experiment. The velocities are axial means in the annulus \(R<r\leq3R\), in \(\mathrm{mm\,s^{-1}}\). Base and Fit give the r.m.s. displacement errors in \(\mu\mathrm m\) for particles in \(H\), using the same attachment assumption with the prescribed and reconstructed flows. Coverage refers to the joint \(90\%\) regions under the reconstruction. Log loss uses the convention of table~\ref{tab:cyl-sim-g3}. Entries are means over three fits.}
 \label{tab:cyl-exp-g3}
 \end{table}

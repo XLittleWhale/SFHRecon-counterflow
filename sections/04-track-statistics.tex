@@ -1,20 +1,19 @@
 % !TeX root = ../main.tex
-\subsection{Slip and spatial sampling on held-out paths}
-The two classes move through almost the same inferred normal flow in the primary window (figure~\ref{fig:track-contrasts}). Their mean axial particle velocities differ by \(6.24\,\mathrm{mm\,s^{-1}}\), but the normal velocities sampled on their paths are 8.15 and \(8.14\,\mathrm{mm\,s^{-1}}\) for free and captured motion. The corresponding mean slips are \(-0.18\) and \(-6.41\,\mathrm{mm\,s^{-1}}\). Thus \(6.23\,\mathrm{mm\,s^{-1}}\) of the observed separation is associated with slip relative to the inferred normal fluid.
+\subsection{Difference in particle velocity between the two classes}
+The axial particle velocities in the primary window differ by \(6.24\,\mathrm{mm\,s^{-1}}\) between segments classified as free and captured. If this difference arose from sampling the normal flow at different positions, a comparable contrast would appear in the normal velocity along the paths. Instead the two classes sample almost the same inferred normal velocity, \(8.15\) and \(8.14\,\mathrm{mm\,s^{-1}}\) (figure~\ref{fig:track-contrasts}). Their mean slips are \(-0.18\) and \(-6.41\,\mathrm{mm\,s^{-1}}\). Thus the slip term in \eqref{eq:path-contrast} accounts for \(6.23\,\mathrm{mm\,s^{-1}}\) of the measured difference.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{projected_cf217_contrasts.pdf}
-\caption{Free-minus-captured contrasts in Straight Channel. Axial particle velocities are measured along the paths. The remaining contrasts use the inferred velocities or the projected simulation. The last row also shows the fitted contrast restricted to particles observed in both states. Bars are conditional \(95\%\) intervals from resampling identities.}
+\caption{Free-minus-captured differences in mean axial velocity along the evaluation tracks. The left panel compares the reconstruction with the projected simulation. The middle and right panels show the later and primary experimental windows. The top row uses measured particle displacements alone. The next two give slip relative to each fluid, followed by the sampled normal, superfluid and relative velocities. Squares restrict the last comparison to particles observed in both classes. Bars give conditional \(95\%\) intervals from resampling particles.}
 \label{fig:track-contrasts}
 \end{figure}
 
-In the later window the normal-velocity contrast increases to \(0.47\,\mathrm{mm\,s^{-1}}\). Slip still accounts for \(5.10\,\mathrm{mm\,s^{-1}}\) of the \(5.57\,\mathrm{mm\,s^{-1}}\) separation. In both windows the captured particles move, on average, in the direction of the normal flow even though the sampled superfluid velocity is negative.
+In the later window the normal-velocity contrast increases to \(0.47\,\mathrm{mm\,s^{-1}}\). Slip still accounts for \(5.10\,\mathrm{mm\,s^{-1}}\) of the \(5.57\,\mathrm{mm\,s^{-1}}\) separation. In both windows, even segments classified as captured have a positive mean axial particle velocity, while the inferred superfluid velocity along them is negative. Equating the axial velocity of these particles to the superfluid velocity would even reverse its inferred direction.
 
-The difference in sampled counterflow is much smaller. In the primary window \(D(W_y)=0.120\,\mathrm{mm\,s^{-1}}\), with a \(95\%\) particle interval of \([0.031,0.208]\,\mathrm{mm\,s^{-1}}\). Restricting the comparison to the 17 identities observed in both classes gives \(0.130\,\mathrm{mm\,s^{-1}}\) with interval \([0.022,0.240]\,\mathrm{mm\,s^{-1}}\). The later window gives \(0.077\,\mathrm{mm\,s^{-1}}\) with interval \([-0.087,0.290]\,\mathrm{mm\,s^{-1}}\). \explore{These intervals describe sampling variability conditional on the inferred fields. The bias in the simulated superfluid contrast is larger than either experimental estimate, so the sign of preferential sampling remains uncertain.}
+Inferring a preference for regions of stronger counterflow requires the more delicate subtraction in the second part of \eqref{eq:path-contrast}. In the primary window \(D(W_y)=0.120\,\mathrm{mm\,s^{-1}}\), with a \(95\%\) particle interval of \([0.031,0.208]\,\mathrm{mm\,s^{-1}}\). Restricting the comparison to the 17 identities observed in both classes gives \(0.130\,\mathrm{mm\,s^{-1}}\) with interval \([0.022,0.240]\,\mathrm{mm\,s^{-1}}\). The later window gives \(0.077\,\mathrm{mm\,s^{-1}}\) with interval \([-0.087,0.290]\,\mathrm{mm\,s^{-1}}\). \explore{These intervals describe sampling variability conditional on the inferred fields. The error in the simulated superfluid contrast exceeds either experimental estimate. Even the positive interval in the primary window therefore leaves the sign of preferential sampling uncertain.}
 
-\subsection{Lagrangian velocity increments}
-The measured particle motion also distinguishes the directions of mean transport and short-time variability. For direction \(i=x,y\) let \(\delta v_i=v_{p,j,i}-v_{p,j-1,i}\). The one-frame second moment \(S_{2,i}^c=\langle(\delta v_i)^2\rangle_{H,c}\) uses successive secants from the same trajectory. Multiplying \((S_{2,x}^c+S_{2,y}^c)^{1/2}\) by \(\Delta t\) gives the r.m.s. endpoint error of constant-velocity prediction. In both windows of the channel recording the excess second moment of the captured population is concentrated in the transverse component (table~\ref{tab:increments}). The axial intervals include zero despite the difference in mean axial speeds.
+The particle tracks also distinguish a separation in mean axial motion from a difference in short-time variability. For direction \(i=x,y\) let \(\delta v_i=v_{p,j,i}-v_{p,j-1,i}\). The one-frame second moment \(S_{2,i}^c=\langle(\delta v_i)^2\rangle_{H,c}\) uses successive secants from the same trajectory. Multiplying \((S_{2,x}^c+S_{2,y}^c)^{1/2}\) by \(\Delta t\) gives the r.m.s. endpoint error of constant-velocity prediction. In both windows the excess mean-square increment for segments classified as captured is concentrated in the transverse component (table~\ref{tab:increments}). The intervals for the axial contrast include zero despite the separation in mean axial velocities.
 
 \begin{table}[tbp]
 \centering\small
@@ -28,16 +27,16 @@ Unchanged state & \(-0.74\;[-2.23,0.26]\) & \(0.01\;[-0.75,0.53]\)\\
 \(1.45\)--\(1.55\,\mathrm s\) & \(3.54\;[1.81,5.62]\) & \(-0.10\;[-2.66,3.51]\)\\
 \bottomrule
 \end{tabular}
-\caption{Excess mean-square increment \(S_{2,i}^C-S_{2,i}^F=-D((\delta v_i)^2)\) at \(5.56\,\mathrm{ms}\) in \(\mathrm{mm^2\,s^{-2}}\), with \(95\%\) particle intervals. The second row restricts the simulation to unchanged attachment states and, during capture, the same vortex over both displacements.}
+\caption{Captured minus free mean-square increments, \(S_{2,i}^C-S_{2,i}^F=-D((\delta v_i)^2)\), over \(5.56\,\mathrm{ms}\) in \(\mathrm{mm^2\,s^{-2}}\). Brackets give \(95\%\) intervals from resampling particles. The second row restricts the simulation to unchanged attachment and, during capture, the same vortex over both displacements. The final rows use the experimental classifications.}
 \label{tab:increments}
 \end{table}
 
-In the simulation the sign reverses. A change of state can occur during the preceding displacement. Restricting both displacements to unchanged attachment and vortex identity reduces the transverse contrast by a factor of about twenty, and both intervals then include zero. This restriction leaves only 80 free pairs from 42 particles, compared with 3349 captured pairs from 103 particles.
+The simulated transverse contrast has the opposite sign. Classifying a step by its final state allows a change of attachment during the preceding displacement. Restricting both displacements to unchanged attachment and vortex identity reduces the transverse contrast by a factor of about twenty, and both intervals then include zero. This restriction leaves only 80 free pairs from 42 particles, compared with 3349 captured pairs from 103 particles.
 
-These increments are measured on tracks, independently of the velocity inversion. The planar simulation confines particles and vortex motion to a plane. In the experiment a particle can move through the illuminated layer and interact with a vortex inclined to the imaging plane. Its projected acceleration and the duration of a visible track can therefore differ from those in the simulation at the same heat flux. Localisation errors also enter successive secants through their shared position, and the experimental classification may depend on motion. The transverse excess characterises the classified tracks. Its sign alone cannot distinguish a change in the capture dynamics from these sampling effects.
+These increments depend only on the tracks and their classification. In the experiment a particle can cross the illuminated layer and interact with an inclined filament, so that both projected acceleration and duration of visibility can differ from the planar simulation. The two secants also share a measured position, whose localisation error enters the increment twice. Together with possible dependence of the classification on motion, these effects preclude attributing the observed sign to capture dynamics alone.
 
-\subsection{Directional spectra and common motion}\label{sec:directional}
-The common Eulerian grid gives access to the relative phase of the two velocity fields at each wavelength. Let \(E_n^y\)
+\subsection{Common motion of the components in the straight channel}\label{sec:directional}
+Although the mean velocities oppose each other, the components can fluctuate in the same direction. A joint reconstruction allows us to quantify the resulting cancellation in the relative velocity at each wavelength. We Fourier transform along \(y\), retaining both in-plane velocity components. Let \(E_n^y\)
 and \(E_s^y\) be the axial spectra of the two vector fields and let
 \(E_w^y\) be the spectrum of their difference. The real cross spectrum
 \(E_{ns}^y\) replaces the squared Fourier amplitude in
@@ -50,20 +49,21 @@ Fourier coefficients. For a band \(B\) of positive modes, define
  \label{eq:cancellation}
 \end{equation}
 This dimensionless cross term lies between \(-1\) and 1 for nonzero
-denominator. Equal, aligned fluctuations give \(A_B=1\).
-A zero net cross term gives zero and opposite fluctuations can make
-it negative. Both phase and amplitude matter. The axial zero mode is excluded. These are velocity spectra without density
+denominator. Equal, aligned Fourier coefficients give \(A_B=1\).
+A zero net cross term gives zero and opposite coefficients can make it negative. Both phase and amplitude matter. The axial zero mode is excluded. These are velocity spectra without density
 weights, so \(A_B\) describes cancellation in relative motion and
 does not measure an energy transfer rate.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{projected_directional_spectra.pdf}
-\caption{Velocity spectra of both in-plane components along the channel (top) and across it (bottom). Each column gives a spatial transform averaged over the perpendicular direction and time. Lines and shading show the three-fit mean and range. Dashes denote the projected reference. The transverse transform includes the mean profile.}
+\caption{Spectra of the normal, superfluid and relative velocities in the straight channel. Both velocity components enter the Fourier transform along \(y\) (top) and the cosine transform across \(x\) (bottom). Each spectrum is averaged over time and the perpendicular coordinate. The transverse spectra retain the mean profiles. Solid lines and shading give the mean and range of three fits. Dashes denote the projected simulation. The middle and right columns show the later and primary experimental windows.}
 \label{fig:joint-spectra}
 \end{figure}
 
-In the projected channel simulation, common motion removes \(92.6\%\) of the summed component energy in axial modes 1--3 (figure~\ref{fig:joint-spectra}). The reconstruction gives \(94.1\%\). This small difference in cancellation leaves an appreciable error in the much weaker relative motion, whose skill is negative in the same band. In the two recording windows the inferred cancellation exceeds \(94\%\) in modes 1--3 and falls to about \(81\)--\(83\%\) in modes 4--12 (table~\ref{tab:joint-spectra}).
+In the projected simulation \(92.6\%\) of the summed component energy cancels in axial modes 1--3, compared with \(94.1\%\) in the reconstruction (figure~\ref{fig:joint-spectra}). This close agreement coexists with negative skill for the relative velocity in precisely these modes. The cross term describes a dominant shared motion even when the weaker difference is poorly located.
+
+In the experimental reconstructions the cancellation exceeds \(94\%\) in modes 1--3 and falls to \(81\)--\(83\%\) in modes 4--12 (table~\ref{tab:joint-spectra}). The decline in cancellation leaves a larger fraction of the component energy in the relative velocity towards shorter wavelengths. The weak performance in the higher band in \S\ref{sec:resolved-scales} limits quantitative interpretation of this decline.
 
 \begin{table}[tbp]
 \centering\small
@@ -78,14 +78,12 @@ Simulation fit & 0.941 & 0.635 & \(-4.37\) & \(-4.42\) & \(-3.18\)\\
 \(1.45\)--\(1.55\,\mathrm s\) & 0.951 & 0.828 & \(-5.53\) & \(-5.24\) & \(-3.63\)\\
 \bottomrule
 \end{tabular}
-\caption{Straight Channel cancellation \(A_B\) and axial slopes \(p_f\) for normal, superfluid and relative velocities. We fit \(\log E_f^y\) against \(\log k_y\) over orders 2--6 (\(15.7\)--\(47.1\,\mathrm{cm^{-1}}\)) for each reconstruction before averaging the three estimates.}
+\caption{Cancellation \(A_B\) and axial spectral slopes \(p_n,p_s,p_w\) in the straight channel. We regress \(\log E_f^y\) on \(\log k_y\) over orders 2--6 (\(15.7\)--\(47.1\,\mathrm{cm^{-1}}\)). The grid and projected rows refer to the same simulation before and after projection. For reconstructed fields we average the slopes of the three fits.}
 \label{tab:joint-spectra}
 \end{table}
 
-In the primary window the normal and superfluid spectra have axial slopes of \(-5.53\) and \(-5.24\), respectively, over orders 2--6. In the later window they are \(-4.25\) and \(-4.07\). The relative velocity has a shallower spectrum in both windows, with slopes of \(-3.63\) and \(-2.92\). Moving the primary fit from orders 2--5 to 3--6 changes its relative-velocity slope from \(-3.28\) to \(-4.90\).
-
-The simulation separates two sources of steepening. For normal velocity the slope changes from \(-1.81\) on the grid to \(-3.11\) after projection and to \(-4.37\) after inversion. For the superfluid the corresponding sequence is \(-1.62\), \(-2.52\) and \(-4.42\). The finite representation accounts for part of the change. The additional loss at higher orders is consistent with the limited modal skill in \S\ref{sec:resolved-scales}. The two-dimensional dynamics also omit vortex stretching and out-of-plane motion. The simulation quantifies the effect of projection and inversion on a known spectrum, but cannot supply a universal correction for the experimental slopes.
+The relative spectrum is shallower than either component spectrum in both windows. Its estimated slope depends strongly on the fitting interval. In the primary window it changes from \(-3.28\) for orders 2--5 to \(-4.90\) for orders 3--6. The simulation also reveals systematic steepening. For the normal fluid the slope over orders 2--6 changes from \(-1.81\) on the grid to \(-3.11\) after projection and \(-4.37\) after inversion. Both operations steepen the superfluid spectrum as well. The planar calculation omits vortex stretching and motion out of the plane, so it supplies no universal correction for the experimental slopes.
 
 Molecular tagging provides a useful comparison. \citet{Gao2017} found normal-fluid spectra steeper than \(k^{-5/3}\), with an exponent that varied with heat flux. \citet{Bao2018} distinguished ranges dominated by the cascade and by mutual friction. At \(2.00\,\mathrm K\) and \(233\,\mathrm{mW\,cm^{-2}}\), close to the present channel conditions, the respective slopes were \(-1.7\) and \(-3.0\). Their measurement resolves the axial velocity across the channel. Our axial spectrum includes both in-plane components and samples variation along the channel. Simulations and theory predict strong directional decorrelation and a crossover that depends on the flow parameters \citep{Biferale2019,Lvov2022Anisotropy}.
 
-The shell model of \citet{Wacks2011} illustrates a different route to a steep spectrum. At low normal-fluid density, viscous damping of the normal component can balance forcing by mutual friction at high wavenumber. This balance gives a \(k^{-17/3}\) normal-fluid spectrum while the dominant superfluid retains a \(k^{-5/3}\) range. The two reconstructed component spectra here steepen together. Assigning the normal-fluid slope to that balance would overlook both the superfluid response and the bias measured in the simulation. The joint spectra instead reveal how much of the motion at a given scale cancels in the velocity difference.
+A steep slope can have several origins. In the shell model of \citet{Wacks2011}, viscous damping at low normal-fluid density balances forcing by mutual friction at high wavenumber, giving a \(k^{-17/3}\) normal-fluid spectrum while the superfluid retains a \(k^{-5/3}\) range. Here both reconstructed spectra steepen, and the simulation shows that the reconstruction itself contributes to this trend. The stronger inference concerns the common motion at long wavelengths. A spectral slope alone cannot establish the mechanism of energy transfer.

@@ -1,13 +1,15 @@
 % !TeX root = ../main.tex
-\section{Data selection and training}\label{app:training}
-\subsection{Simulation and particle partitions}
-The seven periodic training speeds were \(0.5,1,2,2.5,3,5,8.5\,\mathrm{mm\,s^{-1}}\). Each supplied one flow and 306 training particles, yielding 196\,988 intervals and 105\,888 captured transitions in total. Several speeds share a random seed. The original fields were advanced at \(20\,\mu\mathrm s\) in Periodic and approximately \(5\,\mu\mathrm s\) in Straight Channel and Cylinder. The 101 saved Periodic frames span \(100\,\mathrm{ms}\). The initial coherent fraction was 0.02 at \(0.5,1,1.5,2,2.5,5\) and zero at \(3,4,6.5,8.5\,\mathrm{mm\,s^{-1}}\). The individual spin-up times of the developed periodic flows are incompletely known. In the selection flow at \(6.5\,\mathrm{mm\,s^{-1}}\), particle identities with remainders 2, 3 or 4 modulo five supplied probability calibration. The 103 validation particles (9034 intervals) had remainder 1. Trials of \(10^{-4},3\times10^{-4},10^{-3}\) over 30 updates on this flow set the learning rates separately for each temporal representation.
+\section{Particle selection, training and computational cost}\label{app:training}
+\subsection{Simulation data and particle groups}
+The seven periodic training speeds were \(0.5,1,2,2.5,3,5,8.5\,\mathrm{mm\,s^{-1}}\). Each supplied one flow and 306 training particles, yielding 196\,988 intervals and 105\,888 captured transitions in total. Several speeds share a random seed, so exclusion of a speed from training does not establish independent initialisation. The original fields were advanced at \(20\,\mu\mathrm s\) in Periodic and approximately \(5\,\mu\mathrm s\) in Straight Channel and Cylinder. The 101 saved Periodic frames span \(100\,\mathrm{ms}\). The initial coherent fraction was 0.02 at \(0.5,1,1.5,2,2.5,5\) and zero at \(3,4,6.5,8.5\,\mathrm{mm\,s^{-1}}\). The records do not specify the spin-up duration for every periodic flow.
+
+At \(6.5\,\mathrm{mm\,s^{-1}}\), particle identities with remainders 2, 3 or 4 modulo five supplied probability calibration. The separate set of 103 validation particles (9034 intervals) had remainder 1. Trials of \(10^{-4},3\times10^{-4},10^{-3}\) over 30 updates on this flow set the learning rates separately for each temporal representation.
 
 Table~\ref{tab:splits} lists eligible target intervals. We assign particles by the remainder of their identifier modulo five. In each simulated target, remainders 3 and 4 define \(I\), 1 defines \(V\) and 0 defines \(H\). Remainder 2 is unused. Identifiers are local to each simulation.
 
-In each confined source flow, remainders 3 and 4 define training, 1 selection, 2 calibration and 0 testing. In this order the Straight Channel source (seed 261323) supplies 8125, 4049, 4070 and 4095 eligible intervals, including 352, 184, 155 and 173 free intervals. Of the 103 test particles, 67 contribute free intervals and all contribute captured intervals. The small number of free intervals limits calibration in this state. The independent target uses seed 262323. The Cylinder source supplies 8902, 4512, 4453 and 4501 intervals in the same order.
+In each confined source flow, remainders 3 and 4 define training, 1 selection, 2 calibration and 0 testing. In this order the straight-channel source simulation (seed 261323) supplies 8125, 4049, 4070 and 4095 eligible intervals, including 352, 184, 155 and 173 free intervals. Of the 103 test particles, 67 contribute free intervals and all contribute captured intervals. The small number of free intervals limits calibration in this state. The independent target uses seed 262323. The cylinder source (seed 262016) supplies 8902, 4512, 4453 and 4501 intervals in the same order. The independent target uses seed 262017.
 
-In Straight Channel, velocities used in the training projection are interpolated onto 34 Gauss--Legendre nodes across the channel and 52 equally spaced axial nodes. The evaluation mesh samples every sixteenth node of the \(1025\times512\) simulation grid along each coordinate. Projecting the independent target in these two norms changes the normal, superfluid and relative velocities by 0.527, 0.474 and \(0.597\,\mathrm{mm\,s^{-1}}\) r.m.s. The Cylinder camera grid contains \(80\times84\) cells.
+For the straight-channel training projection we interpolate velocities onto 34 Gauss--Legendre nodes across the channel and 52 equally spaced axial nodes. The evaluation mesh samples every sixteenth node of the \(1025\times512\) simulation grid along each coordinate. For the independent target the r.m.s. differences between projections using these two quadratures are 0.527, 0.474 and \(0.597\,\mathrm{mm\,s^{-1}}\) for normal, superfluid and relative velocity, respectively. The Cylinder camera grid contains \(80\times84\) cells.
 
 \begin{table}[tbp]
 \centering\small
@@ -22,32 +24,32 @@ Channel target &204/8042&103/4064&103/4038\\
 Channel, \(1.85\,\mathrm s\) &103/419&58/253&58/224\\
 Channel, \(1.45\,\mathrm s\) &115/515&59/211&46/190\\
 Cylinder target &204/8903&103/4466&103/4489\\
-Cylinder camera &255/1021&121/489&143/585\\
+Cylinder experiment &255/1021&121/489&143/585\\
 \bottomrule
 \end{tabular}
-\caption{Distinct identities / eligible intervals used for fitting (\(I\)), selection (\(V\)) and evaluation (\(H\)). All displacement laws are trained on separate simulations. The Cylinder counts are fixed across attachment assignments.}
+\caption{Numbers of particles and eligible intervals (particles/intervals) for field fitting (\(I\)), iterate selection (\(V\)) and evaluation (\(H\)). Periodic speeds are in \(\mathrm{mm\,s^{-1}}\) and times indicate window starts. The same cylinder tracks enter all comparisons of attachment.}
 \label{tab:splits}
 \end{table}
 
 \subsection{Experimental trajectories}
-The planar tracking scales are \(12.65\,\mu\mathrm m\) per pixel in the straight channel and \(30\,\mu\mathrm m\) per pixel in the cylinder recording. We calculate velocities from coordinates and frame intervals. The supplied two-class channel labels identify putative captured and free segments. The classifier's temporal support, sheet thickness, particle-size distribution and independent localisation errors are unknown. The comparisons therefore condition on the supplied classes.
+We derive particle velocities from successive planar coordinates and the frame interval, using the length scales in \S\ref{sec:cases}. For the channel we lack the temporal support of the classifier, the illuminated sheet thickness, the size distribution of the particles and independent estimates of localisation error. The free and captured classes refer to the supplied classification throughout the experimental analysis.
 
-In the \(217\,\mathrm{mW\,cm^{-2}}\) recording, 6313 of 7051 identities change class. Splitting at gaps and class changes and requiring at least three frames leaves 14\,259 segments. Selection of the later window (\(1.85\)--\(1.95\,\mathrm s\)) maximises the minimum class count across identity groups before considering coverage. It includes held-out counts and pools remainders 2--4, although group 2 is omitted from the subsequent camera fit. For the primary window (\(1.45\)--\(1.55\,\mathrm s\)) we maximise the smaller class count in the fitting set alone, resolving ties by total class counts, interval count and then earliest start. The two windows have one held-out identity in common.
+In the \(217\,\mathrm{mW\,cm^{-2}}\) recording, 6313 of 7051 identities change class. Splitting at gaps and class changes and requiring at least three frames leaves 14\,259 segments. Selection of the later window (\(1.85\)--\(1.95\,\mathrm s\)) maximises the minimum class count across identity groups before considering coverage. It includes counts in \(H\) and pools remainders 2--4, although group 2 is omitted from the subsequent reconstruction. For the primary window (\(1.45\)--\(1.55\,\mathrm s\)) we maximise the smaller class count in the fitting set alone, resolving ties by total class counts, interval count and then earliest start. The two windows have one held-out identity in common.
 
-Fitting-particle coverage determines the cylinder window. The likelihood uses the last two displacements of each eligible history. Of 241\,915 positions in the corresponding trajectory export, 209\,153 occur in the supplied filtered data. Among candidate starting positions with two successive intervals the median forward speeds for retained and omitted points are 29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively. \evidencegap{The original filtering rule and acquisition identifiers are unavailable.} The measured population is consequently subject to selection by track quality or motion.
+Coverage by the fitting particles determines the cylinder window. The likelihood uses the last two displacements of each eligible history. Of 241\,915 positions in the corresponding trajectory export, 209\,153 occur in the supplied filtered data. Among candidate starting positions with two successive intervals the median forward speeds for retained and omitted points are 29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively. \evidencegap{The original filtering rule and acquisition identifiers are unavailable.} Selection by track quality or motion could therefore affect comparisons with the simulated population.
 
 \subsection{Optimisation and parameter selection}
-Pretraining the capture law used AdamW with step size \(3\times10^{-4}\), weight decay \(10^{-4}\), batches of 1024 and gradient norm cap 5. Validation selected epoch 224 of the longer of two fits, followed by 160 calibration updates with Adam at 0.03. In the subsequent stages (appendix~\ref{app:short-window}) validation at each epoch uses a tolerance of \(10^{-5}\). The marginal criterion balances the two endpoint classes and the transition criterion scores captured endpoints. Closure and joint training use two windows per case and epoch. Selection combines a field-error ratio with two exponentiated changes in class negative log likelihood relative to initialisation and a full-window stability check.
+Pretraining the capture law used AdamW with step size \(3\times10^{-4}\), weight decay \(10^{-4}\), batches of 1024 and gradient norm cap 5. Validation selected epoch 224 of the longer of two fits. Calibration then used 160 Adam updates at a learning rate of 0.03. In the subsequent stages (appendix~\ref{app:short-window}) validation at each epoch uses a tolerance of \(10^{-5}\). The marginal criterion balances the two endpoint classes and the transition criterion scores captured endpoints. Closure and joint training use two windows per case and epoch. Selection combines a field-error ratio with two exponentiated changes in class negative log likelihood relative to initialisation and a full-window stability check.
 
-For all three Straight Channel models, the selected epochs were 80 of 80 for the marginal law, 0 of 40 for the transition and 40 of 40 for both closure and joint refinement. Epoch zero retains the inherited transition parameters before joint refinement. The final dimensionless endpoint widths in observation-seed order 411040--411042 were 0.8478, 0.8501 and 0.8540 for free motion and 0.7740, 0.7199 and 0.7703 for capture.
+For all three Straight Channel models, the selected epochs were 80 of 80 for the marginal law, 0 of 40 for the transition and 40 of 40 for both closure and joint refinement. Thus validation retained the inherited transition parameters until joint refinement began. The final dimensionless endpoint widths in observation-seed order 411040--411042 were 0.8478, 0.8501 and 0.8540 for free motion and 0.7740, 0.7199 and 0.7703 for capture.
 
-The Periodic and Straight Channel field fits use every eligible fitting track at each update. We pair field seeds 301030--301032 in order with observation seeds 411040--411042. With a budget of 600 updates in Periodic, validation selected steps 600, 600 and 550 at the lower speed and 530, 540 and 510 at the higher speed. Of 200 updates in Straight Channel, validation selected update 80 in all three simulation fits and update 200 in all three primary-window fits. The later window selected updates 100, 140 and 110. Selection at the end of a budget leaves convergence beyond that budget unresolved.
+The Periodic and Straight Channel field fits use every eligible fitting track at each update. We pair field seeds 301030--301032 in order with observation seeds 411040--411042. With a budget of 600 updates in Periodic, validation selected steps 600, 600 and 550 at the lower speed and 530, 540 and 510 at the higher speed. Of 200 updates in Straight Channel, validation selected update 80 in all three simulation fits and update 200 in all three primary-window fits. The later window selected updates 100, 140 and 110. Whenever the last update was selected, the available history leaves convergence at longer times unresolved.
 
-The Cylinder observation network has widths \(6,40,40,13\), sigmoid-weighted linear activations in the hidden layers and 2456 parameters including three mixture parameters. Full-batch AdamW uses learning rate 0.002, weight decay 0.01 and gradient norm cap 5. Validation every ten updates selects the lowest marginal log loss up to 700. Seeds 411040--411042 select updates 700, 700 and 690 for projected training and 320, 340 and 360 for original grid inputs. Two projected fits reach the budget.
+For the cylinder we initialise the particle model from the periodic fit with the same seed. The four adaptation stages use the budgets and learning rates in appendix~\ref{app:short-window}, with five-interval windows for the last two stages. In observation-seed order the selected epochs are \(16,17,17\) for the marginal law, \(54,32,18\) for the transition, \(0,0,40\) for the momentum correction and \(40,40,40\) for joint refinement. Epoch zero retains the initial parameters for that stage. The learned momentum correction enters the short training windows only. Target inversion uses the weak balance in appendix~\ref{app:cyl-b}.
 
-The paired Cylinder field seeds are 301030--301032. Each Adam step samples 768 intervals with replacement with equal probability per particle and three uniformly sampled times for the weak residual. The learning rate is 0.001 and the gradient norm cap is 5. We evaluate the validation likelihood without the extra fitting variance at initialisation and every 20 updates up to 600 in simulation and 200 in the recording. The known-state fits select steps 480, 340 and 220. The marginal fits select 220, 260 and 360 in simulation and 140, 200 and 180 in the recording. Under the all-free assumption the simulation selects steps 0, 0 and 20. The poor scores in this branch include two fits for which no update improved validation.
+The corresponding cylinder field fits use all eligible intervals in \(I\) at each of 200 Adam updates, with learning rate \(10^{-3}\) and gradient norm cap 5. Quadrature over attachment has order 12 for fitting and 20 for selection and testing. We evaluate the particle-averaged log loss on \(V\) at initialisation and every ten updates, retaining an iterate for a decrease greater than \(10^{-6}\). Marginalisation selects updates \(190,200,200\) on the simulated target and \(200,200,200\) in the experiment. The known-state simulation selects 200 in every fit. These selections leave open the effect of extending the optimisation.
 
-\subsection{Choice of scales and computational cost}
+\subsection{Parameter choices and computational cost}
 Table~\ref{tab:origins} distinguishes physical inputs from parameters estimated in a source flow and choices that control the fit.
 
 \begin{table}[tbp]
@@ -59,16 +61,16 @@ Origin & Quantities and role\\
 Thermodynamics & Heat flux, component densities and entropy set the nominal velocities.\\
 Particle model & Particle radius and density set the response time. The anchor geometry and the two-sign mixture approximate unresolved vortex motion.\\
 Source calibration & Momentum scales, correlation times, dispersion multipliers and the marginal capture fraction describe the simulated population.\\
-Spatial approximation & Orders 12 and 8 set the available perturbations. The obstacle correction enforces the Cylinder boundary conditions.\\
-Optimisation & Modal penalties suppress fine scales. The Cylinder fitting width \(0.12\,U\Delta t\) smooths the likelihood during updates.\\
-Numerical stability & The Cylinder modal scale floor is one tenth of the overall r.m.s. The lower bound of 0.012 on dimensionless Gaussian widths acts before calibration.\\
+Spatial approximation & Order 12 sets the modal truncation. The cylinder correction enforces the obstacle boundary conditions.\\
+Optimisation & The modal penalties and the empirical midpoint scaling in \eqref{eq:cyl-amplitude} affect the amplitudes attained within a fixed budget.\\
+Numerical stability & The lower bound on the cylinder residual scale is one tenth of the overall r.m.s. for each fluid.\\
 \bottomrule
 \end{tabular}
-\caption{Sources of the principal physical and numerical choices. Appendix~\ref{app:cyl-protocol} describes the tests of attachment and momentum calibration in Cylinder.}
+\caption{Physical inputs, statistical calibration and numerical choices. Tables~\ref{tab:cyl-sim-g3} and~\ref{tab:cyl-exp-g3} compare the treatments of attachment.}
 \label{tab:origins}
 \end{table}
 
-Table~\ref{tab:inversion-cost} averages the wall time of three full-budget inversions (seeds 301030--301032), including validation. Timings exclude simulation, training, calibration and held-out scoring.
+Table~\ref{tab:inversion-cost} reports elapsed times for the full optimisation budget, including validation. We exclude simulation, training, calibration and subsequent evaluation. CPU denotes a central processing unit and vGPU a virtual graphics processing unit.
 
 \begin{table}[tbp]
 \centering\small
@@ -81,17 +83,17 @@ Geometry & Simulation & Training & Inversion & Simulated tracks & Experimental t
 \midrule
 Periodic & vGPU-32GB & vGPU + CPU & CPU & 64.9 / 83.6 min & N/A\\
 Straight Channel & RTX 5090 & CPU + RTX 5090 & RTX 5090 & 24.9 min & 6.0 / 4.9 min\\
-Cylinder & RTX 5090 & CPU & CPU & 9.85 s & 2.65 s\\
+Cylinder & RTX 5090 & RTX 5090 & RTX 5090 & 116.1 s & 19.7 s\\
 \bottomrule
 \end{tabular}
-\caption{Platforms and inversion times per seed. Periodic speeds are \(1.5\) and \(4\,\mathrm{mm\,s^{-1}}\) in order. The Straight Channel windows start at \(1.45\) and \(1.85\,\mathrm s\). Cylinder uses projected training and marginal attachment.}
+\caption{Computing platforms and mean inversion time per fit for seeds 301030--301032. Paired entries refer to periodic speeds of \(1.5\) and \(4.0\,\mathrm{mm\,s^{-1}}\) or to channel windows beginning at \(1.45\) and \(1.85\,\mathrm s\), in that order. Cylinder timings use projected inputs for training and marginalisation over attachment.}
 \label{tab:inversion-cost}
 \end{table}
 
-Periodic pretraining used the simulation \texttt{vGPU-32GB}. Subsequent training ran on CPUs. Double-precision inversions used three CPU processes with two threads each.
+In the periodic domain the simulation and pretraining used the platform recorded as \texttt{vGPU-32GB}. Subsequent training ran on CPUs. Double-precision inversions used three CPU processes with two threads each.
 
 Straight Channel adaptation used an Intel Core i5-12600K through closure epoch 17 (PyTorch 2.14.0, Python 3.12, two threads per seed) and an RTX 5090 thereafter (PyTorch 2.8.0, CUDA 12.8, Python 3.12.3). Calibration and scoring used CPUs. Only marginal and transition updates used single precision.
 
 To keep second derivatives finite, the zero-duration transition uses the identity explicitly for seed 411042 and for seed 411041 after joint epoch 12. Other steps use the general formula.
 
-Cylinder used three PyTorch CPU threads, single precision for learning and double precision for geometry, projection and calibration. Timings exclude grid diagnostics and fixed assignments.
+Cylinder adaptation and inversion used PyTorch 2.8.0 with CUDA 12.8 and Python 3.12.3. The marginal and transition updates used single precision. Short-window refinement and the target inversion used double precision. Projection and weak residual calibration ran on the CPU. The 21 target fits took \(1630\,\mathrm s\) in total, including validation. Timings exclude the subsequent grid and particle diagnostics.
