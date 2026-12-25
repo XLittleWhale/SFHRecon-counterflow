@@ -1,0 +1,30 @@
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Target & Field & \(e_0\) & \(e_r\) & \(\varepsilon_r\) (\%) & \(S\) & \(e_p\) & \(e_t\) & \(S_t\)\\
+\midrule
+Periodic, \(1.5\) & \(n\) & 0.902 & 0.196 & 11.2 & 0.953 & 0.055 & 0.203 & 0.949\\
+ & \(s\) & 0.950 & 0.338 & 16.3 & 0.873 & 0.157 & 0.373 & 0.850\\
+ & \(w\) & 0.527 & 0.357 & 10.5 & 0.540 & 0.163 & 0.393 & 0.493\\
+\addlinespace[3pt]
+Periodic, \(4.0\) & \(n\) & 2.159 & 0.581 & 12.8 & 0.928 & 0.312 & 0.659 & 0.909\\
+ & \(s\) & 2.500 & 0.809 & 14.7 & 0.895 & 0.417 & 0.911 & 0.871\\
+ & \(w\) & 1.066 & 0.759 & 8.5 & 0.492 & 0.459 & 0.887 & 0.415\\
+\addlinespace[3pt]
+Straight Channel & \(n\) & 6.784 & 1.383 & 11.9 & 0.958 & 1.977 & 2.413 & 0.883\\
+ & \(s\) & 10.558 & 3.408 & 24.3 & 0.896 & 1.827 & 3.866 & 0.870\\
+ & \(w\) & 6.737 & 3.589 & 20.8 & 0.716 & 1.654 & 3.896 & 0.680\\
+\addlinespace[3pt]
+Cylinder, known & \(n\) & 13.076 & 6.207 & 18.6 & 0.774 & 6.110 & 8.715 & 0.635\\
+ & \(s\) & 7.871 & 4.999 & 12.6 & 0.592 & 1.729 & 5.293 & 0.565\\
+ & \(w\) & 18.586 & 9.291 & 13.1 & 0.750 & 6.261 & 11.519 & 0.662\\
+\addlinespace[3pt]
+Cylinder, marginal & \(n\) & 13.076 & 8.431 & 25.3 & 0.584 & 6.110 & 10.414 & 0.479\\
+ & \(s\) & 7.871 & 4.805 & 12.1 & 0.627 & 1.729 & 5.107 & 0.598\\
+ & \(w\) & 18.586 & 10.150 & 14.3 & 0.702 & 6.261 & 12.265 & 0.617\\
+\bottomrule
+\end{tabular}
+\caption{Errors in \(\mathrm{mm\,s^{-1}}\) and skill, averaged over three fits. For the normal fluid (\(n\)), superfluid (\(s\)) and their difference (\(w\)), \(e_0,e_r\) compare background and fit with the projection. The projection discrepancy \(e_p\), total error \(e_t\) and total skill \(S_t\) refer to the simulation on the same grid. Periodic speeds are in \(\mathrm{mm\,s^{-1}}\). Straight Channel uses the independent target flow. Cylinder compares known and marginalised attachment on a second realisation.}
+\label{tab:recovery}
+\end{table}

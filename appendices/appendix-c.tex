@@ -1,122 +1,48 @@
 % !TeX root = ../main.tex
-\section{Validation and sensitivity analyses}\label{app:protocol}
-\subsection{Directional spectra}\label{app:field-diagnostics}\label{app:bands}
-To localise the fluctuation energy in wavelength, let \(\widetilde{\vect u}_{f,m}\) be the
-normalised discrete Fourier coefficient of the two-component velocity
-along the periodic direction \(y\). For \(k_m=2\pi m/L_y\) and \(\Delta k=2\pi/L_y\), the one-sided streamwise energy spectrum is
+\section{Particle prediction and flow diagnostics}\label{app:protocol}
+\subsection{Scoring held-out displacements}\label{app:camera-protocol}
+For a set of particles \(S\), let \(J_{p,c}\) contain the eligible steps of particle \(p\) in class \(c\), and let \(S_c\) contain the particles with at least one such step. For an interval quantity \(a_{p,j}\) define
 \begin{equation}
- E_f^y(k_m)=\frac{\gamma_m}{2\Delta k}
-     \big\langle|\widetilde{\vect u}_{f,m}(x,t)|^2\big\rangle_{x,t},
- \qquad
- R_f^{4:12}=
-  \frac{\sum_{m=4}^{12}E_{f,\mathrm{rec}}^y(k_m)}
-       {\sum_{m=4}^{12}E_{f,\mathrm{ref}}^y(k_m)} .
- \label{eq:spectrum}
-\end{equation}
-Here \(\gamma_m=2\) for paired frequencies and 1 for the zero and
-Nyquist modes. With this normalisation,
-\(\sum_{m\ge0}E_f^y(k_m)\Delta k=\tfrac12\langle|\vect u_f|^2\rangle\)
-is kinetic energy per unit mass of component \(f\). The zero mode contains the instantaneous axial mean.
-For relative velocity the integral gives half the mean-square velocity difference. We compute the real cross term directly from the complex coefficients and verify \eqref{eq:cancellation} against the spectrum of the pointwise difference. Except in the cylinder the background is independent of \(y\), so positive-mode energy ratios coincide with departure energy ratios. In the cylinder the energy includes the background while skill uses departures from it.
-
-We fit \(\log E\) against \(\log k\) with an intercept and equal mode weights. The 72 full axial columns in the cylinder recording exclude the strip immediately downstream. Under capture the superfluid slope over \(10\)--\(50\,\mathrm{cm^{-1}}\) is \(-9.26\). At fixed lower limit \(10\,\mathrm{cm^{-1}}\), moving the upper limit from 22 to \(28\,\mathrm{cm^{-1}}\) changes the slope from \(-1.82\) to \(-5.91\) as the band crosses the maximum axial order of the basis.
-
-\subsection{Temporal representation and regularisation}\label{app:sensitivity}
-The periodic comparison in table~\ref{tab:periodic} uses 119\,808 parameters for the global time spline and 196\,320 for the neural network. The spline step size is \(10^{-4}\). With a budget of 600 updates, validation selected neural fits at updates 600, 600 and 550 at the lower speed and 530, 540 and 510 at the higher speed.
-
-\begin{table}[tbp]
- \centering
- \begin{tabular}{@{}rrlrr@{}}
- \toprule
- \(U\) & Update budget & Time representation & Normal fluid & Superfluid \\
- \midrule
- 1.5 & 200 & Spline & 0.901 & 0.928 \\
- 1.5 & 200 & Neural network & 0.413 & 0.380 \\
- 1.5 & 600 & Spline & 0.900 & 0.899 \\
- 1.5 & 600 & Neural network & 0.196 & 0.338 \\
- 4.0 & 200 & Spline & 2.141 & 2.413 \\
- 4.0 & 200 & Neural network & 0.643 & 0.850 \\
- 4.0 & 600 & Spline & 2.091 & 2.264 \\
- 4.0 & 600 & Neural network & 0.581 & 0.809 \\
- \bottomrule
- \end{tabular}
-\caption{Full-window vector r.m.s. errors in \(\mathrm{mm\,s^{-1}}\) for the periodic simulations. Each row averages the errors of three validation-selected fields. \(U\) is in \(\mathrm{mm\,s^{-1}}\).}
- \label{tab:periodic}
-\end{table}
-
-Table~\ref{tab:ablation} compares the projected and calibrated momentum metrics under both output scales on the same channel data. At 200 updates the calibrated fits with gradient-based scaling give relative error ranges of \(26.10\)--\(26.23\%\) and \(28.62\)--\(28.92\%\) for the normal fluid and superfluid, respectively.
-
-\begin{table}[tbp]
- \centering\small
- \begin{tabular}{@{}llrrr@{}}
- \toprule
- Residual prior & Output scale & Normal (\%) & Superfluid (\%) & Test NLL/ms\\
- \midrule
- Projected  & Covariance-scaled & 45.49 & 64.28 & 6.171\\
- Calibrated & Covariance-scaled & 45.50 & 64.69 & 6.184\\
- Projected  & Gradient-based    & 45.16 & 64.43 & 6.053\\
- Calibrated & Gradient-based    & 29.54 & 43.97 & 3.103\\
- \bottomrule
- \end{tabular}
-\caption{Channel comparison from one initialisation. Relative errors and
- held-out scores use the iterate selected within 20 updates.
- The last column is the class-balanced held-out negative log likelihood (NLL)
- per millisecond.}
- \label{tab:ablation}
-\end{table}
-
-In table~\ref{tab:sensitivity} only \(\lambda_h\) in \eqref{eq:objective} changes. With common initialisations and selection rules, all nine periodic fits selected the last of 40 updates. The changes therefore characterise early optimisation. In the cylinder, projection at orders 6, 8 and 10 gives normal-fluid floors of 6.556, 6.110 and \(5.284\,\mathrm{mm\,s^{-1}}\), and superfluid floors of 1.840, 1.729 and \(1.688\,\mathrm{mm\,s^{-1}}\). Only order eight enters the cylinder inversions.
-
-\begin{table}[tbp]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Factor & r.m.s. error (\(\mathrm{mm\,s^{-1}}\)) & \(R\) & \(S\)\\
-\midrule
-0 &1.449 / 1.545 / 1.178 &.948 / 1.170 / .925 &$-.182$ / $-.559$ / $-.541$\\
-1 &1.351 / 1.350 / 1.060 &.926 / .624 / .573 &$-.116$ / $-.113$ / $-.260$\\
-4 &1.288 / 1.180 / 1.025 &.611 / .289 / .274 &.162 / .153 / $-.002$\\
-\bottomrule
-\end{tabular}
-\caption{Short-budget periodic sensitivity at \(U=4\,\mathrm{mm\,s^{-1}}\).
-Triples are \(n,s,w\), averaged after scoring three separate fits.
-The ratio \(R\) and skill \(S\) refer to modes 4--12.}
-\label{tab:sensitivity}
-\end{table}
-
-\subsection{Prediction of held-out displacements}\label{app:camera-protocol}
-For any particle set \(S\) and class \(c\), write \(J_{p,c}\) for the
-eligible intervals of particle \(p\) in that class and \(S_c\) for the
-particles in \(S\) with at least one such interval. The class mean of
-an interval quantity \(a_{p,j}\) in \eqref{eq:balanced} is
-\[
  \langle a\rangle_{S,c}
-   =\frac{1}{|S_c|}\sum_{p\in S_c}\frac{1}{|J_{p,c}|}
-                     \sum_{j\in J_{p,c}}a_{p,j}.
-\]
-We average squared distances to the predictive mean in this order, taking the square root before averaging across fits. Persistence repeats the preceding displacement. We resample whole identities within each class 10\,000 times, pairing both predictions and all fits. Table~\ref{tab:coverage} gives pointwise percentile intervals for the change from persistence.
+ =\frac{1}{|S_c|}\sum_{p\in S_c}\frac{1}{|J_{p,c}|}
+    \sum_{j\in J_{p,c}} a_{p,j}.
+ \label{eq:particle-average}
+\end{equation}
+This is the average in \eqref{eq:balanced}. For prediction, \(S\) is the source test set or the target set \(H\). In Periodic and Straight Channel we score free and captured steps separately. A particle changing state may contribute to both averages. For Cylinder the reported scores pool all eligible steps of each particle, irrespective of the attachment assignment.
 
-\label{app:coverage}
-For each channel case we evaluate the entire predictive distribution at each
-held-out displacement, before updating the captured state by
-\eqref{eq:filter}. Let \(F_x\) be the predicted marginal distribution
-function for its first coordinate and \(F_{y\mid x}\) the conditional
-distribution function for its second. For the mixture in
-\eqref{eq:endpoint-mixture} the latter weights each component in
-proportion to \(w_a\) times its marginal density at the observed \(d_x\).
-Writing \(\Phi\) for the standard normal distribution function, the
-Rosenblatt transform \citep{Rosenblatt1952} gives the coverage criterion
-\[
- \big[\Phi^{-1}(F_x(d_x))\big]^2+
- \big[\Phi^{-1}(F_{y\mid x}(d_y\mid d_x))\big]^2
- \ \leq\ \chi^2_{2,0.90}\simeq 4.605 .
-\]
-Under the predictive law the transformed coordinates are independent
-standard normals. The criterion thus defines a nominal \(90\%\)
-region, whose shape in displacement coordinates depends on the full
-density. We average its indicator over held-out intervals within each
-particle and then over particles of the same class. The cylinder uses the native density without the extra variance employed in fitting. Systematic undercoverage limits the use of the likelihood for predictive uncertainty.
+Let \(\vect z_{p,j}=\vect x_{p,j+1}-\vect x_{p,j}\) be the observed displacement expressed in micrometres. Thus \(\vect z_{p,j}\) is \(U\delta_0\vect d_j\) in \eqref{eq:camera-data} converted to these units. Write \(f_{p,j}\) for the predictive density in the same coordinates, conditional on the available history, the two velocities and the specified treatment of attachment. We score each step before any update with its endpoint in \eqref{eq:filter}. In Cylinder we omit the extra variance used during optimisation. The predictive mean and vector r.m.s. error are
+\begin{equation}
+ \vect\mu_{p,j}=\int_{\R^2}\vect z f_{p,j}(\vect z)\,\dd^2\vect z,
+ \qquad
+ e_{\rm disp}=\left\langle
+ |\vect z_{p,j}-\vect\mu_{p,j}|^2\right\rangle_{S,c}^{1/2}.
+ \label{eq:particle-rmse}
+\end{equation}
+Persistence replaces \(\vect\mu_{p,j}\) by the preceding secant velocity multiplied by the prediction interval. It supplies only a point prediction.
+
+For a single step, suppress \(p,j\) and let \(F_x\) and \(F_{y\mid x}\) denote the marginal and conditional distribution functions of \(f\). For the mixture in \eqref{eq:endpoint-mixture}, conditioning on \(z_x\) weights each component by its prior weight times its marginal density at \(z_x\), normalised over components. With \(\Phi\) the standard normal distribution function, the Rosenblatt transform \citep{Rosenblatt1952} gives
+\begin{equation}
+ \begin{aligned}
+ Q_{p,j}&=\big[\Phi^{-1}\{F_x(z_x)\}\big]^2+
+           \big[\Phi^{-1}\{F_{y\mid x}(z_y\mid z_x)\}\big]^2,\\
+ C_{0.90}&=\left\langle\mathbf{1}\{Q_{p,j}\leq\chi^2_{2,0.90}\}
+                      \right\rangle_{S,c}.
+ \end{aligned}
+ \label{eq:particle-coverage}
+\end{equation}
+Under the predictive law the transformed coordinates are independent standard normals, so the joint region has threshold \(\chi^2_{2,0.90}\simeq4.605\). We report \(100C_{0.90}\) in per cent. Coverage tests one probability level. The log loss evaluates the density at the observed displacement,
+\begin{equation}
+ \ell_{\rm disp}=-\left\langle\log f_{p,j}(\vect z_{p,j})\right\rangle_{S,c}.
+ \label{eq:particle-nll}
+\end{equation}
+We use natural logarithms and the numerical density per square micrometre. This score is per observed step. The time factor in the fitting objective \eqref{eq:balanced} does not enter the reported score.
+
+We compute each score for each fit and then average the three scores. To compare two predictions we draw whole particles with replacement 10\,000 times within the scored group. Each draw uses the same identities for both predictions and all three fits. The 2.5th and 97.5th percentiles of the differences give a conditional \(95\%\) interval. These intervals describe variation across particles at fixed fields and labels.
+
+\subsection{Straight Channel prediction}\label{app:channel-scores}
+In the source test set, 67 of the 103 particles contribute 173 free steps, and all 103 contribute 3922 captured steps. With projected velocities the calibrated law gives r.m.s. errors of 14.22 and \(18.49\,\mu\mathrm m\) and coverage of \(86.5\%\) and \(88.3\%\), respectively.
+
+Table~\ref{tab:coverage} compares the independent simulation and the two recording windows. For the simulation, the velocities supplied to the observation law also allow a check of spatial resolution. Interpolating the original mesh gives free and captured errors of 7.57 and \(17.91\,\mu\mathrm m\). Projection at the training quadrature nodes gives 10.32 and \(20.07\,\mu\mathrm m\). The evaluation-grid projection in \eqref{eq:reference} gives 10.20 and \(19.35\,\mu\mathrm m\).
 
 \begin{table}[tbp]
 \centering\small
@@ -125,70 +51,58 @@ particle and then over particles of the same class. The cylinder uses the native
 \toprule
 Channel & Class & Persist. & Imposed & Fit & Fit minus persistence & Cover (\%)\\
 \midrule
-Simulation & \(F\)&31.08&22.80&15.70&\(-15.38\,[-19.10,-11.77]\)&29.3\\
- & \(C\)&13.98&24.24&16.29&\(2.31\,[1.47,3.24]\)&54.8\\
-\(1.85\,\mathrm s\) & \(F\)&9.93&12.21&9.21&\(-0.73\,[-1.58,0.14]\)&41.2\\
- & \(C\)&14.64&22.88&20.16&\(5.52\,[3.20,7.56]\)&78.0\\
-\(1.45\,\mathrm s\) & \(F\)&10.97&13.07&10.25&\(-0.72\,[-1.62,0.19]\)&31.9\\
- & \(C\)&15.05&24.28&20.99&\(5.94\,[2.78,8.97]\)&70.3\\
-Lower flux & \(F\)&10.90&10.81&10.06&\(-0.84\,[-2.56,0.89]\)&11.3\\
- & \(C\)&23.19&40.48&36.30&\(13.11\,[8.24,17.93]\)&21.2\\
+Independent simulation & \(F\) & 31.34 & 35.29 & 10.96 & \(-20.39\,[-23.69,-17.07]\) & 83.7\\
+ & \(C\) & 14.41 & 39.68 & 16.56 & \(2.15\,[1.40,2.98]\) & 83.2\\
+\(1.45\,\mathrm s\) & \(F\) & 10.97 & 12.94 & 10.21 & \(-0.76\,[-1.66,0.38]\) & 91.8\\
+ & \(C\) & 15.05 & 22.79 & 19.01 & \(3.97\,[0.86,6.96]\) & 84.1\\
+\(1.85\,\mathrm s\) & \(F\) & 9.93 & 12.20 & 9.59 & \(-0.34\,[-1.23,0.55]\) & 89.7\\
+ & \(C\) & 14.64 & 21.57 & 18.68 & \(4.03\,[2.26,5.78]\) & 87.7\\
 \bottomrule
 \end{tabular}
 \caption{Endpoint r.m.s. errors in \(\mu\mathrm m\), paired differences with \(95\%\) intervals and observed coverage of nominal \(90\%\) regions. Times indicate the start of each matched experimental window.}
 \label{tab:coverage}
 \end{table}
 
+\subsection{Cylinder observation and inversion tests}\label{app:cyl-split}
+With projected source velocities the held-out displacement error is \(5.91\,\mu\mathrm m\), compared with \(7.08\,\mu\mathrm m\) for persistence. Empirical coverage is \(90.5\%\). On the second realisation, using the projected fields and known states, the corresponding coverage is \(91.1\%\). After inversion the estimated change in error from persistence is \(-1.14\,\mu\mathrm m\), with a paired interval of \([-1.76,-0.43]\,\mu\mathrm m\). Under marginalisation it is \(+8.28\,\mu\mathrm m\), with interval \([7.42,9.21]\,\mu\mathrm m\). For the latter prediction the improvement over the prescribed field is \(0.61\,\mu\mathrm m\), with interval \([0.17,1.11]\,\mu\mathrm m\).
+
+An event within the four positions used by a one-step prediction can make persistence particularly inaccurate. Changes of attachment, vortex identity or cumulative collision count affect 565 of the 4489 test intervals. With equal weight per identity these steps account for \(98.8\%\) of the squared persistence error, \(72.9\%\) for the known-state fit and \(18.1\%\) for the marginal fit. Excluding changes on the basis of the simulated event record would substantially alter the benchmark.
+
 \subsection{Cylinder attachment assignments}\label{app:cyl-protocol}
-Of 20\,799 eligible intervals in the independent flow, 15\,343 have recorded attachment. For each random assignment half the identities in each partition, rounded down, are assigned to capture throughout the window. Eligibility remains fixed. Table~\ref{tab:cyl-sim-g3} compares component errors over the full domain and near the obstacle. The camera predictions in table~\ref{tab:cyl-exp-g3} use all 143 held-out identities for each assignment. Under capture and free motion the nominal \(90\%\) regions contain \(7.1\%\) and \(4.0\%\) of endpoints, respectively, with equal particle weights.
+The known-state case supplies only the state at the beginning of the prediction. For each random assignment, half the identities of each partition, rounded down, are assigned to capture for the window. The three assignments use seeds 71001--71003. No branch refits on the validation or test identities. For experimental prediction the independent unit is the observed particle, irrespective of the identity assigned to a component of the mixture.
 
-\begin{table}[tbp]
- \centering\small
- \begin{tabular}{@{}lrrrr@{}}
- \toprule
- & \multicolumn{2}{c}{Full domain} & \multicolumn{2}{c}{Annulus}\\
- \cmidrule(lr){2-3}\cmidrule(l){4-5}
- Field or assignment & Normal & Superfluid & Normal & Superfluid\\
- \midrule
- Background   & 14.43 &   8.06 & 38.36 & 10.06\\
- Known states &  6.71 &   4.83 & 17.07 &  9.16\\
- All captured &  8.23 &   5.83 & 18.25 &  9.19\\
- All free     & 23.28 & 104.58 & 20.13 & 77.07\\
- Random, draw 1 & 10.31 &   8.23 & 18.49 & 12.97\\
- Random, draw 2 & 16.17 &  48.95 & 16.62 & 31.21\\
- Random, draw 3 & 10.99 &   8.69 & 25.07 &  9.66\\
- \bottomrule
- \end{tabular}
-\caption{Cylinder simulation. Velocity vector r.m.s. errors
- (\(\mathrm{mm\,s^{-1}}\)) over the full fluid domain and in the annulus
- \(R<r\leq3R\) about the cylinder centre.}
- \label{tab:cyl-sim-g3}
-\end{table}
+With source residuals calibrated from the native-mesh projection, the median scale ratios relative to quadrature projection are 0.760 and 0.588 for normal fluid and superfluid. The normal correlation time increases to \(20\,\mathrm{ms}\) and the superfluid white-noise fraction reaches unity. Under the marginal law the simulated displacement error changes by less than \(0.01\,\mu\mathrm m\). The experimental error increases from 22.36 to \(23.26\,\mu\mathrm m\), and the path correlation of particle and normal velocities falls from 0.445 to 0.359.
 
-\begin{table}[tbp]
- \centering\small
- \begin{tabular}{@{}lrrrrl@{}}
- \toprule
- Assignment & Background & Fitted & NLL & Difference & 95\% interval\\
- \midrule
- All captured & 22.19 & 18.13 & 120.34 & 0.00 & \textemdash\\
- All free     & 30.34 & 24.05 & 806.36 & 5.92 & \([2.13,9.69]\)\\
- Random, draw 1 & 26.18 & 20.43 & 750.43 & 2.30 & \([0.31,4.69]\)\\
- Random, draw 2 & 25.98 & 20.03 & 838.29 & 1.90 & \([-0.26,4.78]\)\\
- Random, draw 3 & 26.25 & 21.17 & 794.34 & 3.04 & \([1.11,5.05]\)\\
- \bottomrule
- \end{tabular}
-\caption{Cylinder recording. Held-out endpoint r.m.s. errors (\(\mu\mathrm m\)). Each row
- uses its assigned branch for both the background and fitted fields.
- Differences are relative to the all-captured fit. NLL uses the native
- density of displacement scaled by \(U\Delta t\).}
- \label{tab:cyl-exp-g3}
-\end{table}
+\subsection{Rotation of the velocity departures in Cylinder}\label{app:cyl-rotation}
+We use the camera coordinates of figure~\ref{fig:cyl-exp-g3}, with the cylinder centred at \((10,10.5)\,\mathrm{mm}\). For either fluid define the signed vorticity of the mean departure by
+\begin{equation}
+ \delta\omega_f=\partial_x\delta u_{f,y}-\partial_y\delta u_{f,x}.
+ \label{eq:departure-vorticity}
+\end{equation}
+We differentiate the velocity basis analytically after averaging the coefficients over the six frames. Each half of the channel, \(x<10\,\mathrm{mm}\) or \(x>10\,\mathrm{mm}\), supplies a lower region \(y<9.5\,\mathrm{mm}\) and an upper region \(y>11.5\,\mathrm{mm}\). We average \(\delta\omega_f\) over cell centres in each region and then over the three fits. For the marginal superfluid fit the left and right means are \(+1.62\) and \(-1.62\,\mathrm{s^{-1}}\) below the disk, and \(-0.24\) and \(+1.04\,\mathrm{s^{-1}}\) above it. The upper signs agree across the three marginal fits but depend on the attachment assumption.
+
+Opposite signs of spatially averaged vorticity can arise from shear. We therefore locate centres separately in each mean vector field \(\vect v\). We search cells with four fluid corners that bracket zero in both velocity components, then refine the simultaneous zero by Newton iteration in the continuous basis. For a planar solenoidal velocity, \(\mathrm{tr}(\nabla\vect v)=0\), so \(\det(\nabla\vect v)>0\) identifies an elliptic centre at a non-degenerate zero. We repeat the search on the total velocity. For the comparison with the wake we exclude centres within \(R\) of a sidewall. In the mean total normal flow the remaining centre at \((2.00,9.54)\,\mathrm{mm}\) lies outside both the lower and upper regions. The search is local and can miss structures smaller than a grid cell.
+
+Halving the grid spacing from 0.25 to \(0.125\,\mathrm{mm}\) changes the four marginal normal-fluid vorticity means by less than \(0.03\,\mathrm{s^{-1}}\) and recovers the same two nearest upstream superfluid departure centres. Their locations in \S\ref{sec:cyl-camera} refer to the average of the three fits. Above the disk, the nearest centre of the same sense on the same side lies within \(0.27\,\mathrm{mm}\) of the left centre in each fit. On the right the largest offset is \(2.46\,\mathrm{mm}\). The largest axial superfluid velocity after restoring the background is \(-7.36\,\mathrm{mm\,s^{-1}}\) on the camera grid and \(-3.54\,\mathrm{mm\,s^{-1}}\) on the finer grid. Refinement samples the same fitted fields and introduces no new observations.
+
+\subsection{Directional spectra}\label{app:field-diagnostics}\label{app:bands}
+To localise the fluctuation energy in wavelength, let \(\widetilde{\vect u}_{f,m}\) be the
+normalised discrete Fourier coefficient of the two-component velocity
+along the periodic direction \(y\). For \(k_m=2\pi m/L_y\) and \(\Delta k=2\pi/L_y\), the one-sided streamwise energy spectrum is
+\begin{equation}
+ E_f^y(k_m)=\frac{\gamma_m}{2\Delta k}
+     \big\langle|\widetilde{\vect u}_{f,m}(x,t)|^2\big\rangle_{x,t}.
+ \label{eq:spectrum}
+\end{equation}
+Here \(\gamma_m=2\) for paired frequencies and 1 for the zero and
+Nyquist modes. With this normalisation,
+\(\sum_{m\ge0}E_f^y(k_m)\Delta k=\tfrac12\langle|\vect u_f|^2\rangle\)
+is kinetic energy per unit mass of component \(f\). The zero mode contains the instantaneous axial mean.
+For relative velocity the integral gives half the mean-square velocity difference. We compute the real cross term directly from the complex coefficients and verify \eqref{eq:cancellation} against the spectrum of the pointwise difference. Except in the cylinder the background is independent of \(y\), so positive-mode energy ratios coincide with departure energy ratios. In the cylinder the energy includes the background while skill uses departures from it.
+
+For \(x\) we use a Fourier transform in Periodic, a type-I cosine transform on wall-inclusive meshes, and a type-II cosine transform on the cell-centred Cylinder camera grid. The cosine wavenumber spacing is \(\pi/W\). We normalise each transform so that the sum over all modes, including zero, equals half the mean-square speed under the corresponding quadrature. Positive-mode spectra retain the mean profile where it varies in the transform direction. Temporal fluctuations are calculated by removing the local time mean. In Cylinder we use uninterrupted lines, with 634 axial columns in simulation and 72 in the recording. For all geometries we fit \(\log E\) against \(\log k\) with an intercept and equal weights for positive modes in the stated interval. Tables~\ref{tab:joint-spectra} and~\ref{tab:cyl-slopes} average slopes computed separately for each fit. The plotted lines average the spectra themselves. For example, fitting the plotted mean superfluid spectrum in Cylinder gives \(-1.64\) and \(-2.87\), whereas the means of the individual slopes are \(-1.62\) and \(-2.91\).
 
 \subsection{Sampling along particle paths}\label{app:path-statistics}
-We interpolate linearly in time and bilinearly in space, extending the fields periodically in \(y\). Equation~\eqref{eq:path-sample} uses both measured endpoints, whereas the prediction law extrapolates from earlier positions. Using the first endpoint alone changes \(D(W_y)\) from \(-0.514\) to \(-0.508\,\mathrm{mm\,s^{-1}}\) in simulation and from 0.080 to \(0.086\,\mathrm{mm\,s^{-1}}\) in the later experimental window.
+In Straight Channel we interpolate linearly in time and bilinearly in space, extending the fields periodically in \(y\). Equation~\eqref{eq:path-sample} uses both measured endpoints, whereas the prediction law extrapolates from earlier positions.
 
-For contrasts between classes we resample the union of held-out identities 10\,000 times. Each shared identity has the same multiplicity in both classes, with the denominator determined separately by class. We use the same draw for all fields and take the 2.5th and 97.5th percentiles of the fit-averaged contrast. Within-particle comparisons resample only shared identities. In simulation these particles give fitted \(D(W_y)=-0.26\) with interval \([-0.48,-0.05]\,\mathrm{mm\,s^{-1}}\), while the reference interval includes zero. The intervals condition on the supplied labels and fitted fields and exclude between-flow uncertainty.
-
-\subsection{Transfer to a lower heat flux}\label{app:transfer}
-At \(113\,\mathrm{mW\,cm^{-2}}\) the mean normal speed is \(3.89\,\mathrm{mm\,s^{-1}}\) and the camera interval doubles. The fit retains the channel law and momentum weights calibrated at \(217\,\mathrm{mW\,cm^{-2}}\), adjusting the prescribed flux. The three centreline superfluid velocities are \(-8.69,+1.65,+2.52\,\mathrm{mm\,s^{-1}}\). Across fits \(D(W_y)\) spans \(-0.390\) to \(1.318\,\mathrm{mm\,s^{-1}}\). \explore{The changes of sign and low predictive coverage limit interpretation of this transfer across flux and frame rate.}
+For contrasts between classes we resample the union of held-out identities 10\,000 times. Each shared identity has the same multiplicity in both classes, with the denominator determined separately by class. We use the same draw for all fields and take the 2.5th and 97.5th percentiles of the fit-averaged contrast. For the restricted comparison we resample only identities represented in both classes. The intervals condition on the supplied labels and fitted fields and exclude between-flow uncertainty.

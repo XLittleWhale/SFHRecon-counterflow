@@ -4,7 +4,7 @@
 
 \subsection{Spatial modes and their time dependence}\label{app:basis}
 
-In the periodic square, let \(\vect k=2\pi(m_x,m_y)/W\), with
+In the periodic domain, let \(\vect k=2\pi(m_x,m_y)/W\), with
 \(-12\le m_x,m_y\le12\) and \((m_x,m_y)\ne(0,0)\). Each pair
 \(\{\vect k,-\vect k\}\) supplies one real sine and one real cosine
 mode with polarisation perpendicular to \(\vect k\). These modes have
@@ -61,7 +61,7 @@ The time network \(N_\theta\) in \eqref{eq:neuralfield} acts on
 The 17 time features feed three hidden layers of width 128. The output
 weights and bias are initialised to zero, giving \(q_{\theta,f,i}=0\)
 for both fluids.
-The output layer supplies \(2\times624\) values in the periodic square
+The output layer supplies \(2\times624\) values in the periodic domain
 and \(2\times325\) in the channel. The chain rule propagates time derivatives through each hidden
 layer as \(\dot h^{(l)}=(1-(h^{(l)})^2)\odot
 (W_l\dot h^{(l-1)})\), where \(\odot\) is elementwise
@@ -82,7 +82,7 @@ and \(\nu_n=\mu_n/\rho_n\). The momentum equations used in the target fit are
 \end{equation}
 The kinematic pressures \(\pi_f\) enforce incompressibility and the
 uniform streamwise drives \(\vect g_f\) maintain the prescribed mean
-fluxes. In the periodic square and straight channel, the positive equilibrium of
+fluxes. In the periodic domain and straight channel, the positive equilibrium of
 Vinen's production--decay balance at mean slip speed \(U_{ns}\) sets the vortex-line density
 \citep{Vinen1957},
 \begin{equation}
@@ -228,10 +228,7 @@ The quadratic form used in \eqref{eq:mom-loss} is then
 \]
 The map \(R\) rescales each spatial residual before temporal
 whitening. Consequently \(\mathsf B_{\rm res}\) measures tolerated
-model discrepancy, including bias. In the covariance-scaled control in appendix~\ref{app:protocol},
-\(C_0^{1/2}\) also multiplies the network output after division by
-the mode scales. The calibrated reconstruction uses the output map
-in \eqref{eq:neuralfield}.
+model discrepancy, including bias. The network output is scaled separately according to \eqref{eq:neuralfield}.
 
 \subsection{Time grids and normalisation of the target loss}\label{app:time-grids}
 
@@ -297,11 +294,11 @@ Within modal orders 0--4 and 5--8 we fitted the temporal correlation
 Both bands selected \((\tau_n,\eta_n)=(5\,\mathrm{ms},0.03)\) for
 normal fluid and \((\tau_s,\eta_s)=(1\,\mathrm{ms},0.60)\) for
 superfluid. On the remaining 17 intervals the whitened r.m.s. was
-0.702 and 0.994, respectively. All cylinder inversions use this
+0.702 and 0.994, respectively. The primary Cylinder inversions use this
 same covariance with an outer momentum-loss weight of 0.3. During
 field fitting we added an isotropic displacement variance
 \((0.12\,U\Delta t)^2\) to each Gaussian component. Validation and
-held-out scores use the original observation density.
+held-out scores use the calibrated density without this addition.
 
 To make the cylinder normalisation explicit, let \(q_{f,i}\) denote the dimensionless amplitudes, \(h_i\) the larger of the two modal orders and \(\vect b_f\) the vector of perturbation amplitudes. Let \(G_{v,f},G_{\nabla,f}\) be the Gram matrices of the modes and their gradients under normalised fluid quadrature, with speed scaled by \(U\) and length by \(W\). Denote by \(z\) the array of weak residuals divided by their calibrated scales and whitened in time within each band. The normal viscous term is integrated by parts. For particle-weighted mean negative log likelihood \(\mathcal L_{\rm cyl}\) the objective is
 \begin{equation}

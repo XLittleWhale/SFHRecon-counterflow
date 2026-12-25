@@ -1,63 +1,72 @@
 % !TeX root = ../main.tex
-\subsection{Transfer between cylinder realisations}\label{sec:cyl-results}
-With the physical attachment state recorded by the simulator, the inversion on the independent cylinder flow removes \(80\%\) of the background squared error in relative velocity. This gain includes a substantial correction close to the cylinder. In the annulus \(R<r\leq3R\), with \(r\) measured from the cylinder centre, the error in \(\vect w\) falls from 45.76 to \(21.14\,\mathrm{mm\,s^{-1}}\). The corresponding normal-fluid error remains more than twice its domain average.
+\subsection{Attachment and transfer between Cylinder realisations}\label{sec:cyl-results}
+In Cylinder we either supply the state at the beginning of each step or marginalise over attachment with the source capture probability. As controls, we assign all trajectories to capture (C), all to free motion (F) or half to each state (appendix~\ref{app:cyl-protocol}). All assignments use the same visible tracks.
 
-To quantify the deflection we separate the flanks, \(|x-x_c|>|y-y_c|\), from the two axial sectors of this annulus. The reference mean \(w_y\) is 81.71 on the flanks and \(48.77\,\mathrm{mm\,s^{-1}}\) in the axial sectors. The background already gives the same ordering, with means of 117.12 and \(72.98\,\mathrm{mm\,s^{-1}}\). Fitting the tracks brings both means closer to the reference, to 92.58 and \(53.37\,\mathrm{mm\,s^{-1}}\), respectively.
+The cylinder deflects both components even in the prescribed flow. To reveal the additional structure inferred from the tracks, we plot the mean departures \(\delta\vect u_f=\overline{\vect u}_f-\vect u_{f,0}\) and \(\delta\vect w=\delta\vect u_n-\delta\vect u_s\) in figure~\ref{fig:cyl-sim-g3}. Both the axial colour field and the in-plane streamlines use these departures. The same subtraction from the fit and the projection leaves their vector error unchanged.
 
-\begin{figure}[!htbp]
- \centering
- \includegraphics[width=\linewidth]{cyl_a6_simulation_g3_fields.pdf}
- \caption{Cylinder simulation, averaged over 50 frames from 0 to
- \(49\,\mathrm{ms}\) after seeding. Colour shows axial velocity and white
- streamlines follow the mean velocity vector. Normal fluid is above and
- superfluid below, with a common colour scale across each row. The grey
- disk has radius \(R=1\,\mathrm{mm}\). The dashed circle marks \(r=3R\).
- The first column is the simulated reference field. The next four are
- inversions of the same tracks. The random column shows the first of three mixed assignments.}
- \label{fig:cyl-sim-g3}
-\end{figure}
-
-
-Attachment is unresolved in the experimental cylinder tracks. We therefore refit the simulated trajectories under two limiting assignments and three random assignments of half the identities to capture. Nearly three quarters of eligible simulated intervals actually involve capture. Assigning every particle to capture preserves the broad superfluid return flow, whereas the free-particle assumption produces an extensive region of positive \(u_{s,y}\) (figure~\ref{fig:cyl-sim-g3}). The domain error in \(\vect w\) increases from 8.82 with known states to 11.37 for capture and \(86.35\,\mathrm{mm\,s^{-1}}\) for free motion. It spans 14.79--\(42.29\,\mathrm{mm\,s^{-1}}\) across the mixed assignments. The identities assigned to each population therefore matter even at a fixed capture fraction.
-
-\subsection{Scale dependence and temporal fluctuations}
-Table~\ref{tab:skill} separates mean-profile recovery from axial and temporal variation. In the channel the full-field skill of \(0.724\) for relative velocity falls below zero on removing either mean. The axial variation has r.m.s. amplitude \(1.761\,\mathrm{mm\,s^{-1}}\) and error \(1.968\,\mathrm{mm\,s^{-1}}\). The corresponding values for temporal fluctuations are 1.670 and \(1.862\,\mathrm{mm\,s^{-1}}\). A similar distinction holds in the independent cylinder simulation. On 634 uninterrupted axial lines the mean-profile skills for \(n,s,w\) are \(0.876,0.743,0.869\), respectively. For temporal fluctuations on the fluid grid they fall to \(0.060,-1.027,-0.142\).
-
-\begin{table}[tbp]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Quantity & Square, 1.5 & Square, 4.0 & Channel\\
-\midrule
-Mean profile & .981 / .993 / .704 & .960 / .978 / .709 & .894 / .876 / .813\\
-Axial variation & .826 / .635 / .498 & .916 / .866 / .472 & .418 / .395 / $-.249$\\
-Time variation & .060 / $-.058$ / $-.067$ & .331 / .302 / .225 & .023 / .035 / $-.243$\\
-Modes 1--3 & .869 / .776 / .671 & .944 / .923 / .627 & .518 / .514 / $-.470$\\
-Modes 4--12 & .158 / .041 / $-.012$ & .387 / .329 / .169 & $-.083$ / $-.034$ / $-.074$\\
-\bottomrule
-\end{tabular}
-\caption{Skill \(S_P\) averaged over three fits. Square speeds are in \(\mathrm{mm\,s^{-1}}\). Each triple gives normal fluid,
-superfluid and relative velocity, in that order. Axial and temporal
-variations subtract the respective means before scoring.}
-\label{tab:skill}
-\end{table}
-
-Figure~\ref{fig:diagnostic} resolves this loss of skill by axial mode. The first three modes span wavelengths of 3.33--10 mm in the square and 2.67--8 mm in the channel. Both components have positive skill in this band, although their difference already has negative skill in the channel. At the lower periodic speed, modes 4--12 retain \(74\%\) of the reference normal-fluid energy but have an alignment of only 0.522 and a skill of 0.158. In the channel both components have negative skill in this higher band. The corresponding experimental spectra can characterise the inferred fields, with the most direct support from simulation confined to their larger scales.
+We quantify the redistribution using the total velocities. In the annulus \(R<r\leq3R\), where \(r\) is distance from the cylinder centre, we distinguish the flanks, \(|x-x_c|>|y-y_c|\), from the remaining axial sectors. The background already concentrates the counterflow on the flanks, with mean \(w_y\) of 117.12 there and \(72.98\,\mathrm{mm\,s^{-1}}\) in the axial sectors. Marginalising attachment reduces these means to 97.72 and \(58.67\,\mathrm{mm\,s^{-1}}\), closer to the projected values of 81.21 and \(46.28\,\mathrm{mm\,s^{-1}}\).
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{field_diagnostics.pdf}
-\caption{Axial skill and energy ratio by mode. Lines show three-fit
-means and shading the range. Dashed lines indicate zero gain in squared
-error and equal energy, respectively. A ratio near one can coexist with
-poor phase or vector alignment.}
+\includegraphics[width=.96\linewidth]{cyl_validation_simulation.pdf}
+\caption{Independent Cylinder simulation. The first three columns show departures from the prescribed flow for the projected reference and the two reconstructions. Colours give axial departures on a common scale within each row, and white streamlines follow the in-plane departures. The final column gives the magnitude of the vector difference between the marginal estimate and the projection. We average velocities over 50 frames and, for the reconstructions, three fits. Speeds are in \(\mathrm{mm\,s^{-1}}\). The disk marks the cylinder.}
+\label{fig:cyl-sim-g3}
+\end{figure}
+
+Table~\ref{tab:cyl-sim-g3} pairs the projected skills \(S_n,S_s,S_w\) for the normal, superfluid and relative velocities with particle scores. With known states the displacement errors for projected and inferred velocities are 5.62 and \(6.15\,\mu\mathrm m\), below the background and persistence errors of 7.73 and \(7.29\,\mu\mathrm m\) (appendix~\ref{app:cyl-split}). Marginalisation more than doubles the error of the predictive mean to \(15.57\,\mu\mathrm m\), yet \(S_w\) falls only from 0.750 to 0.702.
+
+The log loss \eqref{eq:particle-nll} decreases as the density assigned to the observed step increases. The marginal and known-state scores are similar (4.72 and 4.78). A mixture can assign appreciable density to two separated outcomes even when its mean falls between them.
+
+\input{result_figures/validation_attachment}
+
+The paired training control shows why the distinction matters. With known states, training on projected velocities in place of grid velocities reduces displacement error from 7.15 to \(6.15\,\mu\mathrm m\) and raises coverage from \(53.5\%\) to \(87.2\%\). Yet the normal-fluid and relative-velocity errors within the basis increase from 4.09 to 6.21 and from 7.49 to \(9.29\,\mathrm{mm\,s^{-1}}\), respectively. The superfluid error decreases slightly.
+
+With marginalised attachment, the relative-velocity error is less sensitive to the projection used for momentum calibration. The native mesh gives \(10.01\,\mathrm{mm\,s^{-1}}\) and the weak quadrature nodes give \(10.15\,\mathrm{mm\,s^{-1}}\) with the same observation law, tracks and integration rule (appendix~\ref{app:cyl-protocol}).
+
+\subsection{Resolved scales and temporal variations}\label{sec:resolved-scales}
+We evaluate the skill \(S_P\) and energy ratio \(R_P\) in \eqref{eq:skill} for profiles, fluctuations and spatial modes. A subscript \(1{:}3\) denotes the first three positive axial orders. Appendix~\ref{app:bands} specifies the transforms and boundary treatment.
+
+The distinction between mean and fluctuating motion is clearest for the counterflow in Straight Channel (table~\ref{tab:skill}). Its mean axial profile has skill \(0.740\), whereas fluctuations about the local time mean have skill \(-0.283\). In axial modes 1--3, with wavelengths \(2.67\)--\(8\,\mathrm{mm}\), each component has skill \(0.787\). Subtracting the two fields leaves only \(65.1\%\) of the projected relative-velocity energy and gives skill \(-0.176\). Much of the motion is common to both components, so modest errors in their alignment can dominate the difference.
+
+\input{result_figures/validation_scale}
+
+The same modal orders across the channel capture the broad transverse variation in relative velocity (figure~\ref{fig:diagnostic}). Their skill is \(0.916\) despite an energy ratio of only \(0.545\). In axial orders 4--12 the scores for normal, superfluid and relative velocity are \(-0.032\), \(0.014\) and \(-0.089\). In Periodic at the higher speed the two component scores in this band are 0.387 and 0.329. The range of recoverable scales therefore depends on geometry, direction and the velocity being inferred.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{projected_directional_skill.pdf}
+\caption{Skill against the projected reference by streamwise (\(y\), upper) and transverse (\(x\), lower) spatial order. Each transform uses both velocity components. Lines and shading give the mean and range of three fits. The horizontal line marks the background score.}
 \label{fig:diagnostic}
 \end{figure}
 
-\subsection{Sensitivity to the inversion model}
-At spatial order eight, truncation accounts for \(83\%\) of the cylinder normal-fluid squared error and \(13\%\) of the superfluid error. Increasing the order to ten reduces the normal-fluid projection floor from 6.110 to \(5.284\,\mathrm{mm\,s^{-1}}\) while changing the superfluid floor by only \(0.041\,\mathrm{mm\,s^{-1}}\). The attainable gains from extra modes thus depend on the component.
+In Cylinder the marginal superfluid estimate improves on the background for the mean profile but has negative skill for both axial and temporal variations. The low axial orders carry nearly eight times the projected departure energy. Restricting the axial lines to \(|x-x_c|>3R\) reduces the relative-velocity skill in orders 1--3 from 0.369 to 0.118. Much of the gain on complete lines therefore occurs near the obstacle. The two masks sample different regions of the flow.
 
-Regularisation also changes the distribution of energy across the retained modes. In a 40-update comparison at the higher periodic speed, quadrupling the high-mode penalty reduces the superfluid energy ratio in modes 4--12 from 0.624 to 0.289 while increasing skill from \(-0.113\) to \(0.153\). In the channel, changing the residual weights and modal scaling together reduces the relative superfluid error from \(63.95\%\) to \(28.79\%\) at a common budget of 200 updates. \explore{The short comparisons in appendix~\ref{app:sensitivity} suggest an interaction between these choices during optimisation. Their individual contributions at convergence remain unresolved.}
-% CF217 ablations: compare paired, matched-budget variants here and in appendix C.
-\pendingrun{\par\smallskip\noindent\textit{Channel ablations.} Compare individual model terms with the same particle partitions and optimisation budget.}
+\subsection{Sampling of the two fluids by moving particles}\label{sec:joint-statistics}
+Independent particle identities allow a test of the inferred flow along measured paths. Each observed displacement gives a secant velocity \(\vect v_{p,j}=(\vect x_{p,j+1}-\vect x_{p,j})/\Delta t\), with \(\Delta t\) the frame interval. For the fitted fields we average the fluid velocities at its endpoints,
+\begin{equation}
+ \vect U_{f,pj}=\tfrac12\left[
+ \widehat{\vect u}_f(\vect x_{p,j},t_j)+
+ \widehat{\vect u}_f(\vect x_{p,j+1},t_{j+1})\right],\qquad
+ \vect W_{pj}=\vect U_{n,pj}-\vect U_{s,pj}.
+ \label{eq:path-sample}
+\end{equation}
+This retrospective sample follows the particle even when it slips relative to both fluids. For a scalar \(b\), define the free-minus-captured contrast \(D(b)=\langle b\rangle_{H,F}-\langle b\rangle_{H,C}\), weighting particles equally within each class. Then
+\begin{equation}
+ D(v_{p,y})=D(U_{n,y})+D(v_{p,y}-U_{n,y}),\qquad
+ D(W_y)=D(U_{n,y})-D(U_{s,y}).
+ \label{eq:path-contrast}
+\end{equation}
+The first identity separates sampling of the normal flow from slip. The second isolates the part of the sampling difference that survives subtraction of the superfluid velocity. We resample complete particle identities jointly across classes to obtain conditional intervals (appendix~\ref{app:path-statistics}).
+
+
+In Periodic the particle contrasts at the two speeds are 1.28 and \(3.44\,\mathrm{mm\,s^{-1}}\). The projected \(D(W_y)\) values are only 0.027 and \(0.050\,\mathrm{mm\,s^{-1}}\), with both particle intervals including zero. The corresponding fitted values are 0.006 and \(0.029\,\mathrm{mm\,s^{-1}}\). Even without walls, particle motion can separate into distinct populations sampling nearly the same mean counterflow.
+
+In the independent Straight Channel simulation the free particles travel \(7.08\,\mathrm{mm\,s^{-1}}\) faster yet sample weaker counterflow. Projection changes \(D(W_y)\) from \(-1.80\) to \(-1.99\,\mathrm{mm\,s^{-1}}\). The imposed flow gives \(+0.50\,\mathrm{mm\,s^{-1}}\). The inferred contrast has the correct sign but a much smaller magnitude, \(-0.24\,\mathrm{mm\,s^{-1}}\), with a \(95\%\) particle interval of \([-0.52,0.01]\,\mathrm{mm\,s^{-1}}\).
+
+The two terms in \eqref{eq:path-contrast} locate this error. The fitted normal-velocity contrast is \(0.65\,\mathrm{mm\,s^{-1}}\), close to the projected \(0.63\,\mathrm{mm\,s^{-1}}\). The associated slip contrasts are 6.43 and \(6.45\,\mathrm{mm\,s^{-1}}\). By comparison, the inferred superfluid contrast is only \(0.89\,\mathrm{mm\,s^{-1}}\) against a projected \(2.61\,\mathrm{mm\,s^{-1}}\). The simulation thus supports estimating the contribution of slip relative to the normal fluid more strongly than the difference in counterflow sampled by the two populations.
+
+Sampling the projected mean profiles alone gives \(D(W_y)=-1.96\,\mathrm{mm\,s^{-1}}\), close to the contrast in the time-dependent fields. Restricting both classes to the 75 particles observed in both states reduces the projected contrast to \(-0.37\,\mathrm{mm\,s^{-1}}\) with a \(95\%\) interval of \([-1.08,0.07]\,\mathrm{mm\,s^{-1}}\). The corresponding fitted contrast is \(0.09\,[-0.03,0.21]\,\mathrm{mm\,s^{-1}}\) (appendix~\ref{app:path-statistics}). The distribution of paths across the channel thus contributes substantially to the contrast between the full populations.
+
+In Cylinder the free-minus-captured particle contrast is \(25.34\,\mathrm{mm\,s^{-1}}\). Only \(3.54\,\mathrm{mm\,s^{-1}}\) is associated with the sampled projected normal velocity. The correlation between axial particle and sampled normal velocities is 0.724 in the projection, 0.553 in the background, 0.664 with known states and 0.630 with marginalisation. The latter fit uses the true labels only for subsequent stratification. Its \(D(W_y)\) of \(1.68\,\mathrm{mm\,s^{-1}}\) approaches the reference value of \(1.32\,\mathrm{mm\,s^{-1}}\), although the background already gives the same sign.
+
+These comparisons guide the interpretation of the recordings. In Straight Channel we can test how much of the measured particle velocity difference is associated with slip relative to the normal fluid. A small difference in sampled counterflow requires greater caution because it also depends on the less accurately recovered superfluid contrast. In Cylinder the unknown attachment state motivates a comparison of flow statistics across the admissible assignments.

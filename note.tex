@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Particles moving in opposite thermal currents can differ in speed because they sample different regions of the flow or because they respond differently to the surrounding fluids. In helium~II, attachment to quantised vortices makes these contributions difficult to separate. We infer both planar carrier velocities from particle tracks using a conditional displacement law calibrated on simulated particle dynamics and constrained by the momentum balance of each fluid. Tests against simulated counterflow show that the joint reconstruction captures broad spatial variations and can recover the direction of a sampling contrast even when its magnitude is attenuated. In a straight channel, the mean axial velocities of particles classified as free and captured differ substantially. Evaluating the fields along their paths attributes most of this separation to motion relative to the normal fluid. The inferred components also share long-wavelength fluctuations that largely cancel in their difference. In counterflow past a cylinder, changing the assumed attachment state can reverse the inferred local superfluid motion. Together these observations establish a means of relating particle statistics to spatially resolved counterflow and identify the role of attachment information in interpreting the reconstructed velocities.
+Particles in thermal counterflow of helium II may travel at different speeds because they sample different regions of the flow or because they slip relative to the surrounding fluid. Attachment to quantised vortices complicates the interpretation of both effects. We infer the planar velocities of the normal and superfluid components from particle trajectories using a conditional displacement distribution learned from simulations and constrained by the momentum balance of each fluid. Sampling the reconstructed fields along held-out paths separates the contributions of slip and spatial sampling to the observed velocity difference. In an independent channel simulation the inversion recovers the contrast in slip relative to the normal fluid but underestimates the contrast in sampled counterflow. Applying the same model to channel recordings attributes most of the separation between free and captured particles to slip. Common motion of the inferred fields largely cancels in their difference at long wavelengths. Around a cylinder, the correlation between particle and normal-fluid velocities is especially sensitive to the assumed attachment state. The combined Eulerian and Lagrangian description thus provides tests of how particle motion reflects the surrounding counterflow.
 \end{abstract}
 \evidencekey
 
@@ -24,21 +24,21 @@ Let \(x\) be transverse to the channel and \(y\) point along the heat flux \(Q\)
 \[
  U=Q/(\rho s_{\rm He}T),\qquad U_s=-\rho_n U/\rho_s,
 \]
-where \(\rho=\rho_n+\rho_s\) and \(s_{\rm He}\) is entropy per unit total mass. In a straight channel of width \(W\) we prescribe axial backgrounds \(6U(x/W)(1-x/W)\) and \(U_s\). For each component \(f=n,s\) a neural network gives time-dependent amplitudes of divergence-free modes \(\vect\Phi_{f,i}\) with zero perturbation flux,
+where \(\rho_n\) and \(\rho_s\) are the component densities, \(\rho=\rho_n+\rho_s\) and \(s_{\rm He}\) is entropy per unit total mass. In a straight channel of width \(W\) we prescribe axial backgrounds \(6U(x/W)(1-x/W)\) and \(U_s\). For each component \(f=n,s\) the background is \(\vect u_{f,0}\). A neural network with parameters \(\theta\) gives time-dependent amplitudes of divergence-free modes \(\vect\Phi_{f,i}\) with zero perturbation flux,
 \begin{equation}
  \vect u_{\theta,f}=\vect u_{f,0}+\sum_i q_{\theta,f,i}(t)\vect\Phi_{f,i}(\vect x).
 \end{equation}
 The modes enforce impermeability for both components and no slip for the normal fluid. The axial coordinate is periodic.
 
-For a free tracer of effective mass \(m_p^*\) and radius \(a_p\), drag \(6\pi\mu_n a_p(\vect u_n-\vect v_p)\) relaxes its velocity \(\vect v_p\) towards the normal velocity on a time scale \(m_p^*/(6\pi\mu_n a_p)\). Buoyancy and the acceleration of both fluids also contribute. Capture adds the Magnus force, mutual friction and tension of the attached segment. We simulate these forces using signed point vortices coupled to normal-fluid vorticity. The full simulation supplies conditional statistics of the accelerations lost on modal projection, the circulation sign and the offset of the attached line.
+With normal-fluid dynamic viscosity \(\mu_n\), for a free tracer of effective mass \(m_p^*\) and radius \(a_p\), drag \(6\pi\mu_n a_p(\vect u_n-\vect v_p)\) relaxes its velocity \(\vect v_p\) towards the normal velocity on a time scale \(m_p^*/(6\pi\mu_n a_p)\). Buoyancy and the acceleration of both fluids also contribute. Capture adds the Magnus force, mutual friction and tension of the attached segment. We simulate these forces using signed point vortices coupled to normal-fluid vorticity. The full simulation supplies conditional statistics of the accelerations lost on modal projection, the circulation sign and the offset of the attached line.
 
-In the straight channel and periodic square, the scaled displacement \(\vect d_j\) over interval \(\Delta_j\) has density
+In the straight channel and periodic domain, the scaled displacement \(\vect d_j\) over interval \(\Delta_j\) has density
 \begin{equation}
  p_\phi(\vect d_j\mid\mathcal H_j,\vect u_\theta,c)
  =\int \mathcal N_2(\vect d_j;\vect D_{j,c}(\vect u_\theta,Z),\sigma_c^2 I_2)
  \,\mathbb P_{\phi,c}(\dd Z\mid\mathcal H_j,\vect u_\theta).
 \end{equation}
-The class \(c\) is free or captured, \(\mathcal H_j\) denotes the observed position history and \(Z\) denotes unresolved forcing and attachment geometry. Integrating the particle velocity over the interval gives \(\vect D_{j,c}\) in units of \(U\delta_0\), with \(\delta_0=1\,\mathrm{ms}\). The observation variance \(\sigma_c^2\) is per scaled coordinate. A recurrent model learned from simulated tracks propagates the hidden attachment state. For a cylinder we use a separately calibrated one-frame law conditioned on both local velocities and the preceding two displacements.
+Here \(\mathcal N_2\) denotes the bivariate normal density, \(I_2\) the identity and \(\phi\) the parameters of the conditional law. The class \(c\) is free or captured, \(\mathcal H_j\) denotes the observed position history and \(Z\) denotes unresolved forcing and attachment geometry. Integrating the particle velocity over the interval gives \(\vect D_{j,c}\) in units of \(U\delta_0\), with \(\delta_0=1\,\mathrm{ms}\). The observation variance \(\sigma_c^2\) is per scaled coordinate. A recurrent model learned from simulated tracks propagates the hidden attachment state. For a cylinder we use a separately calibrated one-frame law conditioned on both local velocities and the preceding two displacements.
 
 The momentum constraint projects the following accelerations onto the corresponding spatial modes,
 \begin{equation}
@@ -49,73 +49,75 @@ The momentum constraint projects the following accelerations onto the correspond
  D_f=\partial_t+\vect u_f\cdot\nabla .
  \end{aligned}
 \end{equation}
-Here \(\nu_n\) is the kinematic viscosity, \(\alpha\) the friction coefficient, \(\kappa\) the circulation quantum and \(L_0\) the prescribed line density. The discrepancy of the projected reference evolution sets the scales and temporal correlations of a quadratic residual penalty. We freeze this metric and the displacement law, then minimise the sum of the weighted negative log likelihood, momentum penalty and modal regularisation over \(\theta\). In the square and channel we average over intervals within particles and then particles within classes, weighting both classes equally and multiplying each log density by \(\delta_0/\Delta_j\). Cylinder fitting gives equal total weight to each particle. Separate identities determine the selected iterate.
+Here \(\nu_n\) is the kinematic viscosity, \(\alpha\) the friction coefficient, \(\kappa\) the circulation quantum and \(L_0\) the prescribed line density. The discrepancy of the projected reference evolution sets the scales and temporal correlations of a quadratic residual penalty. We freeze this metric and the displacement law, then minimise the sum of the weighted negative log likelihood, momentum penalty and modal regularisation over \(\theta\). In the periodic domain and straight channel we average over intervals within particles and then particles within classes, weighting both classes equally and multiplying each log density by \(\delta_0/\Delta_j\). Cylinder fitting gives equal total weight to each particle. Separate identities determine the selected iterate.
 
 \section{Recovery of departures from imposed transport}
-All flows are at \(2\,\mathrm K\). The periodic test withholds two imposed speeds from training and calibration. The straight-channel simulation at \(217\,\mathrm{mW\,cm^{-2}}\) provides distinct particles for observation training and inversion within the same reference flow. For the cylinder at \(910\,\mathrm{mW\,cm^{-2}}\) an independent realisation tests the calibrated model at fixed physical inputs. In this last case validation chooses a starting point and duration for a refit on all eligible tracks with known attachment states.
+We freeze the observation law and momentum penalty before inversion. At \(2\,\mathrm K\), seven Periodic flows supply training data, an eighth supplies calibration and validation, and two withheld speeds test interpolation. The Straight Channel and Cylinder source simulations each supply disjoint sets of 204, 103, 102 and 103 particles for training, validation, calibration and testing. At \(217\,\mathrm{mW\,cm^{-2}}\) we adapt the Periodic law to Straight Channel and calibrate one endpoint noise level per class. At \(910\,\mathrm{mW\,cm^{-2}}\) we train a separate model for Cylinder.
 
-For a field \(\vect u\) with reference \(\vect u^*\), background \(\vect u_0\) and estimate \(\widehat{\vect u}\), the fraction of background squared error removed is
+Each simulated target supplies 204 fitting particles, 103 for selection and 103 held out for evaluation. All steps of a track stay in the same group. In each confined geometry the transfer test is retrospective and uses one independently initialised target at the same heat flux as the source. Three paired observation and field initialisations measure variability within each target flow.
+
+For each fluid the reference \(\vect u^{\rm ref}\) is the prescribed background \(\vect u_0\) plus the spatial projection of the grid departure \(\vect u^g-\vect u_0\) onto the inversion modes at each saved time. The three simulation grids have \(40\times40\) cell averages for Periodic, \(65\times32\) subsampled nodes for Straight Channel and \(705\times736\) nodes excluding the solid for Cylinder. For \(\vect w\) we difference the two projections. With the r.m.s. norm over fluid nodes and times, half weight at sidewalls, set
 \begin{equation}
- S=1-\frac{\|\widehat{\vect u}-\vect u^*\|^2}{\|\vect u_0-\vect u^*\|^2}.
+ e_0=\|\vect u_0-\vect u^{\rm ref}\|,\quad
+ e_r=\|\widehat{\vect u}-\vect u^{\rm ref}\|,\quad
+ \varepsilon_r=e_r/\|\vect u^{\rm ref}\|,\quad
+ S=1-e_r^2/e_0^2 .
 \end{equation}
-The norm averages squared in-plane vector magnitude over the fluid grid and evaluation times. Table~\ref{tab:recovery} shows a gain for each component and their difference. The periodic comparison uses matched spatial bandwidth. The other comparisons retain the full saved fields, including scales beyond the fitted basis.
+The discrepancy \(e_p=\|\vect u^g-\vect u^{\rm ref}\|\) is a lower bound on the total error \(e_t=\|\widehat{\vect u}-\vect u^g\|\) for each fluid separately. Their spaces can differ, so this bound need not hold for \(\vect w\). Total skill \(S_t\) uses the same definition as \(S\) with the grid field as reference.
 
-\input{result_figures/recovery_table}
+\input{result_figures/validation_recovery}
 
-The channel illustrates the importance of separating profiles from fluctuations. The mean axial profile of \(\vect w\) has skill 0.813. On removing the instantaneous axial mean of the vector at each transverse coordinate the skill falls to \(-0.249\). The first three axial modes retain positive skill for the individual fluids, 0.518 and 0.514, yet give \(-0.470\) for their difference. This disparity motivates an explicit test of the fields along the paths used for population comparisons.
-\pendingrun{\par\smallskip\noindent\textit{Independent channel test.} Add separate field scores and matched component comparisons after verification.}
+The projected fields provide the primary measure of recovery (table~\ref{tab:recovery}). At the higher Periodic speed, relative-velocity skill falls from 0.492 against the projection to 0.415 against the cell averages and 0.247 against the original simulation. In Straight Channel the projected normal, superfluid and relative velocities have skills of 0.958, 0.896 and 0.716. Applying the same score separately to the mean axial profile and to fluctuations about the local time mean gives 0.740 and \(-0.283\) for relative velocity. The mean counterflow is therefore better constrained than its time dependence.
 
-\section{The counterflow sampled by free and captured particles}
-The experimental straight channel has the same nominal heat flux and frame rate (\(180\,\mathrm{Hz}\)) as the simulation. We use two non-overlapping windows from the same recording. Particle counts across all groups entered the selection of \(1.85\)--\(1.95\,\mathrm s\), while fitting particles alone determined \(1.45\)--\(1.55\,\mathrm s\). Three independent initialisations paired with three calibrated models give centreline normal velocities of 8.50--8.61 and \(8.96\)--\(9.01\,\mathrm{mm\,s^{-1}}\), respectively, below the parabolic value of \(11.2\,\mathrm{mm\,s^{-1}}\).
-
-We sample each field at both measured endpoints of every eligible held-out displacement, averaging the pair to obtain \(\vect U_n,\vect U_s\) and \(\vect W=\vect U_n-\vect U_s\). Let \(D\) denote the free-minus-captured difference in particle-weighted means and \(v_y\) the axial secant velocity. The identities
+\section{Slip and spatial sampling in Straight Channel}
+For each displacement of a held-out particle we sample both inferred velocities at the observed endpoints and average them to give \(\vect U_n,\vect U_s\). The velocity \(\vect v_p\) is the measured secant and \(\vect W=\vect U_n-\vect U_s\) is the sampled counterflow. We define \(D\) as the free-minus-captured difference of the class means, weighting particles equally within each class. Then
 \begin{equation}
- D(v_y)=D(U_{n,y})+D(v_y-U_{n,y}),\qquad
- D(W_y)=D(U_{n,y})-D(U_{s,y})
+ D(v_{p,y})=D(U_{n,y})+D(v_{p,y}-U_{n,y}),\qquad
+ D(W_y)=D(U_{n,y})-D(U_{s,y}).
 \end{equation}
-separate sampling from slip and give the corresponding contrast in relative motion. Figure~\ref{fig:sampling} compares the experimental estimates with the same construction on simulated paths.
+
+In the independent channel flow (figure~\ref{fig:sampling}), the free particles travel \(7.08\,\mathrm{mm\,s^{-1}}\) faster than captured particles. The projected and inferred normal-velocity contrasts are 0.63 and \(0.65\,\mathrm{mm\,s^{-1}}\), giving slip contrasts of 6.45 and \(6.43\,\mathrm{mm\,s^{-1}}\). The superfluid contrast, however, falls from 2.61 in the projection to \(0.89\,\mathrm{mm\,s^{-1}}\) in the fit. Consequently \(D(W_y)\) changes from \(-1.99\) to \(-0.24\,\mathrm{mm\,s^{-1}}\). The inversion recovers the dominant contribution to the particle velocity difference but underestimates the contrast in sampled counterflow.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{channel_sampling.pdf}
-\caption{Mean axial particle and fluid velocities on held-out paths (top) and contrasts between populations (bottom). Diamonds use the simulation reference. Intervals resample complete particle identities, preserving both states of a shared identity.}
+\includegraphics[width=\linewidth]{projected_cf217_contrasts.pdf}
+\caption{Axial velocity contrasts on held-out paths. Bars give conditional \(95\%\) intervals from 10\,000 resamples of particle identities with common multiplicities across classes. The last row includes a restriction to identities seen in both states.}
 \label{fig:sampling}
 \end{figure}
 
-In the simulation free particles move faster but sample weaker counterflow. The reference gives \(D(W_y)=-1.48\,\mathrm{mm\,s^{-1}}\), almost entirely reproduced by sampling the mean profiles at the observed transverse coordinates. The background predicts \(+0.99\) and the fit gives \(-0.51\,\mathrm{mm\,s^{-1}}\). The fit recovers the direction of preferential sampling but attenuates the superfluid contribution.
+In the channel recording at \(180\,\mathrm{Hz}\) we selected the primary window (\(1.45\)--\(1.55\,\mathrm s\)) using only fitting tracks. Slip relative to the inferred normal fluid accounts for \(6.23\,\mathrm{mm\,s^{-1}}\) of the observed \(6.24\,\mathrm{mm\,s^{-1}}\) separation. In a later window (\(1.85\)--\(1.95\,\mathrm s\)), selected using counts in all groups, the corresponding values are 5.10 and \(5.57\,\mathrm{mm\,s^{-1}}\).
 
-In the later experimental window, \(D(v_y)=5.57\,\mathrm{mm\,s^{-1}}\). The fitted normal-fluid contribution is \(0.34\,\mathrm{mm\,s^{-1}}\) and the remaining \(5.23\,\mathrm{mm\,s^{-1}}\) is the difference in slip. The two groups sample relative velocities of 16.84 and \(16.76\,\mathrm{mm\,s^{-1}}\). In the earlier window the particle contrast is \(6.24\,\mathrm{mm\,s^{-1}}\), compared with an inferred counterflow contrast of \(0.162\,\mathrm{mm\,s^{-1}}\). Conditional \(95\%\) intervals for the counterflow contrasts from 10\,000 particle resamples are \([-0.31,0.48]\) and \([0.005,0.321]\,\mathrm{mm\,s^{-1}}\), respectively. Restricting the earlier window to particles seen in both states gives an interval spanning zero. \explore{The inferred separation in sampled counterflow is small compared with the separation in particle speeds, although the simulation shows that its magnitude can be underestimated.}
+The inferred \(D(W_y)\) is \(0.120\,\mathrm{mm\,s^{-1}}\) in the primary window and \(0.077\,\mathrm{mm\,s^{-1}}\) in the later one. Resampling held-out identities gives respective \(95\%\) intervals of \([0.031,0.208]\) and \([-0.087,0.290]\,\mathrm{mm\,s^{-1}}\). \explore{The intervals condition on the supplied classes and fitted fields. The simulation indicates that errors in the superfluid contribution can exceed these small contrasts.}
 
-The measured one-frame increments have a complementary directional dependence. The captured-minus-free differences in mean-square transverse increment are 3.88 and \(3.54\,\mathrm{mm^2\,s^{-2}}\) in the later and earlier windows. The axial differences are \(-0.13\) and \(-0.10\,\mathrm{mm^2\,s^{-2}}\), with both particle intervals spanning zero. These statistics condition on the supplied classes. Simulated increments are especially sensitive to state changes in the preceding displacement, and experimental localisation errors affect both adjacent secants.
+For each class we average squared displacement errors within particles and then equally across particles, taking the square root before averaging over fits. In the primary window the free and captured errors are 10.21 and \(19.01\,\mu\mathrm m\), compared with 12.94 and \(22.79\,\mu\mathrm m\) for the background and 10.97 and \(15.05\,\mu\mathrm m\) for persistence of particle velocity. The joint \(90\%\) regions, defined by the central Gaussian disk after the Rosenblatt transform \citep{Rosenblatt1952}, contain \(91.8\%\) and \(84.1\%\) of the steps under the same particle weights.
 
 \section{Common motion and attachment sensitivity}
-The same inversion resolves a spectral contribution inaccessible from separate particle speed distributions. Let \(E_n,E_s,E_w\) be the one-sided spectra of in-plane velocity along \(y\), averaged over transverse position and time, and \(E_{ns}\) the real cross spectrum. For a band \(B\) of positive axial modes,
-\begin{equation}
- E_w=E_n+E_s-2E_{ns},\qquad
- A_B=1-\frac{\sum_B E_w}{\sum_B(E_n+E_s)} .
-\end{equation}
-The fraction \(A_B\) describes cancellation of common motion in the difference. In modes 1--3 it is 0.898 for the simulated reference and 0.884 for its reconstruction, despite negative local skill in the difference. Both experimental windows give similarly strong cancellation in this band (figure~\ref{fig:mode}). \explore{The weaker cancellation at shorter wavelengths allows the relative spectrum to fall more slowly than the component spectra.} Over modes 2--6 the inversion changes the simulated relative slope from \(-0.81\) in the reference to \(-2.22\) after inversion. The experimental slopes of \(-1.67\) and \(-1.65\) over those modes cannot establish an inertial range.
+Let \(E_n,E_s,E_w\) denote the axial Fourier spectra of the two in-plane velocities and their difference, each normalised to half the mean-square speed on integration including the zero mode. In a band \(B\) of positive modes, \(1-\sum_B E_w/\sum_B(E_n+E_s)\) measures cancellation by common motion. In modes 1--3 this fraction is 0.926 in the projected channel simulation and 0.941 in the reconstruction. Despite this close agreement, the fitted relative velocity contains only \(65.1\%\) of the projected energy in the band. Evaluating \(S\) on these modes alone gives \(-0.176\). The cross spectrum can therefore capture the dominant common motion while the weaker difference remains poorly located.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\linewidth]{channel_spectra.pdf}
-\caption{Channel spectra and normalised cross term by axial mode. The first column includes dashed reference curves. Shading around the fitted means spans three solutions. The highlighted interval covers the five modes used for descriptive slopes.}
+\includegraphics[width=\linewidth]{projected_directional_spectra.pdf}
+\caption{Straight Channel spectra along and across the channel. The transverse cosine transform retains the mean profile. Lines and shading give the mean and range of three fits. Dashed curves use projected simulation fields.}
 \label{fig:mode}
 \end{figure}
 
-A circular cylinder provides a more stringent test of particle interpretation. In the independent simulation the r.m.s. error in \(\vect w\) increases from 8.82 with known states to 11.37 under universal capture and \(86.35\,\mathrm{mm\,s^{-1}}\) under free motion. The selected experimental window spans \(5\,\mathrm{ms}\) at \(1000\,\mathrm{Hz}\) with unresolved attachment. In the annulus between one and three cylinder radii, the two limiting assignments give mean axial superfluid velocities of \(-53.29\) and \(+15.32\,\mathrm{mm\,s^{-1}}\) (figure~\ref{fig:cylinder}). The stronger counterflow along the flanks persists under both assignments and three mixed assignments. This ordering also occurs in the prescribed flow.
+The reconstructed cancellation fractions are 0.951 and 0.945 in the two recording windows (figure~\ref{fig:mode}). The axial slopes of the relative spectrum over orders 2--6 are \(-3.63\) and \(-2.92\). In the simulation the slope changes from \(-0.86\) on the grid to \(-1.55\) after projection and \(-3.18\) after inversion. The planar calculation also excludes particle motion through the illuminated layer. These effects and directional decorrelation \citep{Biferale2019,Lvov2022Anisotropy} limit direct comparison with transverse normal-fluid spectra from molecular tagging \citep{Gao2017,Bao2018}.
+
+In Cylinder we marginalise the unknown state at each step with capture probability 0.698, the identity-weighted source training fraction. For all held-out particles pooled in the second simulation, knowledge of the starting state reduces displacement error from 15.57 to \(6.15\,\mu\mathrm m\), below persistence at \(7.29\,\mu\mathrm m\). The corresponding gain in relative-velocity skill is more modest (table~\ref{tab:recovery}). We compare the same marginal law with fixed states on a \(5\,\mathrm{ms}\) recording at \(1000\,\mathrm{Hz}\) (figure~\ref{fig:cylinder}).
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=.82\linewidth]{cyl_a6_camera_maps.pdf}
-\caption{Cylinder recording. Six-frame mean axial velocities and streamlines for the imposed flow and two limiting particle states. The circle at three radii and the diagonals delimit the flank and axial sectors.}
+\includegraphics[width=.80\linewidth]{cyl_validation_camera.pdf}
+\caption{Cylinder recording. Subtracting the prescribed deflection reveals the velocity departures for all-captured, all-free and marginal attachment. Colours show the axial departure in \(\mathrm{mm\,s^{-1}}\). White streamlines follow the in-plane departure. We average over six frames and three fits.}
 \label{fig:cylinder}
 \end{figure}
 
-Capture gives the smallest displacement error among the five fits, yet exceeds constant-velocity prediction by \(4.06\,\mu\mathrm m\). The corresponding nominal \(90\%\) regions contain only \(7.1\%\) of held-out endpoints. \evidencegap{Independent attachment labels and simultaneous component measurements are unavailable.} The short record and reduced vortex density in the reference simulation limit comparisons with sustained cylinder wakes \citep{Hu2026Wake}.
+\explore{The marginal normal-fluid departure contains counter-rotating cells upstream and downstream of the cylinder. The superfluid departure also shows a pair on its incident side, above the cylinder.} The locations recall structures observed in particle imaging \citep{ZhangVanSciver2005} and in two-fluid calculations \citep{Soulaine2017,Hu2026Wake}. These pairs occur in departures from the prescribed flow and disappear in the interior when the background is restored. The total superfluid velocity retains a negative axial component throughout the sampled fluid.
+
+The two component velocities in the annulus from one to three radii both shift by about \(-5\,\mathrm{mm\,s^{-1}}\), leaving the mean counterflow close to its prescribed value. The correlation of axial particle and normal velocities varies from \(-0.202\) for all captured to \(+0.170\) for all free and \(+0.445\) for marginalisation. \evidencegap{The recording lacks independent attachment labels and simultaneous component measurements.}
 
 \section{Conclusions}
-Inferring two Eulerian fields from the same trajectories connects particle slip to the flow sampled by each population. In the straight channel a large difference in particle speeds accompanies a small difference in inferred counterflow, while long-wavelength common motion cancels strongly on subtraction. Both results depend on the accuracy of the estimated superfluid velocity. The cylinder comparison identifies particle attachment as a particularly informative independent measurement for constraining this component. Simultaneous normal-fluid imaging and measurements of vortex-line density would provide complementary tests of the inferred slip and momentum coupling.
+Sampling two inferred Eulerian fields along the same trajectories separates particle slip from differences in the flow visited by each population. In the channel, slip relative to the inferred normal component accounts for most of the difference in particle speeds. The independent simulation supports this inference while showing that small differences in sampled counterflow are less well constrained. At long wavelengths the reconstructed components share substantial common motion, which makes the spectrum of their difference particularly sensitive to errors in either field. Independent measurements of attachment around the cylinder, together with normal-fluid imaging and measurements of vortex-line density, would test the inferred slip and momentum coupling.
 
 \input{frontmatter/declarations}
 \bibliographystyle{jfm}

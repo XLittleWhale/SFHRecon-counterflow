@@ -6,7 +6,7 @@ The reference simulations supply joint samples of the carrier velocities, partic
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{reconstruction-workflow.pdf}
-\caption{Joint inversion in the periodic square and straight channel. The calibrated particle law evaluates each observed displacement under a trial pair of fields. A physics-informed neural network supplies the modal amplitudes, with \(D_t\) the material derivative for each fluid and \(\mathcal R\) the modal penalties. The schematic fields illustrate the opposing mean velocities.}
+\caption{Joint inversion in the periodic domain and straight channel. The calibrated particle law evaluates each observed displacement under a trial pair of fields. A physics-informed neural network supplies the modal amplitudes, with \(D_t\) the material derivative for each fluid and \(\mathcal R\) the modal penalties. The schematic fields illustrate the opposing mean velocities.}
 \label{fig:workflow}
 \end{figure}
 
@@ -126,10 +126,10 @@ equations, expressed as increments over \(\delta_0\), are
  \vect F_{ns}^{\,{\rm res}}&=-\alpha\rho_s\kappa L_0(\vect u_n-\vect u_s).
  \end{aligned}\label{eq:residual}
 \end{equation}
-The macroscopic friction uses an equilibrium density \(L_0\) at the prescribed mean slip for the periodic square and straight channel, and the reduced vortex density of the cylinder simulation for the obstructed domain. The solenoidal projection eliminates pressure gradients and uniform axial drives (appendix~\ref{app:momentum}). Fluctuations of \(L\), the transverse force in \eqref{eq:sourceflow} and interactions with discarded modes all contribute to the residual on projected reference fields. We use its second moments and temporal correlations to weight the dynamical constraint (appendix~\ref{app:calibration}).
+The macroscopic friction uses an equilibrium density \(L_0\) at the prescribed mean slip for the periodic domain and straight channel, and the reduced vortex density of the cylinder simulation for the obstructed domain. The solenoidal projection eliminates pressure gradients and uniform axial drives (appendix~\ref{app:momentum}). Fluctuations of \(L\), the transverse force in \eqref{eq:sourceflow} and interactions with discarded modes all contribute to the residual on projected reference fields. We use its second moments and temporal correlations to weight the dynamical constraint (appendix~\ref{app:calibration}).
 
 \subsection{Joint estimation from target tracks}
-For the periodic square and straight channel, let \(I\) denote the particles used for fitting. Let \(r_{\theta,\ell}\) stack both residuals in \eqref{eq:residual} over a time grid indexed by \(\ell\). The two loss terms are
+For the periodic domain and straight channel, let \(I\) denote the particles used for fitting. Let \(r_{\theta,\ell}\) stack both residuals in \eqref{eq:residual} over a time grid indexed by \(\ell\). The two loss terms are
 \begin{align}
  \mathcal L_{\rm track}(\theta)
  &=-\tfrac12\sum_{c\in\{F,C\}}\left\langle
@@ -165,4 +165,4 @@ duration of fitting intervals in units of \(\delta_0\). The objective is
 Here \(q_f=q_{\theta,f}\), \(k_c\) is the threshold above which the spatial penalty increases, and the last
 three averages run over both fluids and the applicable time nodes.
 Starting from the prescribed background flow, we fit the modal amplitudes
-with Adam. In the periodic square and straight channel, displacements of separate validation particles select the iterate \(\widehat\theta\), yielding \(\widehat{\vect u}_f=\vect u_{\widehat\theta,f}\). For the cylinder we retain the joint optimisation, using obstacle-adapted modes, equal total weight per particle and a weak momentum balance on the fluid domain (appendix~\ref{app:cyl-b}).
+with Adam. In the main numerical comparisons, displacements of separate validation particles select the iterate \(\widehat\theta\), yielding \(\widehat{\vect u}_f=\vect u_{\widehat\theta,f}\). For the cylinder we retain the joint optimisation, using obstacle-adapted modes, equal total weight per particle and a weak momentum balance on the fluid domain (appendix~\ref{app:cyl-b}).

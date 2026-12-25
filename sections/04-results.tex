@@ -1,36 +1,44 @@
 % !TeX root = ../main.tex
-\section{Numerical validation}\label{sec:results}
-\subsection{Periodic counterflow at withheld speeds}
-Table~\ref{tab:recovery} compares the reconstructed velocities with the prescribed backgrounds. In periodic flow the joint fit removes at least \(87\%\) of the background squared error for each fluid at both withheld speeds. For their difference the corresponding reduction is about half. This distinction is particularly evident at \(U=4.0\,\mathrm{mm\,s^{-1}}\), where the relative error in \(\vect w\) is the smallest of the three, yet the gain over the background is also the smallest. Much of the total counterflow is fixed by \eqref{eq:flux}.
+\section{Numerical validation and recovery of flow statistics}\label{sec:results}
+The simulations test prediction along held-out paths and recovery of the two velocity fields. In the recordings (\S\ref{sec:experiment}), only the first test has a direct observational reference.
 
-\input{result_figures/recovery_table}
+\subsection{Prediction of held-out particle displacements}\label{sec:particle-prediction}
+The displacement error is the r.m.s. distance in \(\mu\mathrm m\) between the observed step and its predicted mean. We average squared distances within each particle, then equally across particles, before taking the square root. We compute the score separately for each fit and report the mean over three fits. Coverage is the fraction of steps inside the joint \(90\%\) prediction region with the same particle weights. Values below \(90\%\) indicate that more steps fall outside the region than predicted. Appendix~\ref{app:camera-protocol} defines the weights, displacement error, coverage and log loss in equations~\eqref{eq:particle-average}--\eqref{eq:particle-nll}, respectively.
 
-Figure~\ref{fig:periodic40} illustrates the spatial structure of the higher-speed case, which has the larger absolute errors. Here and in the channel we display the evaluation frame nearest the temporal midpoint (the later frame in a tie) of the first fit in the predetermined order. To assess the role of the temporal representation we also fitted a global spline with the same tracks, likelihood, spatial modes and update budget \citep[for related comparisons see][]{DuWangZaki2023}. After 600 updates at the higher speed the spline gives normal and superfluid errors of 2.091 and \(2.264\,\mathrm{mm\,s^{-1}}\), respectively. The neural representation gives lower errors at both budgets tested, with different parameter counts and independently tuned step sizes (appendix~\ref{app:sensitivity}).
+Table~\ref{tab:prescribed} compares free and captured motion. For each step we supply the same displacement law with the background, the projected reference or the inferred velocities. The reference tests the law with the resolved flow specified. Persistence extrapolates the preceding particle velocity by one frame.
+
+\suppressfloats[t]
+\input{result_figures/validation_endpoints}
+
+In Periodic the inferred velocities give smaller errors than the background for both classes at both speeds. The gain over persistence depends on attachment. At \(4.0\,\mathrm{mm\,s^{-1}}\) the error for free motion falls from 1.289 to \(0.414\,\mu\mathrm m\), whereas the errors for captured motion are nearly equal (0.737 and \(0.733\,\mu\mathrm m\)). Coverage with inferred velocities exceeds the nominal level in all four comparisons.
+
+In the independent Straight Channel flow the projected velocities yield coverage of \(88.5\%\) for free motion and \(89.4\%\) for capture. With inferred velocities the corresponding fractions are \(83.7\%\) and \(83.2\%\). Relative to persistence, the fitted model reduces the free-particle error by \(20.39\,\mu\mathrm m\) but increases the captured-particle error by \(2.15\,\mu\mathrm m\). The paired \(95\%\) intervals exclude zero in both classes (appendix~\ref{app:channel-scores}).
+
+For capture, the inferred velocities give a smaller error than the projected velocities, with a paired difference of \(-2.79\,\mu\mathrm m\) and a \(95\%\) interval of \([-5.87,0.05]\,\mu\mathrm m\). Particle prediction alone therefore cannot establish field accuracy.
+
+\subsection{Reconstruction at withheld speeds and in a confined flow}
+Table~\ref{tab:recovery} compares the error within the retained modes with the total error on the evaluation grid, as defined in \eqref{eq:fieldmetric}--\eqref{eq:skill}. At the two withheld Periodic speeds the reconstruction removes \(87\)--\(95\%\) of the background squared error in the projected component velocities. At \(4.0\,\mathrm{mm\,s^{-1}}\) the relative velocity has the smallest fractional error (\(8.5\%\)) but a skill of only 0.492. The imposed heat flux already accounts for much of the counterflow.
+
+\input{result_figures/validation_recovery}
+
+Figure~\ref{fig:periodic40} shows the higher speed. In both unobstructed domains we display the first seed in numerical order and the central evaluation frame, choosing the later frame for an even count. The fine structure of the error in the superfluid persists after projection. At the higher speed its projection floor on the original \(1024^2\) mesh is \(1.015\,\mathrm{mm\,s^{-1}}\), compared with \(0.417\,\mathrm{mm\,s^{-1}}\) on the averaged grid. For relative velocity the total skill falls from 0.415 to 0.247 on returning to the original mesh. Spatial averaging therefore changes the physical scales tested.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=.93\linewidth]{periodic_4p0_fields.pdf}
-\caption{Periodic flow at \(4.0\,\mathrm{mm\,s^{-1}}\) and \(48\,\mathrm{ms}\).
-Left and centre show the signed axial component and streamlines of
-the instantaneous reference and fitted fields. The right column shows
-the magnitude of the vector error on the matched grid.}
+\includegraphics[width=.92\linewidth]{projected_periodic_4p0_fields.pdf}
+\caption{Periodic at \(U=4.0\,\mathrm{mm\,s^{-1}}\) and \(48\,\mathrm{ms}\). In the first two columns, colours and streamlines show the axial component and the instantaneous in-plane direction. The projection and reconstruction share a colour scale within each row. The final column shows the magnitude of the vector difference between the reconstruction and the projection.}
 \label{fig:periodic40}
 \end{figure}
 
-\subsection{Mean profile and near-wall velocities in the straight channel}
-The channel background overestimates the normal velocity at the centre and underestimates it near the walls (figure~\ref{fig:channel}). On the same flow used for calibration, the inversion reduces the squared error of the mean profile by \(89\%\) for the normal fluid and \(88\%\) for the superfluid. The improvement varies across the channel. Within \(1\,\mathrm{mm}\) of either wall the vector error falls from 3.389 to \(2.917\,\mathrm{mm\,s^{-1}}\) for the normal fluid and from 14.073 to \(6.682\,\mathrm{mm\,s^{-1}}\) for the superfluid.
+In the independent Straight Channel flow the inversion removes \(95.8\%\), \(89.6\%\) and \(71.6\%\) of the squared background error for the projected normal, superfluid and relative velocities, respectively. Across initialisations the corresponding r.m.s. errors span 1.37--1.41, 3.35--3.45 and \(3.52\)--\(3.64\,\mathrm{mm\,s^{-1}}\).
+
+The reconstruction captures both the excess normal flow at the centre and its local reversal near the left wall (figure~\ref{fig:channel}). At the centre, the mean axial normal velocity is \(17.59\,\mathrm{mm\,s^{-1}}\), close to the projected value of \(17.46\,\mathrm{mm\,s^{-1}}\) and well above the imposed \(11.20\,\mathrm{mm\,s^{-1}}\). At \(x=1\,\mathrm{mm}\) the projected and inferred means are \(-3.17\) and \(-3.01\,\mathrm{mm\,s^{-1}}\). Agreement at this location masks larger errors elsewhere near the walls. Normal-fluid skill falls from 0.967 within \(1\,\mathrm{mm}\) of the centre to 0.441 within \(1\,\mathrm{mm}\) of either wall. Superfluid skill falls from 0.985 to 0.732.
+
+On the original mesh the total errors in normal, superfluid and relative velocity are 2.445, 3.569 and \(3.459\,\mathrm{mm\,s^{-1}}\). On the evaluation grid the cross term in \eqref{eq:projectionerror} for relative velocity is \(-0.440\,\mathrm{mm^2\,s^{-2}}\). Adding the squared projection discrepancy and retained error alone would overestimate the total.
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=.95\linewidth]{cf217_fields.pdf}\par
-\includegraphics[width=.91\linewidth]{cf217_mean_profile.pdf}
-\caption{Straight-channel simulation at \(133.33\,\mathrm{ms}\), with the same map
-convention as figure~\ref{fig:periodic40}. The lower panels compare
-signed axial velocities averaged over the periodic direction and 49
-frames for the same fit.}
+\includegraphics[width=\linewidth]{projected_cf217_independent_fields.pdf}
+\caption{Independent Straight Channel simulation at \(133.33\,\mathrm{ms}\). The middle column shows the reconstruction. Colours and streamlines follow figure~\ref{fig:periodic40}.}
 \label{fig:channel}
 \end{figure}
-
-On the full channel grid the projection floor in \eqref{eq:projectionerror} is \(1.904\,\mathrm{mm\,s^{-1}}\) for the normal fluid and \(1.951\,\mathrm{mm\,s^{-1}}\) for the superfluid. The respective errors within the retained spaces are 1.702 and \(2.877\,\mathrm{mm\,s^{-1}}\). Thus spatial truncation accounts for \(56\%\) and \(32\%\) of the squared errors. The greater superfluid error arises mainly within the resolved modes.
-% CF217 independent validation: add a distinct recovery row, profile and mode scores only after confirming the frozen source model and new flow.
-\pendingrun{\par\smallskip\noindent\textit{Independent channel realisation.} Reserve a separate comparison with fixed calibration.}

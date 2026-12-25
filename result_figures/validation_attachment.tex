@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Assignment & \(S_n\) & \(S_s\) & \(S_w\) & Error & Coverage (\%) & Log loss\\
+\midrule
+Known & 0.774 & 0.592 & 0.750 & 6.15 & 87.2 & 4.78\\
+Marginal & 0.584 & 0.627 & 0.702 & 15.57 & 90.2 & 4.72\\
+All C & 0.236 & 0.354 & 0.530 & 16.19 & 74.1 & 10.56\\
+All F & 0.057 & $-$0.088 & 0.067 & 32.90 & 37.1 & 27.59\\
+Random 1 & 0.218 & $-$0.146 & 0.201 & 25.93 & 52.9 & 17.25\\
+Random 2 & 0.140 & $-$0.043 & 0.152 & 27.03 & 50.6 & 19.81\\
+Random 3 & 0.186 & $-$0.174 & 0.236 & 25.53 & 54.3 & 15.53\\
+Known, raw training & 0.902 & 0.568 & 0.838 & 7.15 & 53.5 & 10.66\\
+\bottomrule
+\end{tabular}
+\caption{Cylinder simulation. Projected field skill, held-out displacement error (\(\mu\mathrm m\)), coverage of nominal \(90\%\) regions and negative log density per step in \(\mu\mathrm m\) coordinates. Each row averages three fits. The last row changes the carrier input during training. Random rows use three fixed half-capture assignments.}
+\label{tab:cyl-sim-g3}
+\end{table}

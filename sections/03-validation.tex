@@ -1,54 +1,83 @@
 % !TeX root = ../main.tex
 \section{Numerical and experimental configurations}\label{sec:validation}
-\subsection{Flow geometries and reference data}\label{sec:cases}
-The three geometries in table~\ref{tab:case-overview} separate interpolation in imposed speed, reconstruction from new tracks within a calibration flow and transfer between flow realisations. The experiments provide displacement measurements at two matched conditions and at a lower heat flux for which both the forcing and the sampling interval change. All calculations use helium~II at \(2\,\mathrm K\) with \(\kappa=9.97\times10^{-8}\,\mathrm{m^2\,s^{-1}}\). Each simulation starts the particle calculation with 512 tracers, 128 initially attached.
+\subsection{Numerical simulations and experimental measurements}\label{sec:cases}
+Table~\ref{tab:case-overview} summarises the physical conditions of the simulations and recordings. All calculations use helium~II at \(2\,\mathrm K\) with \(\kappa=9.97\times10^{-8}\,\mathrm{m^2\,s^{-1}}\). Each simulation starts the particle calculation with 512 tracers, 128 initially attached.
 
 \input{result_figures/case_overview}
 
-In the doubly periodic square we seed a statistically developed flow with uniform backgrounds. The two test speeds correspond to initial populations of 7768 and 55\,238 vortices. Five intervals supply the history preceding the 96 evaluation frames. In the straight channel the normal component satisfies no slip at \(x=0,W\), the superfluid satisfies impermeability and both velocities are periodic in \(y\). The respective backgrounds are \(6U(x/W)(1-x/W)\vect e_y\) and \(U_s\vect e_y\). The transient channel contains 246\,330 vortices at seeding. The first displacement initialises the track velocity, leaving 49 evaluation frames spanning \(48/180\,\mathrm s\), covered by a \(267\,\mathrm{ms}\) fit grid. Both geometries use \(a_p=2.3\,\mu\mathrm m\) and \(\rho_p=145.6\,\mathrm{kg\,m^{-3}}\).
+Periodic has uniform backgrounds and periodic boundaries in both directions. We seed a statistically developed flow. The two test speeds correspond to initial populations of 7768 and 55\,238 vortices. Five intervals supply the history preceding the 96 evaluation frames. In Straight Channel the normal component satisfies no slip at \(x=0,W\), the superfluid satisfies impermeability and both velocities are periodic in \(y\). The respective backgrounds are \(6U(x/W)(1-x/W)\vect e_y\) and \(U_s\vect e_y\). Each channel realisation contains 246\,330 vortices at seeding. The first displacement initialises the track velocity, leaving 49 evaluation frames spanning \(48/180\,\mathrm s\), covered by a \(267\,\mathrm{ms}\) fit grid. Both geometries use \(a_p=2.3\,\mu\mathrm m\) and \(\rho_p=145.6\,\mathrm{kg\,m^{-3}}\).
 
-The cylinder has radius \(R=1\,\mathrm{mm}\) and centre \((x_c,y_c)=(10,100)\,\mathrm{mm}\) in laboratory coordinates. Its surface and the sidewalls impose no slip on the normal fluid and no penetration on the superfluid. Axial periodicity closes the computational window. Each cylinder simulation uses a reduced population of 65\,536 vortices, \(a_p=1.7\,\mu\mathrm m\) and \(\rho_p=160.16\,\mathrm{kg\,m^{-3}}\). Both wall-bounded geometries evolve for \(1\,\mathrm s\) before seeding and supply 50 successive frames. The cylinder test changes the initial realisation while retaining the reduced density and the calibrated particle law. The wall-bounded simulations match the nominal experimental geometry, temperature, heat flux and imaging frequency. Particle properties are model inputs.
+The cylinder has radius \(R=1\,\mathrm{mm}\) and centre \((x_c,y_c)=(10,100)\,\mathrm{mm}\) in laboratory coordinates. Its surface and the sidewalls impose no slip on the normal fluid and no penetration on the superfluid. Axial periodicity closes the computational window. Each cylinder simulation uses a reduced population of 65\,536 vortices, \(a_p=1.7\,\mu\mathrm m\) and \(\rho_p=160.16\,\mathrm{kg\,m^{-3}}\). Both wall-bounded geometries evolve for \(1\,\mathrm s\) before seeding and supply 50 successive frames. The wall-bounded simulations match the nominal experimental geometry, temperature, heat flux and imaging frequency. Particle properties are model inputs.
 
-\subsection{Particle selection and recording windows}
-We partition complete identities into fitting, validation and held-out sets \(I,V,H\). In the periodic square and straight channel we pair each of three observation models with a field initialisation and average the scores of the individual fits. In the channel simulation the particles used for observation training are distinct from \(I,V,H\), but the reference velocity fields also enter training and residual calibration. The cylinder simulation uses validation to select the initialisation and duration of a refit on all eligible particles, evaluated against the independent reference field. These are retrospective comparisons since field errors were available during method development.
+\subsection{Training and calibration of displacement distributions}\label{sec:partitions}
+The observation model predicts the next displacement from a particle history and a pair of local fluid velocities. The trajectories come from the full simulation, but the velocities available during inversion lie in a truncated spatial basis. We therefore train the model with projected velocities. Unresolved motion contributes to the scatter of displacements conditional on those inputs.
 
-In the straight-channel recording at \(217\,\mathrm{mW\,cm^{-2}}\), the interval \(1.85\)--\(1.95\,\mathrm s\) was selected for particle coverage across the partitions, including counts in \(H\). We compare it with \(1.45\)--\(1.55\,\mathrm s\), selected solely from fitting particles. The two windows share the apparatus and recording. The cylinder recording supplies a \(5\,\mathrm{ms}\) window without resolved attachment states. We therefore repeat the inversion for prescribed assignments. Appendix~\ref{app:training} gives the selection rules and sample sizes.
+In Periodic, seven speeds supply training trajectories and momentum statistics. At a separate speed of \(6.5\,\mathrm{mm\,s^{-1}}\), disjoint sets of particles serve for model selection and probability calibration. This flow also determines the learning rates. We reserve the other two speeds for inversion.
 
-\subsection{Measures of field recovery}
-The prescribed flux and geometry already account for part of each velocity. To separate this contribution from the information in the tracks, we evaluate the vector root-mean-square (r.m.s.) error \(e\), the relative error \(\varepsilon\) and the reduction in squared error relative to the prescribed background. For any of \(\vect u_n,\vect u_s,\vect w\), denoted here by \(\vect u\), a star denotes the reference and a hat the reconstruction. We use
+For each confined geometry we generate two realisations at the same heat flux. The first supplies the observation model and the momentum statistics. We partition its 512 particles by identity before constructing training windows. We update the network on 204 particles and use 103 others to select its weights. With these weights fixed, we fit the dispersion of the displacement distribution on a further 102 particles. The remaining 103 test that distribution with prescribed projected velocities. In the second realisation we fit only the velocity fields.
+
+In Straight Channel we initialise the network with the Periodic weights. We adapt the marginal and transition laws and refine the displacement model on short simulation windows (appendix~\ref{app:short-window}). A separate noise level for each class accounts for the scatter at the camera interval. We estimate both levels by likelihood, reserving empirical coverage for evaluation.
+
+In Cylinder a shorter history and two possible circulation signs enter a separate endpoint density (appendix~\ref{app:cyl-obs}). We train this network independently and calibrate a multiplicative scale for each class. A paired control uses original grid velocities in place of projected inputs during training. Each model retains its own validation optimum.
+
+In both wall-bounded flows the first 32 source intervals set the momentum residual scales and temporal correlations. The next 17 intervals check these scales within the same flow. All coefficients of the observation law and the residual metric are fixed before fitting the target trajectories. Section~\ref{sec:field-metrics} specifies the projection used for evaluation. Appendices~\ref{app:calibration} and~\ref{app:cyl-b} describe the quadrature used for calibration.
+
+\subsection{Reconstruction and validation}
+In every target we keep the complete history of each particle in a single group. Trajectories in \(I\) determine the field updates. The displacement likelihood on \(V\) selects an iterate without access to target velocities. We reserve \(H\) for displacement prediction and for sampling the inferred fields along paths. We retain all three pairings of observation models and field initialisations. Their spread measures sensitivity to optimisation on the same data. Table~\ref{tab:roles} distinguishes the roles of the source and target particles.
+
+\begin{table}[tbp]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrlrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Source simulations} & \multicolumn{4}{c}{Inversion target}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Geometry & Train & Select & Calibrate & Test & Flow & \(I\) & \(V\) & \(H\)\\
+\midrule
+Periodic & \(7\times306\) & 103 & 306 & -- & Withheld speed & 204 & 103 & 103\\
+Straight Channel & 204 & 103 & 102 & 103 & Independent & 204 & 103 & 103\\
+Cylinder & 204 & 103 & 102 & 103 & Independent & 204 & 103 & 103\\
+\bottomrule
+\end{tabular}
+\caption{Particle identities used for the displacement law and for each simulated inversion. In Periodic the selection and calibration particles come from a separate speed. In each confined geometry all four source groups belong to one flow and the target groups to a second realisation. Of the 512 target particles, 102 remain unused. A dash indicates no separate partition.}
+\label{tab:roles}
+\end{table}
+
+\emph{Interpolation in forcing.} The Periodic targets at \(1.5\) and \(4.0\,\mathrm{mm\,s^{-1}}\) lie within the range of training speeds. Neither contributes to training, calibration or choice of learning rate.
+
+\emph{Transfer between realisations.} Each confined flow has one independently initialised target. Its velocities and tracks are excluded from source training and calibration. The targets were available during study design, so these are retrospective tests. The three fits quantify sensitivity to initialisation within each realisation.
+
+\emph{Experimental inference.} We apply the same frozen laws and momentum metrics as in the respective simulations. At \(217\,\mathrm{mW\,cm^{-2}}\) the primary window, \(1.45\)--\(1.55\,\mathrm s\), maximises coverage using \(I\) alone. The later window, \(1.85\)--\(1.95\,\mathrm s\), was selected using counts in all groups and tests sensitivity within the same recording. In Cylinder the same five camera intervals and particle identities enter every attachment comparison. The recordings provide no reference velocity fields. The supplied Straight Channel classes indicate putative free and captured motion. In the simulations these classes refer to the recorded end state in Periodic and Straight Channel and the start state in Cylinder. No experimental Cylinder labels enter the comparison.
+
+\subsection{Reference velocities and measures of recovery}\label{sec:field-metrics}
+Let \(\vect u_f^{\rm sim}\) denote the simulated velocity of fluid \(f\in\{n,s\}\) on its original mesh. The operator \(G\) maps it to the evaluation grid. In Periodic we average the piecewise bilinear interpolant over \(40\times40\) cells. In Straight Channel we subsample to \(65\times32\) nodes. In Cylinder we retain the \(705\times736\) fluid mesh and mask the solid. Subsampling can alias small scales. We therefore repeat the comparison on the original meshes. At each time, the weighted least-squares projector \(\Pi_f\) acts on departures from the prescribed background \(\vect u_{f,0}\),
 \begin{equation}
- e=\|\widehat{\vect u}-\vect u^*\|_W,\quad
- \varepsilon=e/\|\vect u^*\|_W,\quad
- \|b\|_W^2=\sum_{j,i}w_{ji}|b(\vect x_i,t_j)|^2,\quad \sum_{j,i}w_{ji}=1 .
+ \vect u_f^g=G\vect u_f^{\rm sim},\qquad
+ \vect u_f^{\rm ref}=\vect u_{f,0}+\Pi_f(\vect u_f^g-\vect u_{f,0}).
+ \label{eq:reference}
+\end{equation}
+The spaces contain 624, 325 and 153 coefficients per fluid, respectively (appendix~\ref{app:basis}). We difference the component fields at each stage, in particular \(\vect w^{\rm ref}=\vect u_n^{\rm ref}-\vect u_s^{\rm ref}\). We use \(\vect u\) for any of the three fields below.
+
+For a scalar or vector \(b\), let \(\|b\|^2=\sum_{ij}q_{ij}|b(\vect x_i,t_j)|^2\) with weights summing to unity, uniform except for half weight at sidewalls and zero inside the solid. The root-mean-square (r.m.s.) errors of the background and reconstruction in the retained space and the relative error are
+\begin{equation}
+ e_0=\|\vect u_0-\vect u^{\rm ref}\|,\qquad
+ e_r=\|\widehat{\vect u}-\vect u^{\rm ref}\|,\qquad
+ \varepsilon_r=e_r/\|\vect u^{\rm ref}\|.
  \label{eq:fieldmetric}
 \end{equation}
-The weights are uniform in time and use spatial quadrature on the fluid domain, including half weight at the straight-channel walls. The periodic reference is restricted to the fitted bandwidth. The channel and cylinder comparisons retain the full saved fields.
-
-For any of these three quantities let \(P\) select the part of the
-field being tested. Write \(a=P(\vect u^*-\vect u_0)\) for the reference
-departure and \(d=P(\widehat{\vect u}-\vect u_0)\) for the estimate.
-All inner products and norms below use the same weights. With nonzero denominators,
-\begin{equation}\label{eq:skill}
- S_P=1-\frac{\|d-a\|^2}{\|a\|^2},\qquad
- R_P=\frac{\|d\|^2}{\|a\|^2},\qquad
- C_P=\frac{\langle a,d\rangle}{\|a\|\,\|d\|}.
-\end{equation}
-The background has \(S_P=0\), exact recovery gives 1 and negative
-values quantify deterioration. When \(d\ne0\),
-\(S_P=2\sqrt{R_P}C_P-R_P\). 
-The normalised error spectrum is \(1-S_m\) for individual axial modes.
-This distinguishes recovery of structure from spectral amplitude
-\citep{ClarkDiLeoni2023,ZhouGrauer2026}.
-
-We apply \(P\) to the full vector, the mean axial profile, the vector after subtracting the instantaneous axial mean at each \(x\), or the vector after subtracting its local time mean. We also resolve successive axial modes. Scores are calculated before averaging over fits.
-
-For each component let \(\Pi_f\) be the weighted orthogonal projector onto the fitted spatial basis and \(\vect u_f^\dagger=\vect u_{f,0}+\Pi_f(\vect u_f^*-\vect u_{f,0})\) the optimum at each saved time. Orthogonality gives
+Set \(a=\widehat{\vect u}-\vect u^{\rm ref}\), \(b=\vect u^{\rm ref}-\vect u^g\), and \(e_p=\|b\|\). With the same weighted inner product, the total error \(e_t\) satisfies
 \begin{equation}
- \underbrace{\|\widehat{\vect u}_f-\vect u_f^*\|_W^2}_{\text{total error}}
-    =\underbrace{\|\vect u_f^\dagger-\vect u_f^*\|_W^2}_{\text{spatial truncation}}
-     +\underbrace{\|\widehat{\vect u}_f-\vect u_f^\dagger\|_W^2}_{\text{error in retained modes}} .
+ e_t^2=\|\widehat{\vect u}-\vect u^g\|^2=e_r^2+e_p^2+2\langle a,b\rangle_q .
  \label{eq:projectionerror}
 \end{equation}
-The spatial term bounds the attainable error on this grid. The retained term includes the effects of sampling, model discrepancy, regularisation and optimisation. Neither term measures the continuum error of the reference solver.
+For each component the last term vanishes by orthogonality. Then \(e_p\) is a spatial error floor with unconstrained temporal coefficients. For relative velocity the two spaces may differ. We retain the cross term and interpret \(e_p\) as a discrepancy.
 
-For experimental tracks, field truth is unavailable. We compare the predicted and observed displacements of held-out particles using identical histories under the fitted fields, the prescribed flow and constant particle velocity. These comparisons condition on other tracks throughout the window (appendix~\ref{app:camera-protocol}).
+For any linear operation \(P\) on the fields, write \(d=\vect u^{\rm ref}-\vect u_0\) and \(\widehat d=\widehat{\vect u}-\vect u_0\). We measure skill and departure energy ratio by
+\begin{equation}
+ S_P=1-\frac{\|P(\widehat d-d)\|^2}{\|Pd\|^2},\qquad
+ R_P=\frac{\|P\widehat d\|^2}{\|Pd\|^2},\qquad \|Pd\|>0.
+ \label{eq:skill}
+\end{equation}
+For the identity we write \(S\), and use \(S_t\) for the analogous comparison against \(\vect u^g\). Positive skill measures the fraction of background squared error removed. A negative value means the background is more accurate. An energy ratio of unity permits incorrect phases or directions \citep{ClarkDiLeoni2023,ZhouGrauer2026}. We use \(P\) to extract the mean axial profile, departures from the instantaneous axial or local temporal mean, and selected spatial frequencies. In a band we sum squared amplitudes before forming ratios. The transform direction and velocity component are independent choices (appendix~\ref{app:bands}).
+
+The displacement test conditions on fields inferred from other tracks over the same window. It therefore assesses prediction along unseen paths within the observed flow. The class labels in Periodic and Straight Channel specify the state at the end of the step, so these scores also condition on that information.

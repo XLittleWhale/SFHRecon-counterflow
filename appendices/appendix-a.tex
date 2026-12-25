@@ -63,7 +63,7 @@ per unit vortex length. Their difference, distributed with the areal
 kernel \(\eta_\ell\), has the force-per-volume units required in
 \eqref{eq:sourceflow}.
 
-In the periodic square we invert the Laplacian in Fourier space on a
+In the periodic domain we invert the Laplacian in Fourier space on a
 \(1024^2\) grid, evaluate normal advection pseudospectrally and de-alias its
 Fourier modes. The core width is 1.5 grid spacings. A fourth-order
 Runge--Kutta step advances normal vorticity and point positions together
@@ -102,7 +102,7 @@ To construct the input \(X\) of \eqref{eq:caplaw} at a force evaluation
 \(t>t_j\), we sample six positions \(\widetilde{\vect x}_0,\ldots,\widetilde{\vect x}_5\)
 at times \(t-5\delta_0,\ldots,t\). Positions through \(t_j\) are
 interpolated from the available track, by a shape-preserving cubic in
-the channel and linearly in the periodic square. Later positions follow
+the channel and linearly in the periodic domain. Later positions follow
 \(\vect x_j+(t-t_j)\bar{\vect v}_j\). The five four-component inputs to the track encoder are
 \[
  \xi_r=\left[
@@ -147,7 +147,7 @@ output head. With a lower triangular factor \(L\) representing
 The GRU contributes 32 features, the last track increment and relative
 position contribute four, and the context contributes 17. The MLP takes
 these 53 inputs through SiLU layers of widths 48 and 32 before the
-class-specific output head.
+class-specific output head. The observation networks contain 18\,717 parameters in total, excluding the momentum correction.
 
 For both classes, projection of the carrier fields changes the
 velocity-independent acceleration in the particle equation. Let
@@ -204,8 +204,8 @@ negative log likelihood on the \(6.5\,\mathrm{mm\,s^{-1}}\) validation
 case. This fit used particles with identity remainder 2, 3 or 4 modulo
 five, with equal class and within-class particle weights, 160 Adam
 updates and quadrature of order 12. The offset means were unchanged and
-the speed dependence of \(b_L\) was fixed to zero. Channel adaptation
-retains these calibration constants.
+the speed dependence of \(b_L\) was fixed to zero. During channel adaptation we
+retain the temperature and offset scaling. After selecting the channel network, we estimate the two endpoint noise levels separately on the source calibration particles (appendix~\ref{app:endpoint}).
 
 \subsection{Propagation to a measured endpoint}\label{app:endpoint}
 
@@ -294,7 +294,9 @@ covariance is \(S_a\). The
 dimensional displacement is divided by \(U\delta_0\). In these units the
 independent endpoint noise contributes \(\sigma_{{\rm obs},c}^2 I_2\)
 once, with \(\sigma_{{\rm obs},F}=0.08651\) and
-\(\sigma_{{\rm obs},C}=0.06055\). Observing the displacement
+\(\sigma_{{\rm obs},C}=0.06055\) in Periodic. In Straight Channel we re-estimate each standard deviation after network selection, using only source calibration particles. We minimise the mean negative log density per observed displacement, averaging first within particles and then within each class across particles. A bounded search in \(\log\sigma_{{\rm obs},c}\) uses \(0.01\leq\sigma_{{\rm obs},c}\leq10\) and a log-scale tolerance of 0.005. Each trial recomputes the captured-state posterior using quadrature of order 20. We retain the inherited width unless the objective improves. These widths describe residual scatter, including unresolved dynamics, in units of \(U\delta_0\).
+
+Observing the displacement
 changes the weight of component \(a\) to
 \begin{equation}
  w_a^+=\frac{w_a\,\mathcal N_2(\vect d_j;\vect m_a,S_a)}
@@ -419,24 +421,16 @@ with the three field-network initialisations. In the channel short-window
 fit, the parity of \(\lfloor{\rm ID}/5\rfloor\) assigns inner (even) and
 outer (odd) particles within the appropriate training or validation set.
 
-\subsection{One-frame observation model for the cylinder}\label{app:cyl-obs}
-The first cylinder realisation supplied 20\,961 eligible displacements from
-511 particles. Each training example contains four successive positions.
-Across these positions we required the segment, attachment state, attached
-vortex identifier and cumulative cylinder-hit count to stay constant.
-We also excluded positions within one particle radius of a sidewall.
-These criteria select motion within a state and remove intervals that
-straddle a recorded capture, release or collision.
+\subsection{One-frame observation model for Cylinder}\label{app:cyl-obs}
+A prediction requires five visible history intervals and one target interval without a gap. We require valid segments outside the solid and a valid half-step extrapolation from the last observed displacement. We retain changes of attachment, vortex identity and collision count. These events are hidden in the recording. A step is scored conditional on continued visibility.
 
-At the start of a \(1\,\mathrm{ms}\) prediction the model takes the two
-preceding displacements and the local velocities of both fluids.
-Displacements are expressed in units of \(U\Delta t\). For free particles
-the mean follows the finite-inertia Stokes response to normal flow,
-with a learned correction. For captured particles the model mixes two
-Gaussian endpoint densities. Their means include opposite transverse
-contributions from the local slip velocity. A network learns the mean
-corrections, component variances and mixture probabilities. Training
-used the simulated carrier velocities and circulation signs, with equal
-weight per class and then per particle within class. We fitted the full
-source realisation for 700 updates. At inversion the density sums over
-the two possible signs for each captured endpoint.
+At the start of a \(1\,\mathrm{ms}\) interval the network receives six scalars. They are the two components of each local fluid velocity relative to the preceding particle velocity and of the difference of the two preceding particle velocities, all scaled by \(U\). The output describes displacements in units of \(U\Delta t\). For free particles a diagonal Gaussian mean combines the finite-inertia Stokes response and a bounded correction. For captured particles two diagonal Gaussians combine the preceding velocity with both fluid velocities, opposite transverse contributions from the local slip, and learned corrections.
+
+Let \(p_F\) and \(p_C\) denote the resulting densities. In training we give equal weight to the classes and then to particles within each class. For capture, three quarters of the loss is the negative log density summed over circulation signs before taking the logarithm, and one quarter uses the joint density of displacement and simulated sign. Validation marginalises the sign. We multiply the standard deviations in each state by a single factor fitted on independent source particles. The three factors range from 1.221 to 1.252 for free motion and 0.429 to 0.502 for capture.
+
+When the initial state is unknown we use
+\[
+ p(\vect d)=(1-\pi_C)p_F(\vect d)+\pi_Cp_C(\vect d),\qquad
+ \pi_C=0.698 .
+\]
+Here \(\pi_C\) is the mean of the source training particles' individual capture fractions. Resetting it at each interval introduces no fitted transition probability or inferred history of capture. The fixed assignments instead use one conditional density for the entire trajectory.
