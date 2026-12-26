@@ -1,35 +1,184 @@
 % !TeX root = ../main.tex
-\subsection{Circulation and counterflow around the cylinder}\label{sec:cyl-camera}
-The two components approach the cylinder from opposite directions. The region above the cylinder is therefore downstream for the normal fluid and upstream for the superfluid. Reconstructing both fields in a common plane allows us to examine the motion of the incident superfluid in the very region occupied by the normal-fluid wake. The particle images alone do not resolve these two motions separately.
+\subsection{Reconstruction of vortical structures in counterflow past a cylinder}\label{sec:cyl-camera}
+
+The visualisation of macroscopic vortices in thermal counterflow
+past a cylinder depends appreciably on how particle motion is
+analysed. Using PIV, \citet{ZhangVanSciver2005} observed
+counter-rotating eddies both upstream and downstream of a cylinder.
+Similar structures were subsequently identified by
+\citet{ChagovetsVanSciver2013} using a modified particle tracking
+technique. However, \citet{Duda2014} found that upstream eddies
+visible in the streamlines obtained from PIV were not apparent
+in the individual particle trajectories obtained from PTV.
+This distinction is particularly important in helium~II, where
+particles interacting with quantised vortices can follow
+trajectories that differ substantially from the streamlines of
+either fluid component.
+
+The present reconstruction provides a means of examining these
+structures from Lagrangian observations by inferring the Eulerian
+velocity fields of both fluids throughout the measurement plane.
+Since the two components approach the cylinder from opposite
+directions, the downstream region of the normal fluid coincides
+with the upstream region of the superfluid. Reconstructing both
+fields from the same particle trajectories therefore allows us
+to examine the circulation of each component on either side of
+the obstacle.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=.88\linewidth]{cyl_precondition_camera.pdf}
-\caption{Cylinder experiment at \(910\,\mathrm{mW\,cm^{-2}}\). The columns show capture throughout, free motion throughout and marginalisation over attachment. Colour gives the axial departure from the prescribed deflection in \(\mathrm{mm\,s^{-1}}\) on a common scale within each row. White streamlines follow the in-plane departure averaged over six frames (\(5\,\mathrm{ms}\)) and three fits. In the right column, circled signs mark elliptic centres and give the sign of the vorticity in the mean component departures. The solid cylinder is centred at \((10,10.5)\,\mathrm{mm}\) relative to the lower left of the image. The normal fluid approaches from below.}
+\caption{Reconstructed flow around the cylinder at a heat flux
+of \(910\,\mathrm{mW\,cm^{-2}}\). The columns correspond to
+particles assumed to be captured throughout, free throughout,
+and marginalisation over the attachment state, respectively.
+Colour denotes the axial velocity departure from the prescribed
+deflection in \(\mathrm{mm\,s^{-1}}\), with a common scale within
+each row. White streamlines represent the corresponding in-plane
+velocity departures averaged over six frames (\(5\,\mathrm{ms}\))
+and three independent fits. In the right column, circled signs
+indicate the positions of elliptic centres and the signs of their
+local vorticity. The cylinder is centred at
+\((10,10.5)\,\mathrm{mm}\) relative to the lower left corner
+of the image. The normal fluid approaches the cylinder from
+below and the superfluid from above.}
 \label{fig:cyl-exp-g3}
 \end{figure}
 
-Figure~\ref{fig:cyl-exp-g3} shows the motion relative to the prescribed deflection, using the same subtraction as in the independent simulation. In the normal fluid a pair of counter-rotating cells straddles the channel axis downstream of the cylinder. Both centres recur in each of the three fits that marginalise over attachment. Upstream, the mean vorticity is negative on the left and positive on the right, as it is downstream. The upstream streamlines are less symmetric. Two fits contain adjacent centres of opposite rotation to the left of the axis, and only one of these centres remains in the mean. The vorticity distribution thus extends to both sides of the obstacle, while the reproducible pair lies downstream (appendix~\ref{app:cyl-rotation}).
+Figure~\ref{fig:cyl-exp-g3} shows the reconstructed velocity
+fields after subtraction of the prescribed deflection, following
+the procedure adopted for the independent numerical simulation.
+The most prominent feature of the normal-fluid field is a pair
+of counter-rotating eddies downstream of the cylinder, located
+approximately symmetrically about the channel centreline.
+Both elliptic centres are recovered in all three reconstructions
+with marginalisation over particle attachment. Upstream of the
+cylinder, a further recirculating region develops near the left
+wall. Although the mean vorticity has opposite signs on either
+side of the channel axis, the upstream streamlines exhibit a
+less symmetric pattern. Two of the three reconstructions contain
+adjacent centres of opposite rotation on the left of the axis,
+of which only one persists upon averaging
+(appendix~\ref{app:cyl-rotation}).
 
-\explore{On the incident side of the superfluid, the mean departure also contains two cells of opposite rotation. The left centre lies close to the corresponding normal-fluid cell, whereas the right centre lies nearer the cylinder.} The left centre recurs in every fit. The right centre appears only on averaging the fits. These streamlines describe a correction to the imposed deflection. Restoring that deflection changes the streamline topology, so the centres in figure~\ref{fig:cyl-exp-g3} do not establish closed orbits in the total flow.
+\explore{The downstream vortex pair and the presence of
+near-wall circulation upstream are qualitatively consistent
+with the flow patterns observed in earlier particle velocimetry
+experiments \citep{ZhangVanSciver2005,ChagovetsVanSciver2013}
+and with the normal-fluid structures obtained in the numerical
+simulations of \citet{Soulaine2017} and \citet{Hu2026Wake}.}
+The limited duration of the experimental observations and the
+spatial distribution of the available trajectories preclude
+a reliable assessment of the symmetry and persistence of the
+upstream structures. The identification of upstream eddies has
+also proved sensitive to the choice of tracer, as illustrated
+by the normal-fluid visualisation experiments of \citet{Wen2023}
+using metastable helium molecules.
 
-Particle velocimetry has revealed eddies on both sides of a cylinder in counterflow \citep{ZhangVanSciver2005,ChagovetsVanSciver2013}. The relation of these eddies to either component depends on the tracer \citep{Duda2014}. In particular, \citet{Wen2023} could not identify an upstream pair using excimer tracers of the normal fluid. Calculations by \citet{Soulaine2017} resolve normal-fluid eddies on both sides. With transport of vortex-line density, \citet{Hu2026Wake} also predict upstream superfluid eddies. \explore{The location of the incident superfluid cells in our mean departure offers a qualitative comparison with that prediction.} Testing their persistence in the total velocity requires longer recordings and an independent constraint on the deflection.
+The reconstructed superfluid field also exhibits circulation
+on both sides of the cylinder. Of particular interest is the
+pair of counter-rotating cells on the incident side of the
+superfluid, coinciding spatially with the normal-fluid wake.
+The left centre lies close to its normal-fluid counterpart,
+whereas the right centre lies closer to the cylinder.
+\explore{The occurrence of upstream circulation in the superfluid
+is consistent with the recent numerical predictions of
+\citet{Hu2026Wake}, who demonstrated that the spatial redistribution
+of vortex-line density and the associated mutual friction can
+promote the formation of upstream superfluid eddies.}
+The left centre is recovered in all three fits, while the right
+centre becomes apparent only in the averaged field. Downstream
+of the cylinder, the superfluid exhibits a less regular pattern
+of circulation near the channel walls.
+
+\explore{These results illustrate how the joint reconstruction
+can reveal distinct vortical structures of the two fluid
+components from a common set of particle trajectories, even in
+the presence of a solid obstacle.}
+The comparison with previous studies concerns the spatial
+distribution and sense of circulation. Restoring the prescribed
+deflection modifies the streamline topology, and the closed
+streamlines in figure~\ref{fig:cyl-exp-g3} alone do not establish
+persistent recirculation in the total velocity fields.
 
 \input{result_figures/validation_camera}
 
-The total velocities give a complementary measure of how the fluids pass the obstacle. In the annulus defined in \S\ref{sec:cyl-results}, the mean \(w_y\) is \(82.74\,\mathrm{mm\,s^{-1}}\) on the flanks and \(52.77\,\mathrm{mm\,s^{-1}}\) in the axial sectors. The faster normal flow past the flanks contributes \(19.88\,\mathrm{mm\,s^{-1}}\) to the contrast and the stronger superfluid return contributes a further \(10.09\,\mathrm{mm\,s^{-1}}\). The components reinforce one another here, whereas their centreline contrasts nearly cancel in the straight channel. The flank excess is positive in every fit, including those imposing a single state on all particles. The division between the two components is more sensitive to the assignment, particularly through the superfluid return speed (table~\ref{tab:cyl-exp-g3}).
+Beyond the visualisation of vortical structures, the reconstructed
+Eulerian fields allow us to quantify the redistribution of
+counterflow around the cylinder. Within the annulus defined in
+\S\ref{sec:cyl-results}, the mean axial relative velocity increases
+from \(52.77\,\mathrm{mm\,s^{-1}}\) in the axial sectors to
+\(82.74\,\mathrm{mm\,s^{-1}}\) along the cylinder flanks.
+The enhanced normal-fluid velocity and superfluid return flow
+contribute \(19.88\) and \(10.09\,\mathrm{mm\,s^{-1}}\),
+respectively, to this difference. The two contributions reinforce
+each other around the cylinder, in contrast to their near
+cancellation across the straight channel. The enhancement of
+counterflow along the flanks is recovered under all three
+assumptions concerning particle attachment, although the relative
+contributions of the two fluids depend on the assumed attachment
+state (table~\ref{tab:cyl-exp-g3}).
 
-Sampling the marginal reconstruction along trajectories in \(H\) gives mean axial velocities of \(36.50\) and \(-29.90\,\mathrm{mm\,s^{-1}}\) for the normal fluid and superfluid. The mean sampled relative velocity is \(66.39\,\mathrm{mm\,s^{-1}}\). Its proximity to the annular mean conceals differences in both component velocities, since the particles sample a different region and weight it by their paths. The correlation of axial particle velocity with the sampled normal velocity is \(0.679\). The marginal displacement law covers \(72.0\%\) of the measured steps in its nominal \(90\%\) regions, and persistence gives a smaller displacement error (appendix~\ref{app:cyl-split}). \evidencegap{The recording supplies neither independent attachment labels nor simultaneous measurements of the fluid velocities.}
+The spatial redistribution of the two fluid components also
+manifests itself in their directional velocity spectra. To examine
+the influence of the obstacle on the relative motion of the two
+fluids, we apply the spectral analysis introduced in
+\S\ref{sec:directional} to the total reconstructed velocity
+fields, retaining the contribution of the prescribed deflection.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{cyl_precondition_spectra.pdf}
-\caption{Directional spectra of the total normal, superfluid and relative velocities on uninterrupted fluid lines in the cylinder channel. Axial Fourier modes occupy the upper row and transverse cosine modes the lower row. Solid lines and shading give the mean and range of three fits with marginalisation over attachment. Dashes in the left column denote the projected simulation. We show the first twelve positive orders in each direction. The local correction of the modes near the cylinder can generate higher orders.}
+\caption{Directional spectra of the reconstructed normal-fluid,
+superfluid and relative velocities in the cylinder channel.
+The upper and lower rows show the axial Fourier and transverse
+cosine spectra, respectively, evaluated along uninterrupted
+lines within the fluid domain. Solid lines and shading denote
+the mean and range of three reconstructions with marginalisation
+over particle attachment. Dashed lines in the left column
+represent the projected numerical simulation. The first twelve
+positive modes are shown in each direction. Local corrections
+to the spatial modes near the cylinder can introduce higher
+wavenumbers.}
 \label{fig:cyl-scales}
 \end{figure}
 
-The spectra in figure~\ref{fig:cyl-scales} retain the prescribed deflection. The relative velocity carries a substantial part of the spatial variation along and across the cylinder channel. In axial orders 1--3 the cancellation fraction \(A_{1:3}\) is \(0.407\) on average, with a range of \(0.318\)--\(0.478\) over the three fits. For comparison, cosine orders 1--6 across the channel reach a similar upper wavenumber (\(9.42\,\mathrm{cm^{-1}}\) across and \(8.98\,\mathrm{cm^{-1}}\) along the channel) and give a cancellation fraction of \(0.345\). The long axial waves thus cancel less completely than in the straight-channel reconstruction. The channels differ in length and forcing, and the deflection itself contributes to positive axial orders around the cylinder. The comparison describes the two recordings at their respective spatial scales.
+Compared with the straight-channel flow, the relative velocity
+retains a considerably larger fraction of the spectral energy
+at long axial wavelengths (figure~\ref{fig:cyl-scales}).
+The normalised cross-correlation \(A_{1:3}\) is \(0.407\),
+with values ranging from \(0.318\) to \(0.478\) across the
+three reconstructions. A comparable value of \(0.345\) is
+obtained for the transverse cosine modes 1--6, which extend
+to a similar upper wavenumber
+(\(9.42\,\mathrm{cm^{-1}}\) transversely and
+\(8.98\,\mathrm{cm^{-1}}\) axially).
+\explore{These results suggest weaker velocity locking between
+the two components at the largest resolved axial scales in the
+presence of the cylinder.} The different channel dimensions
+and imposed heat fluxes, together with the contribution of
+the prescribed deflection to the axial spectra, limit a direct
+comparison between the two configurations.
 
-The superfluid contributes more energy than the normal fluid to the lowest axial orders in the experimental reconstruction. The independent simulation gives the opposite ordering. There the superfluid skill in this band is negative (table~\ref{tab:skill}), and \(A_{1:3}\) is \(-0.063\) in the projection and \(-0.249\) in the fit. The spread across experimental fits therefore captures only part of the uncertainty in the inferred common motion.
+The reconstructed superfluid spectrum exceeds the normal-fluid
+spectrum at the lowest axial wavenumbers, whereas the independent
+simulation exhibits the opposite ordering. In this band, the
+superfluid reconstruction has negative skill
+(table~\ref{tab:skill}), and \(A_{1:3}\) changes from \(-0.063\)
+in the projected simulation to \(-0.249\) after inversion.
+The variation among the experimental reconstructions therefore
+accounts for only part of the uncertainty in the inferred
+cross-correlation.
 
-For the normal, superfluid and relative velocities the experimental slopes over axial orders 1--6 are \(-2.78\), \(-2.84\) and \(-2.39\), respectively. The spectra steepen over orders 4--8 (table~\ref{tab:cyl-slopes}). The normal-fluid slope of \(-3.16\) in this interval is close to the steep range reported by \citet{Bao2018}, but the prescribed deflection alone gives \(-3.30\). \explore{The directional spectra quantify the motion shared by the components and the strength of their difference. A similar slope in a different geometry does not establish a common mechanism of dissipation.}
+The axial spectra of all three velocities steepen towards
+higher wavenumbers (table~\ref{tab:cyl-slopes}). Over modes
+1--6, the fitted slopes are \(-2.78\), \(-2.84\) and \(-2.39\)
+for the normal, superfluid and relative velocities, respectively.
+The normal-fluid slope of \(-3.16\) over modes 4--8 is close
+to the steep spectral range reported by \citet{Bao2018}.
+However, the prescribed deflection alone yields a slope of
+\(-3.30\) over the same range.
+\explore{The geometry of the obstacle thus contributes
+substantially to the observed spectral distribution, limiting
+the identification of turbulent dissipation mechanisms from
+the spectral slopes alone.}

@@ -1,19 +1,120 @@
 % !TeX root = ../main.tex
 \section{Eulerian counterflow and particle motion in the experiments}\label{sec:experiment}
-The recorded trajectories give the velocity of each particle while it remains visible in the illuminated plane. Inverting the displacements of the fitting particles gives continuous fields of \(\vect u_n\), \(\vect u_s\) and \(\vect w=\vect u_n-\vect u_s\) across that plane, including the space between tracks. We use these fields in two ways. Their streamlines and directional spectra describe how the components move relative to each other. Evaluating them along the separate trajectories in \(H\) relates that motion to the slip of individual particles.
+The recorded trajectories provide measurements of particle velocities along their paths within the illuminated plane. From the displacements of the particles used in the inversion, we reconstruct continuous Eulerian velocity fields \(\vect u_n\), \(\vect u_s\) and \(\vect w=\vect u_n-\vect u_s\) throughout the plane, including regions between particle tracks. From these fields we obtain streamlines, mean velocity profiles and directional energy spectra in the straight channel and around the cylinder. We compare the resulting flow structures and statistical properties with those reported in previous experiments and numerical simulations. Evaluating the reconstructed velocities along the trajectories in \(H\) further allows us to distinguish the contributions of particle slip and spatial sampling to the observed differences in particle velocity.
 
 \subsection{Component profiles and relative motion in the straight channel}
-The clearest feature of the straight-channel reconstruction is the broad central region of nearly uniform normal velocity (figure~\ref{fig:profiles}). The independent simulation gives profile skills of \(0.989\), \(0.906\) and \(0.740\) for the normal, superfluid and relative velocities, respectively (table~\ref{tab:skill}). This test supports a comparison of the broad profiles. In the experiment, the velocities of the two fluids are inferred from the tracks and have no independent pointwise reference.
+In thermal counterflow, the condition of zero net mass flux,
+\(\rho_n\langle u_{n,y}\rangle+\rho_s\langle u_{s,y}\rangle=0\),
+constrains the cross-sectional mean velocities of the two fluids but
+leaves their transverse distributions undetermined. In the Landau
+regime, where mutual friction is negligible, fully developed laminar
+flow between parallel walls consists of a parabolic Poiseuille profile
+of the normal fluid and a uniform superfluid return flow. In the
+Gorter--Mellink regime, the balance between mutual friction and the
+thermomechanical force can sustain a uniform relative velocity across
+the channel. Under these conditions, the two axial velocity profiles
+are parabolic with the same curvature, despite the opposite directions
+of their mean flows \citep{soulainePISOlikeAlgorithmSimulate2015}.
+
+The spatial distribution of quantised vortices can substantially
+modify these profiles. In particular, variations in the vortex-line
+density across the channel redistribute the mutual-friction force
+and thereby alter the momentum balance of both fluids. Molecular
+tagging velocimetry has revealed a range of normal-fluid profiles,
+from the parabolic profile at low heat flux to profiles with flattened
+outer regions and, at higher heat fluxes, an almost uniform mean
+velocity across much of the channel
+\citep{Guo2010Molecules,Marakov2015}. The interaction between
+inhomogeneous vortex tangles and the normal flow has also been
+examined in numerical simulations
+\citep{Galantucci2015,yuiCounterflowQuantumTurbulence2015,Yui2018,Kobayashi2019}.
+In particular, coupled simulations have shown that mutual friction
+can produce appreciable departures from the Poiseuille profile even
+when the normal fluid remains laminar
+\citep{Galantucci2015,Yui2018}.
+
+For the straight-channel experiment, we prescribe a parabolic
+normal-fluid profile and a uniform superfluid return flow, with
+their respective mean velocities determined by the imposed heat
+flux. The reconstruction thus allows us to examine departures from
+these profiles without prescribing their degree of flattening.
+The independent numerical validation yields profile skills of
+\(0.989\), \(0.906\) and \(0.740\) for the normal, superfluid and
+relative velocities, respectively (table~\ref{tab:skill}), supporting
+a comparison of the large-scale features of the reconstructed
+profiles. Independent pointwise measurements of the two fluid
+velocities are unavailable in the experiment.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{channel_profiles.pdf}
-\caption{Reconstructed mean velocities in the straight channel. Columns give normal, superfluid and relative velocities. Colour denotes axial velocity in \(\mathrm{mm\,s^{-1}}\), with the same scale for both windows in each column. White streamlines follow the mean in-plane velocity. Panels (\textit{a}--\textit{c}) show the later window and (\textit{d}--\textit{f}) the primary window, each averaged over 51 output times and three fits. Profiles (\textit{g}--\textit{i}) also average along the channel. The solid and dash-dotted curves correspond to the later and primary windows. Shading spans the fits and grey dashes give the prescribed profiles.}
+\caption{Reconstructed mean velocity fields and transverse profiles
+in the straight channel at \(217\,\mathrm{mW\,cm^{-2}}\).
+The left, middle and right columns show the normal-fluid,
+superfluid and relative velocities, respectively.
+In (\textit{a}--\textit{f}), colour denotes the axial velocity
+in \(\mathrm{mm\,s^{-1}}\) and white lines are streamlines of the
+mean in-plane velocity field. The colour scale is common to both
+time intervals within each column. Panels (\textit{a}--\textit{c})
+and (\textit{d}--\textit{f}) correspond to the later and primary
+intervals, respectively, with averages taken over 51 output times
+and three independent fits. Panels (\textit{g}--\textit{i}) show
+the corresponding axial velocity profiles after further averaging
+along the channel. Solid and dash-dotted lines denote the later
+and primary intervals, respectively. Shading indicates the range
+across the three fits and grey dashed lines denote the prescribed
+profiles.}
 \label{fig:profiles}
 \end{figure}
 
-At \(217\,\mathrm{mW\,cm^{-2}}\), the inferred centreline velocities \((u_{n,y},u_{s,y})\) are \((8.67,-7.71)\,\mathrm{mm\,s^{-1}}\) in the primary window and \((8.82,-7.19)\,\mathrm{mm\,s^{-1}}\) in the later window. We define a centreline contrast as the centreline velocity less the mean of the inferred velocities \(1\,\mathrm{mm}\) inside either wall. For the normal fluid this contrast is \(2.19\) and \(3.28\,\mathrm{mm\,s^{-1}}\) in the respective windows, compared with \(8.57\,\mathrm{mm\,s^{-1}}\) for a parabola at the imposed flux. \explore{The broad central region resembles the nearly flat profiles obtained by averaging images of tagged molecules in a narrower channel \citep{Guo2010Molecules}.} Single-shot images reveal changes in profile shape and fluctuations with heat flux \citep{Marakov2015}. Coupled calculations also show how the motion of the vortices can deform the normal profile \citep{Galantucci2015,Yui2018}.
+At \(217\,\mathrm{mW\,cm^{-2}}\), the reconstructed normal-fluid
+velocity exhibits a broad, nearly uniform central region, with
+most of the transverse variation confined to the vicinity of the
+walls (figure~\ref{fig:profiles}\textit{a},\textit{d},\textit{g}).
+The departure from the prescribed parabola is evident in both
+time intervals. The centreline velocities
+\((u_{n,y},u_{s,y})\) are
+\((8.67,-7.71)\,\mathrm{mm\,s^{-1}}\) in the primary interval
+and \((8.82,-7.19)\,\mathrm{mm\,s^{-1}}\) in the later interval.
+To quantify the flattening, we compare the centreline velocity
+with the mean of the velocities at a distance of \(1\,\mathrm{mm}\)
+from either wall. For the normal fluid, this difference decreases
+from \(8.57\,\mathrm{mm\,s^{-1}}\) for the prescribed Poiseuille
+profile to \(2.19\) and \(3.28\,\mathrm{mm\,s^{-1}}\) in the two
+reconstructions, respectively.
+\explore{The pronounced flattening of the normal-fluid profile
+is consistent with the molecular tagging measurements of
+\citet{Guo2010Molecules} and the deformation of the normal flow
+found in coupled numerical simulations
+\citep{Galantucci2015,Yui2018}.}
 
-The superfluid returns more slowly near the centre than near the walls. Its signed velocity therefore has a positive centreline contrast, much like that of the normal fluid. On taking the difference, the contrasts nearly cancel. The resulting values for \(w_y\) are \(-0.24\) and \(-0.89\,\mathrm{mm\,s^{-1}}\). The lower accuracy near the walls in the simulation warrants caution about the sign of this small residual.
+The reconstructed superfluid velocity also departs appreciably
+from its prescribed uniform distribution
+(figure~\ref{fig:profiles}\textit{b},\textit{e},\textit{h}).
+The magnitude of the return flow increases towards the walls,
+so that the signed axial velocities of both fluids vary in the
+same sense across the channel. A similar enhancement of the
+superfluid return flow near the walls was obtained by
+\citet{Galantucci2015} in their coupled simulations of channel
+counterflow. The transverse variations of the two velocities
+largely cancel in their difference, leaving a nearly uniform
+relative velocity over most of the channel
+(figure~\ref{fig:profiles}\textit{c},\textit{f},\textit{i}).
+The corresponding centreline differences for \(w_y\) are only
+\(-0.24\) and \(-0.89\,\mathrm{mm\,s^{-1}}\), although the lower
+reconstruction accuracy near the walls limits the significance
+of their signs.
+
+\explore{Despite the assumption of a spatially uniform vortex-line
+density \(L_0\) in the momentum equations, the reconstruction
+reproduces both the flattening of the normal-fluid profile and
+the enhancement of the superfluid return flow near the walls.
+These features, absent from the prescribed profiles, resemble
+those obtained in numerical simulations accounting for the
+spatial distribution of quantised vortices
+\citep{Galantucci2015,Yui2018}. Their emergence in the
+reconstructed fields illustrates how particle trajectories
+can reveal the redistribution of momentum across the channel
+beyond that described by the simplified mutual-friction model.}
 
 For particles in \(H\), the inferred velocities give smaller displacement errors than the prescribed profiles in both windows (appendix~\ref{app:channel-scores}). The comparison with persistence is more demanding. The paired intervals include zero for free motion and favour persistence for capture. This test concerns prediction of the next displacement, whereas sampling along observed paths allows us to examine the origin of the difference in particle speeds.
