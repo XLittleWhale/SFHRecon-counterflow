@@ -28,8 +28,8 @@ along each wall and takes the same value on both. Its tangential
 derivative therefore gives zero velocity perpendicular to the wall, and the integrated
 streamwise perturbation flux vanishes. For the normal fluid
 \(\partial_x\chi_{n,j}=0\) there as well, enforcing no slip.
-Using \(j=0,\ldots,12\), an axially
-constant term, and sine and cosine terms at frequencies \(1,\ldots,12\)
+Using \(j=0,\ldots,12\), a term independent of the streamwise
+coordinate, and sine and cosine terms at frequencies \(1,\ldots,12\)
 gives \(13(1+2\cdot12)=325\) velocity modes per fluid.
 
 Write \((a,b)_\Omega\) for the area average of the pointwise inner
@@ -257,7 +257,7 @@ iterate is selected if it improves the balanced score by more than
 score or improves on it.
 
 \subsection{Velocity modes and momentum calibration around the cylinder}\label{app:cyl-b}
-We retain 325 modes per fluid, with transverse and axial orders from 0 to 12. Within \(R<r<3R\) a correction to each streamfunction enforces a constant value on the cylinder and, for the normal fluid, zero radial derivative there. Outside this collar the modes have their straight-channel form. Both fluids satisfy impermeability at the sidewalls and cylinder, and the normal fluid satisfies no slip. The weak momentum equation uses the simulated vortex count divided by the fluid area, \(L_0=1.57\times10^8\,\mathrm{m^{-2}}\). The equilibrium estimate at the imposed heat flux is \(3.38\times10^{10}\,\mathrm{m^{-2}}\).
+We retain 325 modes per fluid, with transverse and streamwise mode numbers ranging from 0 to 12. Within \(R<r<3R\) a correction to each streamfunction enforces a constant value on the cylinder and, for the normal fluid, zero radial derivative there. Outside this collar the modes have their straight-channel form. Both fluids satisfy impermeability at the sidewalls and cylinder, and the normal fluid satisfies no slip. The weak momentum equation uses the simulated vortex count divided by the fluid area, \(L_0=1.57\times10^8\,\mathrm{m^{-2}}\). The equilibrium estimate at the imposed heat flux is \(3.38\times10^{10}\,\mathrm{m^{-2}}\).
 
 We integrate the normal viscous term by parts and test the momentum balance against each velocity mode. For calibration we project the 50 source snapshots onto the modes by weighted least squares at the 2076 nodes used for the weak form. The midpoint of each pair of coefficient vectors and its finite difference give 49 residuals. The first 32 determine a scale for each mode, equal to its r.m.s. residual with a lower bound of one tenth of the overall r.m.s. for that fluid. We neglect correlations between modes. For each fluid and band of orders we fit the temporal correlation at lag \(\tau\),
 \[

@@ -6,10 +6,10 @@ of individual particles relative to both fluid components. By
 evaluating the reconstructed velocities along the experimental
 trajectories in \(H\), as defined in \eqref{eq:path-sample}, we
 can separate the contributions of particle slip and preferential
-sampling to the difference in mean axial velocity between free
+sampling to the difference in mean streamwise velocity between free
 and captured particles. The velocity increments along the same
 trajectories further characterise the short-time fluctuations
-of particle motion in the axial and transverse directions.
+of particle motion in the streamwise and transverse directions.
 
 In the primary time interval, free particles travel on average
 \(6.24\,\mathrm{mm\,s^{-1}}\) faster than captured particles
@@ -30,7 +30,7 @@ the sampled normal-fluid velocity.
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{projected_cf217_contrasts.pdf}
-\caption{Differences in mean axial velocity between free and
+\caption{Differences in mean streamwise velocity between free and
 captured particles along the evaluation trajectories, calculated
 as free minus captured. The left panel compares the reconstructed
 and projected velocity fields in the independent simulation.
@@ -70,7 +70,7 @@ sampled superfluid velocity difference in the independent
 simulation exceeds both experimental estimates of \(D(W_y)\).}
 
 While the difference in mean particle velocity is predominantly
-axial, the two populations differ most clearly in their short-time
+streamwise, the two populations differ most clearly in their short-time
 transverse fluctuations. We characterise these fluctuations
 through the second-order Lagrangian velocity structure function
 at the frame interval \(\Delta t\),
@@ -82,7 +82,7 @@ at the frame interval \(\Delta t\),
  \qquad i=x,y,\quad c=F,C ,
  \label{eq:lagrangian-increments}
 \end{equation}
-where \(x\) and \(y\) denote the transverse and axial directions,
+where \(x\) and \(y\) denote the transverse and streamwise directions,
 respectively. The corresponding r.m.s. displacement error under
 the assumption of constant particle velocity is
 \(\Delta t(S_{2,x}^{c}+S_{2,y}^{c})^{1/2}\).
@@ -90,7 +90,7 @@ the assumption of constant particle velocity is
 In both experimental intervals, captured particles exhibit larger
 mean-square transverse velocity increments than free particles
 (table~\ref{tab:increments}). By contrast, the differences in the
-axial increments are small, with both uncertainty intervals
+streamwise increments are small, with both uncertainty intervals
 including zero. Thus, the distinction between the two populations
 extends beyond their mean drift along the channel to the
 directional dependence of their short-time fluctuations.
@@ -99,7 +99,7 @@ directional dependence of their short-time fluctuations.
 \centering\small
 \begin{tabular}{@{}lrr@{}}
 \toprule
-Sample & Transverse & Axial\\
+Sample & Transverse & Streamwise\\
 \midrule
 Independent simulation & \(-15.39\;[-19.31,-11.75]\) & \(-9.71\;[-12.24,-7.33]\)\\
 Unchanged state & \(-0.74\;[-2.23,0.26]\) & \(0.01\;[-0.75,0.53]\)\\
@@ -144,7 +144,7 @@ to vortex attachment alone.
 \subsection{Directional spectra and scale-dependent velocity locking}\label{sec:directional}
 
 Despite the opposing mean flows, the two fluids exhibit similar
-variations in signed axial velocity across the channel
+variations in signed streamwise velocity across the channel
 (figure~\ref{fig:profiles}). They also share much of their motion
 along the channel at long wavelengths (figure~\ref{fig:joint-spectra}).
 The component spectra alone cannot establish this correspondence.
@@ -172,7 +172,7 @@ the instantaneous streamwise average at each transverse position.
 We obtain the co-spectrum \(E_{ns}^y\) by replacing the squared
 amplitude in \eqref{eq:spectrum} with the real part of the inner
 product of the normal-fluid and superfluid Fourier coefficients. At each positive
-axial wavenumber for which \(E_n^y+E_s^y>0\),
+streamwise wavenumber for which \(E_n^y+E_s^y>0\),
 \begin{equation}
  E_w^y=E_n^y+E_s^y-2E_{ns}^y
       =(1-R^y)(E_n^y+E_s^y),\qquad
@@ -180,7 +180,7 @@ axial wavenumber for which \(E_n^y+E_s^y>0\),
  \label{eq:cancellation}
 \end{equation}
 The normalisation follows \citet{Biferale2019PRB} (their equation~20),
-with planar axial spectra replacing spherically averaged
+with one-dimensional streamwise spectra replacing spherically averaged
 three-dimensional spectra. Weighting \(R^y\) by \(E_n^y+E_s^y\)
 over a band \(B\) gives
 \begin{equation}
@@ -207,7 +207,7 @@ Simulation, reconstructed & 0.941 & 0.635 & \(-4.37\) & \(-4.42\) & \(-3.18\)\\
 \(1.45\)--\(1.55\,\mathrm s\) & 0.951 & 0.828 & \(-5.53\) & \(-5.24\) & \(-3.63\)\\
 \bottomrule
 \end{tabular}
-\caption{Band-averaged cross-correlations \(A_B\) and axial spectral
+\caption{Band-averaged cross-correlations \(A_B\) and streamwise spectral
 slopes \(p_f\) in the straight channel. The first three rows refer to
 the same simulation. We regress \(\log E_f^y\) on \(\log k_y\) over
 modes 2--6 (\(15.7\)--\(47.1\,\mathrm{cm^{-1}}\)) and average the
@@ -215,7 +215,7 @@ slopes over the three fits for each reconstruction.}
 \label{tab:joint-spectra}
 \end{table}
 
-For axial wavelengths of \(2.67\)--\(8\,\mathrm{mm}\), the primary
+For streamwise wavelengths of \(2.67\)--\(8\,\mathrm{mm}\), the primary
 reconstruction gives \(A_{1:3}=0.951\) (table~\ref{tab:joint-spectra}).
 The relative velocity thus retains only \(4.9\%\) of the summed
 spectral energy of the two fluids, compared with \(5.5\%\) in the
@@ -227,7 +227,7 @@ relative to both component spectra over modes 2--6.
 \explore{The difference between bands is consistent with the
 mechanism proposed by \citet{Khomenko2016}. Mutual friction tends
 to align the velocity fluctuations of the two fluids. As the opposing
-mean flows sweep structures past one another, those of shorter axial
+mean flows sweep structures past one another, those of shorter streamwise
 extent overlap for less time, weakening this coupling.}
 
 Both projection and inversion enhance the apparent locking
@@ -241,7 +241,7 @@ weak relative-velocity fluctuation while scarcely affecting
 each component has near-zero skill. Moreover, the mutual friction
 in \eqref{eq:residual} already damps relative motion.
 \explore{The reconstructed fields thus show evidence of velocity
-locking at long axial wavelengths, but they cannot independently
+locking at long streamwise wavelengths, but they cannot independently
 establish the role of mutual friction in producing it.}
 
 Projection and inversion also steepen both component spectra.
@@ -255,9 +255,9 @@ Molecular tagging measurements yield normal-fluid spectra that
 vary with heat flux and can be steeper than \(k^{-5/3}\) \citep{Gao2017}.
 At \(2.00\,\mathrm K\) and \(233\,\mathrm{mW\,cm^{-2}}\),
 \citet{Bao2018} reported slopes of \(-1.7\) and \(-3.0\) in ranges
-associated with the cascade and mutual friction. They probed axial
+associated with the cascade and mutual friction. They probed streamwise
 velocity at transverse separations, whereas we use both in-plane
-velocities at axial separations. This distinction matters given
+velocities at streamwise separations. This distinction matters given
 the strong directional dependence of decorrelation in counterflow
 \citep{Biferale2019,Biferale2019PRB,Lvov2022Anisotropy}.
 

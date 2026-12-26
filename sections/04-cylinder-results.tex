@@ -1,47 +1,136 @@
 % !TeX root = ../main.tex
-\subsection{Vortex attachment and the deflection of counterflow}\label{sec:cyl-results}
-The prescribed flow already turns around the cylinder. To isolate the motion inferred from the particles, we subtract this flow from both the projected simulation and the reconstruction. Figure~\ref{fig:cyl-sim-g3} shows the mean departures
-\(\delta\vect u_f=\overline{\vect u}_f-\vect u_{f,0}\) and
-\(\delta\vect w=\delta\vect u_n-\delta\vect u_s\).
-The common subtraction leaves the vector error unchanged.
+\subsection{Reconstruction of counterflow past a cylinder}\label{sec:cyl-results}
 
-The experiment supplies no attachment labels. Our principal comparison therefore averages the free and captured displacement densities with the capture probability inferred from the source simulation. In the independent simulation we can also supply the actual state at the start of each interval. Two further inversions impose free motion or capture throughout. All four treatments use the same tracks, particle groups and momentum penalty. The known-state fit also propagates the distribution of vortex geometry during uninterrupted capture (appendix~\ref{app:cyl-obs}).
+The prescribed flow already accounts for the deflection of both fluids
+around the cylinder. To identify the additional motion inferred from
+the tracks, we compare the mean departures
+\(\delta\vect u_f=\overline{\vect u}_f-\vect u_{f,0}\) and
+\(\delta\vect w=\delta\vect u_n-\delta\vect u_s\)
+in the projection and reconstruction (figure~\ref{fig:cyl-sim-g3}).
+Subtracting the same background preserves the vector error but can
+change the streamline topology.
+
+Since the experiment supplies no attachment labels, we marginalise
+over free and captured motion using the capture probability estimated
+from the source simulation. On the same simulated tracks we also
+impose either state throughout or supply the true state at the start
+of each interval. The latter calculation propagates the distribution
+of vortex geometry during uninterrupted capture
+(appendix~\ref{app:cyl-obs}). All four treatments use the same particle
+groups and momentum penalty. Although we initialised the test flow
+independently, the comparison is retrospective because errors on
+this flow informed the choice of parameterisation.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{cyl_precondition_simulation.pdf}
-\caption{Mean departures from the prescribed flow in the independent cylinder simulation. The first three columns compare the projection with reconstructions using the simulated state and marginalising over attachment. Colour gives the axial departure on a common scale within each row. White streamlines follow the in-plane departure. The final column gives the magnitude of the difference between the marginal and projected mean vectors. Velocities in \(\mathrm{mm\,s^{-1}}\) are averaged over 50 frames and, for the reconstructions, three fits. The disc marks the solid.}
+\caption{Mean departures from the prescribed flow in the cylinder
+simulation. The first three columns show the projection and the
+reconstructions with known and marginalised attachment states.
+Colour gives the streamwise component of the departure on a common scale within each row.
+White streamlines follow the mean in-plane departure. The final column
+shows the magnitude of the error in the marginal reconstruction
+relative to the projection. Velocities in \(\mathrm{mm\,s^{-1}}\)
+are averaged over 50 frames and, for the reconstructions, three fits.
+The disc marks the cylinder.}
 \label{fig:cyl-sim-g3}
 \end{figure}
 
-Marginalisation gives the smallest field errors for all three velocities, although knowledge of attachment more than halves the displacement error (table~\ref{tab:cyl-sim-g3}). The latter falls below the persistence error of \(7.29\,\mu\mathrm m\). When the state is unknown, the predictive mean can fall between two likely displacements. Even supplying the projected velocities gives a marginal error of \(13.17\,\mu\mathrm m\), close to the \(13.31\,\mu\mathrm m\) obtained after inversion. Thus the larger displacement error under marginalisation persists when the resolved flow is known (appendix~\ref{app:cyl-split}).
+In the projected normal-fluid departure, the streamlines show
+oppositely rotating cells on either side of the channel centreline. The marginal reconstruction
+reproduces this broad pattern and the circulation along the cylinder
+flanks in the superfluid departure. The streamlines differ locally,
+particularly near the cylinder. \explore{The comparison supports
+identifying regions of circulation in the experimental departures,
+but gives no quantitative bound on the positions of individual
+eddy centres.}
 
 \input{result_figures/validation_attachment}
 
-The reconstruction resolves the stronger counterflow past the flanks of the cylinder. In the annulus \(R<r\leq3R\), where \(r\) is the distance from the cylinder centre \((x_c,y_c)\), the flanks satisfy \(|x-x_c|>|y-y_c|\). The remaining points form the axial sectors. With marginalisation, the mean axial relative velocity \(w_y\) is \(82.81\,\mathrm{mm\,s^{-1}}\) on the flanks and \(46.45\,\mathrm{mm\,s^{-1}}\) in the axial sectors. The corresponding means in the projected target are \(81.89\) and \(44.64\,\mathrm{mm\,s^{-1}}\). The inversion thus resolves both the sign and the magnitude of the contrast across the annulus. The annular vector errors in appendix~\ref{app:cyl-protocol} also include the transverse motion and the spatial variation within each sector.
+Marginalisation gives the smallest field errors for all three velocities
+(table~\ref{tab:cyl-sim-g3}). Supplying the attachment state instead
+reduces the displacement error from \(13.31\) to \(6.13\,\mu\mathrm m\),
+below the persistence error of \(7.29\,\mu\mathrm m\). With unknown
+attachment, the predictive mean can lie between two likely displacements.
+With the same mixture of states, the error remains
+\(13.17\,\mu\mathrm m\) even for the projected velocities (appendix~\ref{app:cyl-split}).
 
-\subsection{Spatial scales and temporal fluctuations}\label{sec:resolved-scales}
-A large skill for the field as a whole can reflect the recovery of a nearly steady profile. We separate this contribution from variations along the flow and fluctuations in time by applying \eqref{eq:skill} to each part of the motion (appendix~\ref{app:bands}). A subscript \(1{:}3\) denotes the first three positive axial orders.
+The total velocities provide a direct test of the enhanced counterflow
+along the flanks. Let \(r\) denote the distance from the cylinder centre
+\((x_c,y_c)\). Within the annulus \(R<r\leq3R\), the flanks satisfy
+\(|x-x_c|>|y-y_c|\) and the remaining points form two sectors, one upstream and one downstream.
+In the marginal reconstruction, \(w_y\) averages
+\(82.81\,\mathrm{mm\,s^{-1}}\) on the flanks and
+\(46.45\,\mathrm{mm\,s^{-1}}\) in the combined upstream and downstream sectors. The corresponding
+projected means are \(81.89\) and \(44.64\,\mathrm{mm\,s^{-1}}\)
+(appendix~\ref{app:cyl-protocol}).
 
-The distinction between mean and fluctuating motion is clearest for the counterflow in Straight Channel (table~\ref{tab:skill}). Its mean axial profile has skill \(0.740\), whereas fluctuations about the local time mean have skill \(-0.283\). In axial modes 1--3, with wavelengths \(2.67\)--\(8\,\mathrm{mm}\), each component has skill \(0.787\). Subtracting the two fields leaves only \(65.1\%\) of the projected relative-velocity energy and gives skill \(-0.176\). Much of the motion is common to both components, so modest errors in their alignment can dominate the difference.
+\subsection{Recovery of spatial and temporal variations}\label{sec:resolved-scales}
+
+A nearly steady profile can dominate the overall skill. Applying
+\eqref{eq:skill} separately to the mean profile, streamwise variations
+and temporal fluctuations reveals a marked difference in their
+recovery (table~\ref{tab:skill}). In the straight channel, for example,
+the relative velocity has skill \(0.740\) for the mean streamwise velocity profile
+but \(-0.283\) for fluctuations about the local time mean.
 
 \input{result_figures/validation_scale}
 
-Across the channel, the lowest three orders together recover the broad variation in relative velocity (figure~\ref{fig:diagnostic}). The band has skill \(0.916\) despite an energy ratio of only \(0.545\). Individual orders within the band differ markedly in skill. In axial orders 4--12 the scores for normal, superfluid and relative velocity are \(-0.032\), \(0.014\) and \(-0.089\). In Periodic at the higher speed the two component scores in this band are 0.387 and 0.329. The range of recoverable scales therefore depends on geometry, direction and the velocity being inferred.
+The first three positive streamwise modes in the straight channel span
+wavelengths of \(2.67\)--\(8\,\mathrm{mm}\). Each fluid has skill
+\(S_{1:3}=0.787\), yet their difference has negative skill
+(\(-0.176\)). The reconstruction retains \(65.1\%\) of the projected
+relative-velocity energy in the band (\(R_{1:3}=0.651\)). This ratio
+compares squared amplitudes without regard to phase. At these
+wavelengths the two fluids share much of their motion, so small
+phase errors can substantially alter their difference. The
+cross-correlation in \S\ref{sec:directional} quantifies the motion
+shared by the two fluids within each field estimate.
+
+Recovery also depends on direction (figure~\ref{fig:diagnostic}).
+For the first three transverse modes of relative velocity the combined
+skill reaches \(0.916\), despite an energy ratio of \(0.545\) and
+considerable variation in skill between modes. In streamwise modes 4--12,
+skill is close to zero for all three velocities in the straight channel.
+The periodic flow at the higher speed retains appreciable skill in
+both components over the same mode numbers (appendix~\ref{app:bands}).
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{projected_directional_skill.pdf}
-\caption{Skill for individual spatial orders in the periodic domain and straight channel. The transform runs along \(y\) in the upper row and across \(x\) in the lower row. Both in-plane velocity components enter each score. Lines and shading give the mean and range over three fits. Zero denotes the performance of the background. The periodic speeds are in \(\mathrm{mm\,s^{-1}}\).}
+\caption{Reconstruction skill for individual streamwise (top) and transverse
+(bottom) modes. Both in-plane velocity components enter each score.
+Lines and shading give the mean and range over three fits. Zero skill
+denotes the same squared error as the prescribed flow. Periodic speeds
+are in \(\mathrm{mm\,s^{-1}}\).}
 \label{fig:diagnostic}
 \end{figure}
 
-The cylinder illustrates a different limitation. The marginal reconstruction retains \(83\%\), \(93\%\) and \(90\%\) of the projected departure energy in the normal, superfluid and relative velocities, respectively. Yet fluctuations about the local time mean account for less than \(1\%\) of each projected departure energy. The reconstructed r.m.s. fluctuation is less than \(2\%\) of its reference value for every velocity (appendix~\ref{app:cyl-protocol}). The large overall skill is therefore attributable chiefly to the spatial distribution of the mean flow.
+Around the cylinder, temporal fluctuations account for less than
+\(1\%\) of the projected departure energy in each field. The marginal
+reconstruction retains \(83\)--\(93\%\) of that total energy but less
+than \(2\%\) of the reference r.m.s. fluctuation amplitude in each case
+(appendix~\ref{app:cyl-protocol}). The high overall skill thus reflects
+the spatial distribution of the mean flow and gives little information
+about the time evolution of the circulation.
 
-Along the cylinder channel, the superfluid profile has skill \(0.985\), but the axial orders 1--3 have negative skill and carry \(2.70\) times the projected departure energy. At the same orders the counterflow has skill \(0.881\). For lines farther than \(3R\) from the cylinder axis, the corresponding skill is \(0.777\). In orders 4--12 the distinction is larger. The counterflow skill is \(0.919\) for all uninterrupted lines and \(0.218\) for those farther than \(3R\) from the axis. Much of the agreement at shorter wavelengths is thus associated with lines passing near the obstacle.
+Even the longest streamwise modes of the superfluid are poorly resolved.
+The mean profile has skill \(0.985\), yet modes 1--3 have negative
+skill and carry \(2.70\) times the projected departure energy.
+For the relative velocity, much of the agreement at shorter wavelengths
+comes from lines passing close to the obstacle. Restricting the analysis
+to lines farther than \(3R\) from the cylinder axis reduces the skill
+from \(0.919\) to \(0.218\) in modes 4--12, compared with a reduction
+from \(0.881\) to \(0.777\) in modes 1--3.
 
-\subsection{Slip and the flow sampled along particle paths}\label{sec:joint-statistics}
-A particle population may visit a restricted part of the flow. A small field error averaged over the channel therefore need not imply a small error along its tracks. We test the velocities sampled by particles in \(H\), whose displacements entered neither the field updates nor iterate selection. Each observed displacement gives a secant velocity \(\vect v_{p,j}=(\vect x_{p,j+1}-\vect x_{p,j})/\Delta t\), with \(\Delta t\) the frame interval. For the fitted fields we average the fluid velocities at its endpoints,
+\subsection{Particle slip and Lagrangian sampling}\label{sec:joint-statistics}
+
+A particle population may visit only a small part of the channel.
+To assess the accuracy of the velocities sampled by each population,
+we evaluate the fields along the trajectories in \(H\). For each
+particle velocity
+\(\vect v_{p,j}=(\vect x_{p,j+1}-\vect x_{p,j})/\Delta t\), we average
+the fluid velocities at the two observed endpoints,
 \begin{equation}
  \vect U_{f,pj}=\tfrac12\left[
  \widehat{\vect u}_f(\vect x_{p,j},t_j)+
@@ -49,22 +138,42 @@ A particle population may visit a restricted part of the flow. A small field err
  \vect W_{pj}=\vect U_{n,pj}-\vect U_{s,pj}.
  \label{eq:path-sample}
 \end{equation}
-We apply the same operation to the projected and prescribed fields. Sampling uses both observed endpoints and is retrospective. The prediction in \S\ref{sec:particle-prediction} uses only earlier positions and the specified class. For a scalar \(b\), define the free-minus-captured contrast \(D(b)=\langle b\rangle_{H,F}-\langle b\rangle_{H,C}\), weighting particles equally within each class. Then
+We sample the projected and prescribed fields identically. This
+retrospective comparison uses the final position excluded from the
+prediction in \S\ref{sec:particle-prediction}. With equal weights for
+particles within each class, the free-minus-captured difference
+\(D(b)=\langle b\rangle_{H,F}-\langle b\rangle_{H,C}\) satisfies
 \begin{equation}
  D(v_{p,y})=D(U_{n,y})+D(v_{p,y}-U_{n,y}),\qquad
  D(W_y)=D(U_{n,y})-D(U_{s,y}).
  \label{eq:path-contrast}
 \end{equation}
-The first identity separates sampling of the normal flow from slip. The second isolates the part of the sampling difference that survives subtraction of the superfluid velocity. We resample complete particle identities jointly across classes to obtain conditional intervals (appendix~\ref{app:path-statistics}).
 
-In the periodic flows the mean axial particle velocities differ by \(1.28\) and \(3.44\,\mathrm{mm\,s^{-1}}\) at the lower and higher speeds. Yet the corresponding contrasts in projected counterflow are only \(0.027\) and \(0.050\,\mathrm{mm\,s^{-1}}\), with both particle intervals including zero. The fitted values are \(0.006\) and \(0.029\,\mathrm{mm\,s^{-1}}\). Distinct particle velocities can thus coexist with nearly equal mean counterflow along the paths.
+In the straight-channel simulation, free particles travel
+\(7.08\,\mathrm{mm\,s^{-1}}\) faster on average along the channel than
+captured particles. In the projected reference, slip relative to the
+normal fluid accounts for \(6.45\,\mathrm{mm\,s^{-1}}\) of this difference.
+The two populations sample normal-fluid velocities that differ by
+only \(0.63\,\mathrm{mm\,s^{-1}}\).
+The reconstruction closely reproduces both contributions, giving
+\(6.43\) and \(0.65\,\mathrm{mm\,s^{-1}}\), respectively.
 
-In the independent straight-channel simulation the free particles travel \(7.08\,\mathrm{mm\,s^{-1}}\) faster yet sample weaker counterflow. Projection changes \(D(W_y)\) from \(-1.80\) to \(-1.99\,\mathrm{mm\,s^{-1}}\). The imposed flow gives \(+0.50\,\mathrm{mm\,s^{-1}}\). The inferred contrast has the correct sign but a much smaller magnitude, \(-0.24\,\mathrm{mm\,s^{-1}}\), with a \(95\%\) particle interval of \([-0.52,0.01]\,\mathrm{mm\,s^{-1}}\).
+For the superfluid, however, the difference between the velocities
+sampled by the two populations is \(2.61\,\mathrm{mm\,s^{-1}}\) in the
+projection and only \(0.89\,\mathrm{mm\,s^{-1}}\) in the reconstruction.
+The point estimate of \(D(W_y)\) thus has the correct sign but a much
+smaller magnitude, \(-0.24\,\mathrm{mm\,s^{-1}}\)
+compared with \(-1.99\,\mathrm{mm\,s^{-1}}\) in the projection.
+Resampling particles gives a conditional \(95\%\) interval of
+\([-0.52,0.01]\,\mathrm{mm\,s^{-1}}\) for the estimate. Sampling the
+projected mean profiles alone gives \(-1.96\,\mathrm{mm\,s^{-1}}\),
+indicating that the distribution of paths across the channel accounts
+for most of this contrast (appendix~\ref{app:path-statistics}).
 
-Separating the component velocities localises the discrepancy. The fitted normal-velocity contrast is \(0.65\,\mathrm{mm\,s^{-1}}\), close to the projected \(0.63\,\mathrm{mm\,s^{-1}}\). The associated slip contrasts are 6.43 and \(6.45\,\mathrm{mm\,s^{-1}}\). By comparison, the inferred superfluid contrast is only \(0.89\,\mathrm{mm\,s^{-1}}\) against a projected \(2.61\,\mathrm{mm\,s^{-1}}\). The simulation thus supports estimating the contribution of slip relative to the normal fluid more strongly than the difference in counterflow sampled by the two populations.
-
-Sampling the projected mean profiles alone gives \(D(W_y)=-1.96\,\mathrm{mm\,s^{-1}}\), close to the contrast in the time-dependent fields. Restricting both classes to the 75 particles observed in both states reduces the projected contrast to \(-0.37\,\mathrm{mm\,s^{-1}}\) with a \(95\%\) interval of \([-1.08,0.07]\,\mathrm{mm\,s^{-1}}\). The corresponding fitted contrast is \(0.09\,[-0.03,0.21]\,\mathrm{mm\,s^{-1}}\) (appendix~\ref{app:path-statistics}). The distribution of paths across the channel thus contributes substantially to the contrast between the full populations.
-
-Around the cylinder the simulated free particles travel \(25.34\,\mathrm{mm\,s^{-1}}\) faster than the captured particles along \(y\). The difference in sampled normal velocity accounts for only \(3.67\,\mathrm{mm\,s^{-1}}\) in the projection and \(3.30\,\mathrm{mm\,s^{-1}}\) in the marginal reconstruction. The correlation of axial particle velocity with the normal velocity sampled along the paths is \(0.734\) in the marginal reconstruction and \(0.739\) in the projection. Both the projected and marginal fields give \(D(W_y)=1.43\,\mathrm{mm\,s^{-1}}\) to the precision quoted. For the marginal fit the simulated labels enter only when we form these contrasts.
-
-The straight-channel experiment allows the same decomposition using the supplied particle classes. Without independent attachment labels in the cylinder experiment we can instead compare the flow sampled by the entire population under different assumptions about capture.
+These tests guide the interpretation of the experiments in
+\S\ref{sec:experiment}. In the straight channel the tracks constrain
+the mean profiles and the contribution of slip more closely than
+the difference in counterflow sampled by the two populations.
+Around the cylinder the strongest evidence concerns the mean
+redistribution of counterflow along the flanks. The detailed geometry
+and persistence of individual eddies remain less certain.
