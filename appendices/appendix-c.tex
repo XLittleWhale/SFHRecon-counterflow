@@ -121,13 +121,49 @@ Nyquist modes. With this normalisation,
 is kinetic energy per unit mass of component \(f\). The zero mode contains the instantaneous average along \(y\).
 For relative velocity the integral gives half the mean-square velocity difference. In the straight channel we compute the real cross term directly from the complex coefficients and verify \eqref{eq:cancellation} against the spectrum of the pointwise difference. Except in the cylinder the background is independent of \(y\), so positive-mode energy ratios coincide with departure energy ratios. For the cylinder we obtain the cross term from the spectra of the two velocities and their pointwise difference by \eqref{eq:cancellation}. These spectra include the prescribed deflection, whereas skill uses departures from it.
 
-In the transverse direction we use a Fourier transform in the periodic domain, a type-I cosine transform on wall-inclusive meshes, and a type-II cosine transform on the cell-centred grid in the cylinder experiment. The cosine wavenumber spacing is \(\pi/W\). We normalise each transform so that the sum over all modes, including zero, equals half the mean-square speed under the corresponding quadrature. Positive-mode spectra retain the mean profile where it varies in the transform direction. Temporal fluctuations are calculated by removing the local time mean. In Cylinder we use uninterrupted lines, with 634 axial columns in simulation and 72 in the recording. For all geometries we fit \(\log E\) against \(\log k\) with an intercept and equal weights for positive modes in the stated interval. In tables~\ref{tab:joint-spectra} and~\ref{tab:cyl-slopes} we average slopes computed separately for each fit. The plotted lines average the spectra themselves. For the cylinder we evaluate \eqref{eq:cancellation} separately in each fit before averaging. The transverse comparison uses the same expression with cosine coefficients and their respective quadrature weights.
+In the transverse direction we use a Fourier transform in the periodic domain, a type-I cosine transform on wall-inclusive meshes, and a type-II cosine transform on the cell-centred grid in the cylinder experiment. The cosine wavenumber spacing is \(\pi/W\). We normalise each transform so that the sum over all modes, including zero, equals half the mean-square speed under the corresponding quadrature. Positive-mode spectra retain the mean profile where it varies in the transform direction. Temporal fluctuations are calculated by removing the local time mean. In Cylinder we use uninterrupted lines, with 634 axial columns in simulation and 72 in the recording. For all geometries we fit \(\log E\) against \(\log k\) with an intercept and equal weights for positive modes in the stated interval. In tables~\ref{tab:joint-spectra} and~\ref{tab:cyl-slopes} we average slopes computed separately for each fit. The plotted lines average the spectra themselves. For the cylinder we evaluate \eqref{eq:band-locking} separately in each fit before averaging. The transverse comparison uses the same expression with cosine coefficients and their respective quadrature weights.
+
+For axial modes 4--12 in the straight channel, the combined skill
+\eqref{eq:skill} is \(-0.032\), \(0.014\) and \(-0.089\) for the
+normal, superfluid and relative velocities, respectively. In the
+periodic flow at \(U=4.0\,\mathrm{mm\,s^{-1}}\), the corresponding
+normal and superfluid values are \(0.387\) and \(0.329\). We sum the
+squared errors in the numerator and denominator of \eqref{eq:skill}
+separately over the modes before taking their ratio.
 
 The slopes in table~\ref{tab:cyl-slopes} use the same line selection as figure~\ref{fig:cyl-scales}. Orders 4--8 allow comparison at intermediate wavelengths, while orders 7--12 reach the largest retained axial order. These intervals overlap. For example, in the experiment the slope of the relative-velocity spectrum is \(-4.42\) over orders 4--8 and \(-3.75\) over orders 7--12. The transverse normal-fluid measurements of \citet{Bao2018} concern a different direction, velocity and geometry.
 
 \input{result_figures/cyl_precondition_slopes}
 
 \subsection{Sampling along particle paths}\label{app:path-statistics}
-Around the cylinder we evaluate the velocity modes directly at both measured endpoints. In Straight Channel we interpolate linearly in time and bilinearly in space, extending the fields periodically in \(y\). Equation~\eqref{eq:path-sample} uses both measured endpoints, whereas the prediction law extrapolates from earlier positions.
+Around the cylinder we evaluate the velocity modes directly at both measured endpoints. In the straight channel we interpolate linearly in time and bilinearly in space, extending the fields periodically in \(y\). Equation~\eqref{eq:path-sample} uses both measured endpoints, whereas the prediction law extrapolates from earlier positions.
 
 For contrasts between classes we resample the union of particle identities in \(H\) 10\,000 times. Each shared identity has the same multiplicity in both classes, with the denominator determined separately by class. We use the same draw for all fields and take the 2.5th and 97.5th percentiles of the fit-averaged contrast. For the restricted comparison we resample only identities represented in both classes. The intervals condition on the supplied labels and fitted fields and exclude between-flow uncertainty.
+
+The periodic simulations illustrate the distinction between particle
+drift and sampling in \eqref{eq:path-contrast}. At the lower and higher
+speeds, respectively, the differences in mean axial particle velocity
+are \(1.28\) and \(3.44\,\mathrm{mm\,s^{-1}}\), whereas the differences
+in sampled counterflow are only \(0.027\) and \(0.050\,\mathrm{mm\,s^{-1}}\)
+in the projection. Both conditional \(95\%\) intervals include zero. The corresponding
+reconstructed values are \(0.006\) and \(0.029\,\mathrm{mm\,s^{-1}}\).
+
+In the straight-channel simulation, projection changes \(D(W_y)\)
+from \(-1.80\) to \(-1.99\,\mathrm{mm\,s^{-1}}\). The prescribed
+flow gives the opposite sign (\(+0.50\,\mathrm{mm\,s^{-1}}\)).
+Restricting the comparison to the 75 particles observed in both
+states reduces the projected difference to
+\(-0.37\,\mathrm{mm\,s^{-1}}\), with a conditional \(95\%\) interval
+of \([-1.08,0.07]\,\mathrm{mm\,s^{-1}}\). The reconstruction gives
+\(0.09\,\mathrm{mm\,s^{-1}}\) with an interval of
+\([-0.03,0.21]\,\mathrm{mm\,s^{-1}}\).
+
+For the cylinder simulation with marginalised attachment, we use the
+simulated labels only to compare the two populations after reconstruction. Free
+particles travel \(25.34\,\mathrm{mm\,s^{-1}}\) faster along the
+channel. The sampled normal velocity accounts for
+\(3.67\,\mathrm{mm\,s^{-1}}\) of this difference in the projection
+and \(3.30\,\mathrm{mm\,s^{-1}}\) in the reconstruction. Its correlation
+with axial particle velocity is \(0.739\) and \(0.734\), respectively.
+Both fields give \(D(W_y)=1.43\,\mathrm{mm\,s^{-1}}\) to the precision
+quoted. The cylinder experiment supplies no corresponding labels.
