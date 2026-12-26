@@ -1,0 +1,23 @@
+% !TeX program = xelatex
+\documentclass[11pt]{article}
+\newif\ifchinese
+\chinesefalse
+\input{config/preamble}
+\input{config/macros}
+\input{frontmatter/metadata}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\makeatletter
+\let\papertitle\@title
+\makeatother
+\title{\large Supplementary material for\\[5pt]\LARGE\papertitle}
+\begin{document}
+\maketitle
+\input{supplement/simulation}
+\input{supplement/training}
+\input{supplement/selection}
+\input{supplement/comparisons}
+\input{supplement/computing}
+\bibliographystyle{jfm}
+\bibliography{references}
+\end{document}

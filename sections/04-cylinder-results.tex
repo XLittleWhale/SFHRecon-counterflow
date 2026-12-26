@@ -53,7 +53,11 @@ reduces the displacement error from \(13.31\) to \(6.13\,\mu\mathrm m\),
 below the persistence error of \(7.29\,\mu\mathrm m\). With unknown
 attachment, the predictive mean can lie between two likely displacements.
 With the same mixture of states, the error remains
-\(13.17\,\mu\mathrm m\) even for the projected velocities (appendix~\ref{app:cyl-split}).
+\(13.17\,\mu\mathrm m\) even for the projected velocities
+(appendix~\ref{app:cyl-split}). Thus the loss of predictive accuracy
+under marginalisation is already present when the resolved flow is
+known. Ranking the reconstructions by displacement error alone would
+favour a different treatment of attachment.
 
 The total velocities provide a direct test of the enhanced counterflow
 along the flanks. Let \(r\) denote the distance from the cylinder centre
@@ -62,8 +66,7 @@ along the flanks. Let \(r\) denote the distance from the cylinder centre
 In the marginal reconstruction, \(w_y\) averages
 \(82.81\,\mathrm{mm\,s^{-1}}\) on the flanks and
 \(46.45\,\mathrm{mm\,s^{-1}}\) in the combined upstream and downstream sectors. The corresponding
-projected means are \(81.89\) and \(44.64\,\mathrm{mm\,s^{-1}}\)
-(appendix~\ref{app:cyl-protocol}).
+projected means are \(81.89\) and \(44.64\,\mathrm{mm\,s^{-1}}\).
 
 \subsection{Recovery of spatial and temporal variations}\label{sec:resolved-scales}
 
@@ -168,7 +171,11 @@ Resampling particles gives a conditional \(95\%\) interval of
 \([-0.52,0.01]\,\mathrm{mm\,s^{-1}}\) for the estimate. Sampling the
 projected mean profiles alone gives \(-1.96\,\mathrm{mm\,s^{-1}}\),
 indicating that the distribution of paths across the channel accounts
-for most of this contrast (appendix~\ref{app:path-statistics}).
+for most of this contrast. Restricting the comparison to the 75
+particles observed in both states reduces the projected difference
+to \(-0.37\,\mathrm{mm\,s^{-1}}\), with an interval that includes
+zero (appendix~\ref{app:path-statistics}). The contrast thus depends
+on which particles sample the flow.
 
 These tests guide the interpretation of the experiments in
 \S\ref{sec:experiment}. In the straight channel the tracks constrain

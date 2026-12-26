@@ -1,0 +1,97 @@
+% !TeX root = ../supplementary.tex
+
+\section{Numerical simulation parameters}\label{supp:simulation}
+We use the notation of the main article. The nominal normal-fluid
+speed \(U\) sets the velocity scale, \(\delta_0=1\,\mathrm{ms}\)
+is the internal time step of the observation model and \(n,s\)
+denote the normal and superfluid components. The time step of the
+vortex simulation is much shorter than \(\delta_0\).
+
+\subsection{Material properties and vortex integration}
+
+We give the parameters of the periodic and straight-channel simulations first. At \(2\,\mathrm K\) the component densities, normal-fluid viscosity and mutual-friction coefficients are
+\(\rho_n=80.315\) and \(\rho_s=65.303\,\mathrm{kg\,m^{-3}}\),
+\(\mu_n=1.4032\times10^{-6}\,\mathrm{Pa\,s}\),
+\(\alpha=0.28089\) and \(\alpha'=-2.0682\times10^{-4}\).
+The entropy used in the heat-flux relation is
+\(s_{\rm He}=997.97\,\mathrm{J\,kg^{-1}\,K^{-1}}\).
+Gravity acts in the negative \(y\)-direction at \(9.81\,\mathrm{m\,s^{-2}}\).
+
+The point-vortex calculation uses the same bilinear weights to deposit
+circulation on the grid and to interpolate the velocity back to each
+vortex. Two Gaussian convolutions serve different purposes. The first
+regularises the circulation at the grid scale \(h\) when computing the induced velocity. The second averages circulation and vortex count over the mean
+intervortex spacing \(\ell=(|\Omega|/N_v)^{1/2}\) for the friction law,
+where \(|\Omega|\) is the fluid area and \(N_v\) the number of vortices. The correction for a pinned vortex is given in appendix~A of the main article.
+
+In the periodic domain we invert the Laplacian in Fourier space on a
+\(1024^2\) grid, evaluate normal advection pseudospectrally and de-alias its
+Fourier modes. The core width is 1.5 grid spacings. A fourth-order
+Runge--Kutta step advances normal vorticity and point positions together
+with \(\Delta t=20\,\mu\mathrm s\). In the channel, 1024 cross-stream
+intervals include both walls (1025 nodes), and 512 nodes cover the periodic
+direction. We differentiate spectrally in \(y\) and use second-order finite
+differences in \(x\). Even extension across the walls conserves the deposited
+weight during Gaussian smoothing (velocity core width \(23.44\,\mu\mathrm m\)).
+Odd extension enforces a homogeneous Dirichlet condition in the perturbation
+streamfunction solve. Thom wall vorticity enforces the normal-fluid wall
+condition. At each stage the uniform superfluid offset compensates the
+discrete flux of the induced field. The channel solver uses 1112 Runge--Kutta steps per
+camera interval (\(\Delta t=4.996\,\mu\mathrm s\)).
+
+We represent vortex loss and renewal by removing nearby points of opposite sign and reinserting them with their original signs. The channel solver tests at every step with separation threshold
+\(\ell/32\) and also reinserts a point that comes within \(\ell/64\) of a
+wall. Every fifth step we test whether a free particle can capture an available point within \(a_p\). Removal of the attached point releases
+the particle. Wall reflections retain one particle radius of clearance.
+The reference solver advances the drag and transverse velocity terms by a
+trapezoidal step. It integrates the anchor equation analytically with the
+local velocity and tension frozen, then corrects the force at the midpoint.
+
+The range of bending in the simulated training data follows from the assumed anchor geometry. The anchor height is \(h_a=1.75a_p\). After advancing the anchor, its
+projected offset is limited to \(\sqrt{(2.5a_p)^2-h_a^2}\), so that
+the distance from the particle to either anchor stays within \(2.5a_p\).
+The outer cutoff \(\ell_v\) is the mean intervortex spacing at initialisation
+of the particle model. The microscopic radius
+\(a_0=10^{-10}\,\mathrm m\) enters the line tension and anchor mass. The much larger grid width \(h\) regularises the induced velocity.
+
+\subsection{Spatial projection and calibration of the momentum equations}
+For the straight-channel training projection we interpolate velocities onto 34 Gauss--Legendre nodes across the channel and 52 equally spaced nodes along the channel. The evaluation mesh samples every sixteenth node of the \(1025\times512\) simulation grid along each coordinate. For the independent target the r.m.s. differences between projections using these two quadratures are 0.527, 0.474 and \(0.597\,\mathrm{mm\,s^{-1}}\) for normal, superfluid and relative velocity, respectively. The Cylinder camera grid contains \(80\times84\) cells.
+
+The periodic estimate uses 95 one-millisecond increments from each of
+the seven training speeds in \S\ref{app:training}. Each
+increment is the difference between the projected reference state and
+a one-step prediction from the preceding reference state under the
+periodic calibration model. The periodic zero-lag covariance
+\(C_{\rm per}\) is diagonal, with one variance for each Fourier shell
+\(k=\max(|m_x|,|m_y|)\) and fluid. For the normal fluid we average the
+squared increments over time and shell members. For the superfluid we
+first subtract each coefficient's time mean. At an intermediate speed
+we interpolate the log variance linearly in \(\log U\).
+
+For the normal component the correlation between two increments in the
+same Fourier coefficient is modelled by
+\begin{equation}
+ T_g(t,t')=(1-\eta_g)\exp[-(t-t')^2/(2\tau_g^2)]
+                     +\eta_g\mathbf 1_{\{t=t'\}} .
+ \label{eq:timekernel}
+\end{equation}
+The correlation time \(\tau_g\) and white-variance fraction \(\eta_g\)
+were selected per shell by Gaussian likelihood over complete increment
+sequences, giving each training speed equal weight. Shells 1--4 give
+\((\tau_g,\eta_g)=(10\,\mathrm{ms},0.10)\) and shells 5--12 give
+\((5\,\mathrm{ms},0.03)\). The superfluid model takes increments at
+distinct times to be independent.
+
+For each fluid let \(\mathsf P\) take the weighted least-squares
+projection of the source Fourier velocity onto the normalised wall
+modes. The source modes retain their \(10\,\mathrm{mm}\) period when
+evaluated at physical channel coordinates. The transferred zero-lag
+covariance is \(C_0=\mathsf P C_{\rm per}\mathsf P^{\mathsf T}\).
+At nonzero lag each normal-fluid shell contributes its projected
+covariance multiplied by \eqref{eq:timekernel}.
+
+For the cylinder we integrate the normal viscous term by parts and test the momentum balance against each velocity mode. For calibration we project the 50 source snapshots onto the modes by weighted least squares at the 2076 nodes used for the weak form. The midpoint of each pair of coefficient vectors and its finite difference give 49 residuals. The first 32 determine a scale for each mode, equal to its r.m.s. residual with a lower bound of one tenth of the overall r.m.s. for that fluid. We neglect correlations between modes. For each fluid and band of orders we fit the temporal correlation at lag \(\tau\),
+\[
+ K(\tau)=(1-\eta)\exp[-\tau^2/(2\tau_c^2)]+\eta\,\mathbf{1}_{\tau=0}.
+\]
+The band index \(h_i\) is the larger of the two orders of mode \(i\). In bands 0--4, 5--8 and 9--12 the normal fluid has \((\tau_c,\eta)=(5\,\mathrm{ms},0.03)\). For the superfluid \(\tau_c=1\,\mathrm{ms}\) and \(\eta\) is \(0.60,0.60,0.30\), respectively. The whitened r.m.s. residuals over the remaining 17 intervals are 0.728 and 1.024 for the normal fluid and superfluid.

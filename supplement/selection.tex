@@ -1,0 +1,51 @@
+% !TeX root = ../supplementary.tex
+
+\section{Particle selection and data partition}\label{app:training}
+\subsection{Simulated trajectories}
+
+The seven periodic training speeds were \(0.5,1,2,2.5,3,5,8.5\,\mathrm{mm\,s^{-1}}\). Each supplied one flow and 306 training particles, yielding 196\,988 intervals and 105\,888 captured transitions in total. Several speeds share a random seed, so exclusion of a speed from training does not establish independent initialisation. The original fields were advanced at \(20\,\mu\mathrm s\) in Periodic and approximately \(5\,\mu\mathrm s\) in Straight Channel and Cylinder. The 101 saved Periodic frames span \(100\,\mathrm{ms}\). The initial coherent fraction was 0.02 at \(0.5,1,1.5,2,2.5,5\) and zero at \(3,4,6.5,8.5\,\mathrm{mm\,s^{-1}}\). The records do not specify the spin-up duration for every periodic flow.
+
+At \(6.5\,\mathrm{mm\,s^{-1}}\), particle identities with remainders 2, 3 or 4 modulo five supplied probability calibration. The separate set of 103 validation particles (9034 intervals) had remainder 1. Trials of \(10^{-4},3\times10^{-4},10^{-3}\) over 30 updates on this flow set the learning rates separately for each temporal representation.
+
+Table~\ref{tab:splits} lists eligible target intervals. We assign particles by the remainder of their identifier modulo five. In each simulated target, remainders 3 and 4 define \(I\), 1 defines \(V\) and 0 defines \(H\). Remainder 2 is unused. Identifiers are local to each simulation.
+
+In each confined source flow, remainders 3 and 4 define training, 1 selection, 2 calibration and 0 testing. In this order the straight-channel source simulation (seed 261323) supplies 8125, 4049, 4070 and 4095 eligible intervals, including 352, 184, 155 and 173 free intervals. Of the 103 test particles, 67 contribute free intervals and all contribute captured intervals. The small number of free intervals limits calibration in this state. The independent target uses seed 262323. The cylinder source (seed 262016) supplies 8902, 4512, 4453 and 4501 intervals in the same order. The independent target uses seed 262017.
+
+\begin{table}[tbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & \(I\) & \(V\) & \(H\)\\
+\midrule
+Periodic 1.5 &204/19261&103/9723&103/9725\\
+Periodic 4.0 &204/18724&103/9434&103/9438\\
+Channel target &204/8042&103/4064&103/4038\\
+Channel, \(1.85\,\mathrm s\) &103/419&58/253&58/224\\
+Channel, \(1.45\,\mathrm s\) &115/515&59/211&46/190\\
+Cylinder target &204/8903&103/4466&103/4489\\
+Cylinder experiment &255/1021&121/489&143/585\\
+\bottomrule
+\end{tabular}
+\caption{Numbers of particles and eligible intervals (particles/intervals) for field fitting (\(I\)), iterate selection (\(V\)) and evaluation (\(H\)). Periodic speeds are in \(\mathrm{mm\,s^{-1}}\) and times indicate window starts. The same cylinder tracks enter all comparisons of attachment.}
+\label{tab:splits}
+\end{table}
+
+\subsection{Experimental trajectories}
+We derive particle velocities from successive planar coordinates and the frame interval, using pixel sizes of \(12.65\,\mu\mathrm m\) in the straight channel and \(30\,\mu\mathrm m\) around the cylinder. For the channel we lack the temporal support of the classifier, the illuminated sheet thickness, the size distribution of the particles and independent estimates of localisation error. The free and captured classes refer to the supplied classification throughout the experimental analysis.
+
+In the \(217\,\mathrm{mW\,cm^{-2}}\) recording, 6313 of 7051 identities change class. Splitting at gaps and class changes and requiring at least three frames leaves 14\,259 segments. Selection of the later window (\(1.85\)--\(1.95\,\mathrm s\)) maximises the minimum class count across identity groups before considering coverage. It includes counts in \(H\) and pools remainders 2--4, although group 2 is omitted from the subsequent reconstruction. For the primary window (\(1.45\)--\(1.55\,\mathrm s\)) we maximise the smaller class count in the fitting set alone, resolving ties by total class counts, interval count and then earliest start. The two windows have one held-out identity in common.
+
+For the cylinder experiment, the physical and spatial scales were
+calibrated using the experimental conditions reported by
+\citet{ZhangVanSciver2005} and the corresponding experimental
+parameters supplied by T.~Zhang and S.~W.~Van~Sciver.
+Coverage by the fitting particles determines the reconstruction
+window. The likelihood uses the last two displacements of each
+eligible history. Of 241\,915 positions in the corresponding
+trajectory export, 209\,153 occur in the supplied filtered data.
+Among candidate starting positions with two successive intervals,
+the median forward speeds for retained and omitted points are
+29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively.
+This difference indicates a potential sampling bias when comparing
+the experimental and simulated particle populations.

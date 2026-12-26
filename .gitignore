@@ -1,6 +1,7 @@
 # Compiled manuscripts only. PDF figures are source assets.
 /main.pdf
 /main_clean.pdf
+/supplementary.pdf
 /note.pdf
 /note_clean.pdf
 *.aux

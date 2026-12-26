@@ -1,0 +1,60 @@
+% !TeX root = ../supplementary.tex
+
+\section{Additional quantitative comparisons}\label{supp:comparisons}
+\subsection{Displacement prediction and projection error}
+We report r.m.s. displacement errors for particles excluded from
+field fitting and iterate selection. Converting the negative log
+density of a displacement scaled by \(U\delta_0\) to the negative
+log density in micrometre coordinates adds
+\(2\log(U\delta_0/1\,\mu\mathrm m)\) per two-dimensional observation.
+The coverage refers to a joint \(90\%\) prediction region.
+
+In the straight-channel source test set, 67 of the 103 particles contribute 173 free steps, and all 103 contribute 3922 captured steps. With projected velocities the calibrated law gives r.m.s. errors of 14.22 and \(18.49\,\mu\mathrm m\) and coverage of \(86.5\%\) and \(88.3\%\), respectively.
+
+For the independent simulation we hold the observation law fixed and
+change only the resolution of the supplied velocities. Interpolating the original mesh gives free and captured errors of 7.57 and \(17.91\,\mu\mathrm m\). Projection at the training quadrature nodes gives 10.32 and \(20.07\,\mu\mathrm m\). The evaluation-grid projection gives 10.20 and \(19.35\,\mu\mathrm m\).
+
+For the reconstructed normal, superfluid and relative velocities,
+the mean total errors on the original channel mesh are 2.445, 3.569
+and \(3.459\,\mathrm{mm\,s^{-1}}\), respectively.
+
+At the two experimental positions \(x=1\) and \(15\,\mathrm{mm}\) the reconstructed streamwise velocities of the normal fluid are \(7.01\) and \(5.96\,\mathrm{mm\,s^{-1}}\) in the primary window and \(6.08\) and \(4.99\,\mathrm{mm\,s^{-1}}\) in the later window. Their mean defines the near-wall value used in the centreline contrast.
+
+For flow past the cylinder with the projected source flow and known states, the test particles give an r.m.s. displacement error of \(5.79\,\mu\mathrm m\) and coverage of \(95.6\%\). On the independent realisation the corresponding values are \(6.05\,\mu\mathrm m\) and \(94.6\%\). With marginalisation the error on the
+projected independent flow is \(13.17\,\mu\mathrm m\). The whole-domain errors of the marginal reconstructions span \(2.96\)--\(3.02\), \(1.74\)--\(1.98\) and \(3.41\)--\(3.62\,\mathrm{mm\,s^{-1}}\) for the normal, superfluid and relative velocities.
+
+\subsection{Sampling along trajectories}
+We write \(D\) for the free-minus-captured population difference
+and \(W_y\) for the streamwise relative velocity averaged over
+the observed endpoints of a particle step. Each particle receives
+equal weight within its class. Around the cylinder we evaluate the
+velocity modes directly at both observed endpoints.
+
+The periodic simulations illustrate the distinction between particle
+drift and sampling. At \(U=1.5\) and \(4.0\,\mathrm{mm\,s^{-1}}\), respectively, the differences in mean streamwise particle velocity
+are \(1.28\) and \(3.44\,\mathrm{mm\,s^{-1}}\), whereas the differences
+in sampled counterflow are only \(0.027\) and \(0.050\,\mathrm{mm\,s^{-1}}\)
+in the projection. Both conditional \(95\%\) intervals include zero. The corresponding
+reconstructed values are \(0.006\) and \(0.029\,\mathrm{mm\,s^{-1}}\).
+
+For the cylinder simulation with marginalised attachment, we use the
+simulated labels only to compare the two populations after reconstruction. Free
+particles travel \(25.34\,\mathrm{mm\,s^{-1}}\) faster along the
+channel. The sampled normal velocity accounts for
+\(3.67\,\mathrm{mm\,s^{-1}}\) of this difference in the projection
+and \(3.30\,\mathrm{mm\,s^{-1}}\) in the reconstruction. Its correlation
+with streamwise particle velocity is \(0.739\) and \(0.734\), respectively.
+Both fields give \(D(W_y)=1.43\,\mathrm{mm\,s^{-1}}\) to the precision
+quoted. The cylinder experiment supplies no corresponding labels.
+
+\subsection{Cylinder flow and spectral slopes}
+
+We use coordinates relative to the lower left corner of the image, with the cylinder centred at \((10,10.5)\,\mathrm{mm}\). In the experimental reconstruction, the mean streamwise velocities \((u_{n,y},u_{s,y})\) are \((39.50,-43.23)\,\mathrm{mm\,s^{-1}}\) on the flanks and \((19.63,-33.15)\,\mathrm{mm\,s^{-1}}\) in the combined upstream and downstream sectors. We compute the contrast in each fit before rounding.
+
+We locate elliptic centres of the time-averaged velocity departures
+from the prescribed flow as described in appendix~C, using cell
+widths of \(0.25\) and \(0.125\,\mathrm{mm}\). For the normal-fluid departure averaged over the fits the downstream centres are at \((4.58,17.23)\) and \((14.79,16.70)\,\mathrm{mm}\). Below the cylinder the mean normal-fluid departure has a centre at \((2.71,8.24)\,\mathrm{mm}\). A second centre of opposite rotation occurs near \((7.5,8.4)\,\mathrm{mm}\) in two individual fits. Both lie on the left of the cylinder axis. The upper superfluid departure centres in the mean are at \((6.72,16.91)\) and \((13.53,12.82)\,\mathrm{mm}\). Both grids give these locations. For the total normal velocity the two remaining centres lie near the left wall, at \(x=1.06\) and \(2.06\,\mathrm{mm}\). The total superfluid velocity includes local reversals, with a maximum streamwise velocity of \(31.3\,\mathrm{mm\,s^{-1}}\) on the finer grid. In the average over fits, the upper centres of the total superfluid field lie to the left of the cylinder axis. Refinement tests the search on the same fields and supplies no additional observations.
+
+The slopes in table~\ref{tab:cyl-slopes} use only streamwise lines that do not intersect the cylinder. Orders 4--8 allow comparison at intermediate wavelengths, while orders 7--12 reach the largest retained streamwise mode number. These intervals overlap. For example, in the experiment the slope of the relative-velocity spectrum is \(-4.42\) over orders 4--8 and \(-3.75\) over orders 7--12. The transverse normal-fluid measurements of \citet{Bao2018} concern a different direction, velocity and geometry.
+
+\input{result_figures/cyl_precondition_slopes}

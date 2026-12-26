@@ -1,0 +1,52 @@
+% !TeX root = ../supplementary.tex
+
+\section{Computational cost and implementation details}
+\label{supp:cost}
+
+Table~\ref{tab:origins} distinguishes physical inputs from parameters estimated in a source flow and choices that control the fit.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}p{.26\linewidth}p{.67\linewidth}@{}}
+\toprule
+Origin & Quantities and role\\
+\midrule
+Thermodynamics & Heat flux, component densities and entropy set the nominal velocities.\\
+Particle model & Particle radius and density set the response time. The anchor geometry and the two-sign mixture approximate unresolved vortex motion.\\
+Source calibration & Momentum scales, correlation times, dispersion multipliers and the marginal capture fraction describe the simulated population.\\
+Spatial approximation & Order 12 sets the modal truncation. The cylinder correction enforces the obstacle boundary conditions.\\
+Optimisation & The modal penalties and the empirical midpoint scaling in appendix~B of the article affect the amplitudes attained within a fixed budget.\\
+Numerical stability & The lower bound on the cylinder residual scale is one tenth of the overall r.m.s. for each fluid.\\
+\bottomrule
+\end{tabular}
+\caption{Physical inputs, statistical calibration and numerical choices.}
+\label{tab:origins}
+\end{table}
+
+Table~\ref{tab:inversion-cost} reports elapsed times for the full optimisation budget, including validation. We exclude simulation, training, calibration and subsequent evaluation. CPU denotes a central processing unit and vGPU a virtual graphics processing unit.
+
+\begin{table}[tbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Computing platform} & \multicolumn{2}{c}{Inversion time per seed}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Geometry & Simulation & Training & Inversion & Simulated tracks & Experimental tracks\\
+\midrule
+Periodic & vGPU-32GB & vGPU + CPU & CPU & 64.9 / 83.6 min & N/A\\
+Straight Channel & RTX 5090 & CPU + RTX 5090 & RTX 5090 & 24.9 min & 6.0 / 4.9 min\\
+Cylinder & RTX 5090 & RTX 5090 & RTX 5090 & 116.1 s & 19.7 s\\
+\bottomrule
+\end{tabular}
+\caption{Computing platforms and mean inversion time per fit for seeds 301030--301032. Paired entries refer to periodic speeds of \(1.5\) and \(4.0\,\mathrm{mm\,s^{-1}}\) or to channel windows beginning at \(1.45\) and \(1.85\,\mathrm s\), in that order. Cylinder timings use projected inputs for training and marginalisation over attachment.}
+\label{tab:inversion-cost}
+\end{table}
+
+In the periodic domain the simulation and pretraining used the platform recorded as \texttt{vGPU-32GB}. Subsequent training ran on CPUs. Double-precision inversions used three CPU processes with two threads each.
+
+Straight Channel adaptation used an Intel Core i5-12600K through closure epoch 17 (PyTorch 2.14.0, Python 3.12, two threads per seed) and an RTX 5090 thereafter (PyTorch 2.8.0, CUDA 12.8, Python 3.12.3). Calibration and scoring used CPUs. Only marginal and transition updates used single precision.
+
+To keep second derivatives finite, the zero-duration transition uses the identity explicitly for seed 411042 and for seed 411041 after joint epoch 12. Other steps use the general formula.
+
+Cylinder adaptation and inversion used PyTorch 2.8.0 with CUDA 12.8 and Python 3.12.3. The marginal and transition updates used single precision. Short-window refinement and the target inversion used double precision. Projection and weak residual calibration ran on the CPU. The 21 target fits took \(1630\,\mathrm s\) in total, including validation. Timings exclude the subsequent grid and particle diagnostics.

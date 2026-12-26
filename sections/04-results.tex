@@ -1,11 +1,17 @@
 % !TeX root = ../main.tex
 \section{Numerical validation of the reconstructed velocity fields}\label{sec:results}
 
-The simulations provide both particle trajectories and the underlying velocity fields, allowing us to assess how well the inferred flow predicts individual particle displacements and reproduces the motion of each fluid throughout the domain. The evaluation metrics and reconstructed fields presented in this section also serve as benchmarks for the experimental applications in \S\ref{sec:experiment}.
+Accurate particle displacements can be predicted even when the two
+fluid velocities are poorly resolved. The simulations allow us to
+test displacement predictions on separate trajectories and to assess
+field recovery both throughout the domain and along particle paths.
+This distinction guides the interpretation of the experiments in
+\S\ref{sec:experiment}.
 
 \subsection{Prediction of particle displacements}\label{sec:particle-prediction}
 
-For particles in \(H\), we predict each displacement from earlier positions
+In the periodic domain and straight channel we predict each displacement
+of particles in \(H\) from earlier positions
 and the attachment class at the end of the step. This class may itself
 carry information about the displacement (\S\ref{sec:validation}).
 The tracks in \(H\) enter neither the fit nor the selection of the iterate. Other tracks constrain
@@ -99,7 +105,7 @@ figure~\ref{fig:periodic40}. All velocities are in
 Over the whole channel the inversion removes \(95.8\%\) and \(89.6\%\)
 of the squared background error in the normal and superfluid velocities,
 respectively, and \(71.6\%\) in their difference. These estimates vary
-little across fits (appendix~\ref{app:channel-scores}), but accuracy
+little across fits (appendix~\ref{app:bands}), but accuracy
 varies across the channel. Within \(1\,\mathrm{mm}\) of either wall,
 the normal-fluid skill is \(0.441\), compared with \(0.967\) within
 \(1\,\mathrm{mm}\) of the centreline. The corresponding superfluid

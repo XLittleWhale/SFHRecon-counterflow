@@ -73,9 +73,9 @@ During capture a third network propagates the sign and offset from one force eva
 captured marginal. Quadrature over the offset and propagation of
 sign-conditional moments approximate the integral. Within a continuous segment of specified capture, each measured
 endpoint updates the state distribution for the next interval
-(appendices~\ref{app:prob-training} and~\ref{app:endpoint}).
+(appendix~\ref{app:endpoint}).
 
-We train these distributions on simulated forces and successive attachment states, then refine them on short windows by predicting the displacements of particles excluded from the initial field estimate (appendix~\ref{app:short-window}).
+We train these distributions on simulated forces and successive attachment states, then refine them on short windows by predicting the displacements of particles excluded from the initial field estimate (appendix~\ref{app:cyl-obs}).
 
 Around the cylinder the experimental tracks give no indication of when a particle attaches to a vortex. We therefore average the conditional densities for free and captured motion at each frame, using the frequency of capture in the simulated training trajectories. In the independent simulation we can compare this estimate with one conditioned on the known state (appendix~\ref{app:cyl-obs}).
 
@@ -153,6 +153,6 @@ duration of fitting intervals in units of \(\delta_0\). To limit large or rapidl
 \end{equation}
 Here \(q_f=q_{\theta,f}\), \(k_c\) is the threshold above which the spatial penalty increases, and the last
 three averages run over both fluids and the applicable time nodes.
-Appendix~\ref{app:time-grids} gives the weights and time quadrature. The weighting by particle and class makes \(\mathcal J\) a regularised fitting criterion. Its value alone gives no uncertainty interval for either field.
+We integrate the momentum penalty by Simpson's rule. The fourth-power weighting above \(k_c\) can suppress short waves even within the retained band (supplementary material \S S2). The weighting by particle and class makes \(\mathcal J\) a regularised fitting criterion. Its value alone gives no uncertainty interval for either field.
 
 We initialise the velocities at the prescribed background and minimise \(\mathcal J\) with Adam. The likelihood of displacements from a separate group of particles selects the iterate \(\widehat\theta\), giving \(\widehat{\vect u}_f=\vect u_{\widehat\theta,f}\). Around the cylinder the corrected modes enter a weak form of the momentum equations. A steady deflection can be large even when the momentum residual over a frame interval is small. We therefore allow the network to learn a separate amplitude at the window midpoint and use the residual scales to set the response of the time-dependent part. Each particle carries equal total weight, irrespective of the assumed attachment state (appendix~\ref{app:cyl-b}).

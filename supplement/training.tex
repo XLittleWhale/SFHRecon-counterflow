@@ -1,0 +1,389 @@
+% !TeX root = ../supplementary.tex
+
+\section{Network architecture and training procedure}\label{supp:training}
+The observation model is trained on simulated trajectories.
+The time network is fitted separately to each target with the
+observation model fixed. Sections~\ref{supp:inputs}--\ref{app:short-window}
+describe the former and \S\ref{supp:time} describes the latter.
+
+\subsection{Track histories and flow variables}\label{supp:inputs}
+Here \(X\) contains the recent particle history and local flow
+variables, \(F,C\) denote free and captured motion, and
+\(\bar{\vect v}_j\) is the particle velocity over the preceding
+frame interval.
+
+To compare histories at different frame rates we use a common time interval. For the input \(X\) at a force evaluation
+\(t>t_j\), we sample six positions \(\widetilde{\vect x}_0,\ldots,\widetilde{\vect x}_5\)
+at times \(t-5\delta_0,\ldots,t\). Positions through \(t_j\) are
+interpolated from the available track, by a shape-preserving cubic in
+the channel and linearly in the periodic domain. Later positions follow
+\(\vect x_j+(t-t_j)\bar{\vect v}_j\). For Periodic and Straight Channel the five four-component inputs to the track encoder are
+\[
+ \xi_r=\left[
+ \frac{\widetilde{\vect x}_r-\widetilde{\vect x}_{r-1}}{U\delta_0},\
+ \frac{\widetilde{\vect x}_r-\widetilde{\vect x}_5}{5U\delta_0}
+ \right],\qquad r=1,\ldots,5 .
+\]
+The first pair gives the displacement over one internal step and the second the position relative to the final sample. This construction supplies a
+common \(5\,\mathrm{ms}\) history at all camera rates. Interpolated
+positions enter only as network inputs. Each pair of successive camera
+frames supplies one displacement to the likelihood.
+
+The context vector \(\eta\) combines five scalar case parameters with the four components of the fluid velocities relative to the particle \((\vect u_f-\bar{\vect v}_j)/U\) and the eight entries
+of \(\delta_0 G_f\), where \((G_f)_{ab}=\partial_b u_{f,a}\) for \(f=n,s\).
+In input order the five scalars are
+\[
+ \log(U/U_*),\quad \log(h_a/a_p),\quad \log 2,\quad
+ \log(\delta_0/\tau_C),\quad \alpha,\qquad
+ \tau_C=\frac{m_p^*}{6\pi\mu_n a_p+\ell_e\Gamma}.
+\]
+Here \(U_*=4\,\mathrm{mm\,s^{-1}}\), \(h_a\) is the anchor height in
+the segment model, and \(\log 2\) is a constant input.
+The particle and anchor dimensions are fixed across these runs, so these inputs do not establish a dependence on particle size.
+We subtract the fixed feature means and divide by the fixed feature scales
+to obtain the 17 standardised entries \(\widetilde\eta\).
+
+The class-specific maps \(\mathrm{NN}_{\phi,c}\) consist of
+a gated recurrent unit (GRU), a multilayer perceptron (MLP) and an output layer. With a lower triangular factor \(L\) representing
+\(\Sigma=LL^{\mathsf T}\), their internal maps are
+\begin{equation}
+ \begin{aligned}
+ H_c&=\operatorname{MLP}_{c}
+ [\operatorname{GRU}_{c}(\xi_{1:5}),\,\xi_5,\,\widetilde\eta],\\
+ (\mu_F,L_F)&=\mathrm{NN}_F(H_F),\qquad
+  (\zeta_\sigma,\mu_\sigma,L_\sigma)_{\sigma=\pm1}=\mathrm{NN}_C(H_C).
+ \end{aligned}\label{eq:particle-encoder}
+\end{equation}
+The GRU contributes 32 features, the last track increment and relative
+position contribute four, and the context contributes 17. The MLP takes
+these 53 inputs through layers of widths 48 and 32 with sigmoid-weighted linear unit (SiLU) activations before the final layer. The observation networks contain 18\,717 parameters in total, excluding the momentum correction.
+
+The cylinder simulations supply the force and attachment variables defined in appendix~A of the article. We initialise the particle networks with the corresponding periodic fit. The reference force for free motion uses the difference between accelerations evaluated on the simulation grid and in the projected flow. During capture the simulation supplies the circulation sign and the displacement of the vortex anchors. The force comparison uses the same extrapolated midpoint for both fields. For the projected fields we take the mean of the bounding coefficients and their finite difference to evaluate velocity and time derivative, respectively. At inversion the continuous network supplies both quantities at the midpoint.
+
+A prediction requires five consecutive visible history intervals and a visible target interval, with the extrapolated midpoint in the fluid. This selection uses no attachment labels. Only the two latest displacements enter the history encoder. In units of \(U\delta_0\), write them as \(\vect d_{j-2},\vect d_{j-1}\). The two input pairs are \((\vect d_{j-2},-\vect d_{j-1}/2)\) and \((\vect d_{j-1},\vect 0)\). The fit is conditional on continued visibility, including intervals over which a collision or a change of attachment may have occurred.
+
+\subsection{Unresolved forces and endpoint calibration}
+
+For both classes, projection of the carrier fields changes the
+velocity-independent acceleration in the particle equation. Let
+\(\delta\vect a_c\) be its full-minus-resolved difference at fixed
+position and time, with the circulation sign held fixed during capture.
+Writing the velocity-dependent acceleration as \(M_c\vect v_p\), we
+express the correction in dimensionless velocity units as
+\(z_c^{\,a}=(-M_c)^{-1}\delta\vect a_c/U\). The two matrices \(M_c\)
+are given in appendix~A of the article. For free particles
+\(z_F^{\,a}=z_F\) in the observation model. For captured
+particles this correction supplements the tension determined by the
+anchor offset.
+
+We estimated the first two moments of \(z_c^{\,a}\) from the periodic
+training runs at \(U=0.5,1,2,2.5,3,5,8.5\,\mathrm{mm\,s^{-1}}\).
+For each class we averaged within particles, then across particles
+within a run, and finally over runs with equal weight. The covariance
+is the pooled second moment minus the outer product of the pooled
+mean, with \(10^{-6}I_2\) added to the diagonal. In dimensionless coordinates the resulting moments are
+\[
+\begin{array}{c@{\qquad}rr@{\qquad}rrr}
+ & 10^3\mu_x & 10^3\mu_y & 10^3\Sigma_{xx} & 10^3\Sigma_{xy} & 10^3\Sigma_{yy}\\
+ F &-1.809&-3.317&1.747&-0.0364&10.239\\
+ C &-0.933&-15.757&7.513&-0.3215&13.805
+\end{array}
+\]
+For free particles these moments set the origin and scale of the
+network output. If \(L_{\rm ref}L_{\rm ref}^{\mathsf T}\) is the free
+reference covariance, the output layer returns a shift \(m\) and a triangular
+factor \(L\), giving \(\mu_F=\mu_{\rm ref}+L_{\rm ref}m\) and
+\(L_F=L_{\rm ref}L\). Hyperbolic tangent maps bound \(|m_i|\) by 2,
+the diagonal of \(L\) between \(1/3\) and 3, and \(|L_{21}|\) by 1.
+For captured particles the tabulated Gaussian force correction is fixed.
+The captured-particle network estimates the sign logits \(\zeta_\sigma\),
+offset means \(\mu_\sigma\) and triangular factors \(L_\sigma\), with
+a softplus diagonal and an additive floor of \(0.015\). Its Gaussian
+offset law has unbounded support, whereas the anchor offsets used for
+supervision are bounded in \S\ref{supp:simulation}. The tension
+in the particle equation remains bounded for every predicted offset.
+
+For captured labels the marginal loss uses
+\(\pi=\operatorname{softmax}(\zeta)\) and \(L_\sigma\) directly.
+For propagation and transitions we use
+\[
+ \widetilde\pi_\sigma=
+ \frac{\exp(\zeta_\sigma/T_{\rm sign})}
+      {\sum_{v=\pm1}\exp(\zeta_v/T_{\rm sign})},\qquad
+ \widetilde L_\sigma=e^{b_L}L_\sigma .
+\]
+
+In the sign and offset transition of appendix~A, the matrix \(A\) and shift \(\beta\) determine the conditional
+offset mean and \(DD^{\mathsf T}\) is the innovation covariance.
+The transition network \(N_{\rm tr}\) maps
+\(66\to32\to10\) with one SiLU hidden layer. Its transformed outputs
+satisfy \(0\le\gamma\le12\), \(\|A\|_2\le0.995\) and
+\(|\beta_i|\le2\). The lower triangular innovation factor \(D\)
+has diagonal entries in \([1/50,50]\) and off-diagonal magnitude at most
+\(0.5\).
+
+For the periodic domain we fitted the common sign temperature
+\(T_{\rm sign}=1.2256\), the log scale \(b_L=0.15598\) and the two endpoint
+noise levels by minimising displacement
+negative log likelihood on the \(6.5\,\mathrm{mm\,s^{-1}}\) validation
+case. This fit used particles with identity remainder 2, 3 or 4 modulo
+five, with equal class and within-class particle weights, 160 Adam
+updates and quadrature of order 12. The offset means were unchanged and
+the speed dependence of \(b_L\) was fixed to zero. During channel adaptation we
+retain the temperature and offset scaling.
+
+In units of \(U\delta_0\), the endpoint standard deviations are
+\(\sigma_{{\rm obs},F}=0.08651\) and
+\(\sigma_{{\rm obs},C}=0.06055\) in the periodic domain. In the straight channel we re-estimate each standard deviation after network selection, using only source calibration particles. We minimise the mean negative log density per observed displacement, averaging first within particles and then within each class across particles. A bounded search in \(\log\sigma_{{\rm obs},c}\) uses \(0.01\leq\sigma_{{\rm obs},c}\leq10\) and a log-scale tolerance of 0.005. Each trial recomputes the captured-state posterior using quadrature of order 20. We retain the inherited width unless the objective improves. These widths describe residual scatter, including unresolved dynamics, in units of \(U\delta_0\).
+
+For the cylinder, we multiply the inherited endpoint standard deviation for each class by a factor in \([0.25,4]\) that minimises the mean negative log density on the calibration particles, retaining unity unless the loss decreases. Calibration uses separate intervals and quadrature of order 12 for capture. Table~\ref{tab:adapt} gives the fitted widths. The fitted capture multiplier lies within \(6\times10^{-6}\) of the lower search bound.
+
+\subsection{Learning the observation law from simulations}\label{app:short-window}
+
+Let \(z_j^*\) be a simulation label, \(X_j\) the inputs to the first
+force evaluation and \(\vect u^{\rm res}\) the projected reference flow.
+We first fit the marginal laws to individual labels and displacements,
+then fit the captured-state transition to consecutive labels with the
+marginals held fixed. The two objectives are
+\begin{align}
+ \mathcal L_{\rm marginal}
+ &=-\tfrac12\sum_{c\in\{F,C\}}\left\langle
+   \log g_{\phi,c}(z_j^*\mid X_j)
+   +\lambda_{\rm end}\log p_\phi^{(0)}
+      (\vect d_j\mid\mathcal H_j,\vect u^{\rm res},c)\right\rangle_c ,
+      \label{eq:marginal-fit}\\
+ \mathcal L_{\rm transition}
+ &=-\left\langle\log K_\phi^{\Delta_j}
+       (z_{j+1}^*\mid z_j^*,X_{j\to j+1})\right\rangle_{\rm pairs}.
+      \label{eq:transition-fit}
+\end{align}
+Here \(p_\phi^{(0)}\) is the endpoint density obtained with independent
+force evaluations, and \(K_\phi^{\Delta_j}\) is the transition density
+through the sequence of inputs \(X_{j\to j+1}\). Each average gives
+equal weight to particles after averaging eligible intervals or pairs
+within each particle. In \eqref{eq:marginal-fit}, each recorded interval supplies one label term
+and one endpoint term. At the first piece midpoint, the free label uses
+the difference of the velocity-independent accelerations computed from
+the full and projected fields at the same extrapolated position.
+The captured sign and offset label refers to the interval start, paired
+with the first midpoint context. The endpoint term propagates the
+marginals over the whole interval with independent hidden states at successive full steps.
+
+For \eqref{eq:transition-fit} we start at the known sign and offset and apply the sign and offset transition of appendix~A over the
+actual gap to the next captured label. If \(p_{\rm end}(\sigma',e')\) is their propagated density, the density
+of the next simulation label in \eqref{eq:transition-fit} is
+\(p_{\rm end}(\sigma',\widetilde L_{\sigma'}^{-1}(\widetilde{\vect b}'-\mu_{\sigma'}))/
+|\det\widetilde L_{\sigma'}|\). The determinant accounts for the change from
+standardised to labelled offset coordinates.
+Only adjacent labels on a continuous captured segment enter this fit.
+
+Let \(q^*_{f,r}\) be the projected reference coefficients for fluid \(f\)
+at output time \(r=0,\ldots,R\). A learned stress and interfluid
+force supplement the projected momentum tendency during this training
+stage. In the channel a wall factor \(\sin^2(\pi x/W)\) makes the
+learned stress vanish at the sidewalls, and the two fluids receive
+equal and opposite interfluid forces. We first train this correction by advancing a known initial state and minimising the resulting error in the trajectory of the modal coefficients.
+
+For joint refinement we divide the particles in each training window into two groups. Starting from zero perturbation, we take two gradient steps on the initial coefficients. The objective combines the endpoint score for the first group, multiplied by \(0.08\), with penalties on amplitude, time differences and high spatial modes
+(the high-mode term uses the initial field in this inner fit). This produces an estimated initial field and its trajectory
+\(\widehat q\). Particles in the second group test this trajectory.
+Denote the weights of the momentum correction by \(\psi\). Differentiating through this estimate allows us to update \((\phi,\psi)\) using the loss
+\begin{equation}
+ \mathcal L_{\rm joint}(\phi,\psi)=
+ \left\langle E_{\rm field}+w_iE_{\rm init}
+              +w_oS_{\rm outer}+w_zS_{\rm label}+w_rE_{\rm roll}
+ \right\rangle_{\rm windows}.
+ \label{eq:joint-fit}
+\end{equation}
+
+The learned momentum correction is confined to training. In the target flow the time network supplies the trajectory of the modal coefficients and the momentum balance uses the prescribed closure of appendix~B of the article.
+
+For each fluid let \(e_{f,r}=\|\widehat q_{f,r}-q^*_{f,r}\|^2\) and
+\(v_{f,r}=\|q^*_{f,r}\|^2\). With bars denoting the arithmetic mean over
+all window nodes, the two trajectory errors and the error from a known
+initial condition are
+\begin{align*}
+ E_{\rm field}&=\tfrac12\sum_f
+ \frac{\bar e_f}{\max(\bar v_f,10^{-12})},\qquad
+ E_{\rm init}=\tfrac12\sum_f
+ \frac{e_{f,0}}{\max(v_{f,0},10^{-12})},\\
+ E_{\rm roll}&=\tfrac12\sum_f
+ \frac{\langle\|q^{\rm roll}_{f,r}-q^*_{f,r}\|^2\rangle_{r>0}}
+ {\max(\langle\|q^*_{f,r}-q^*_{f,0}\|^2\rangle_{r>0},
+                   10^{-6}\bar v_f+10^{-12})}.
+\end{align*}
+Here \(q^{\rm roll}\) starts from \(q^*_{f,0}\). The denominator in the propagation error compares
+the error with the amount of resolved change over the window. The
+lower bounds on the denominators keep a nearly steady mode trajectory
+from producing a singular relative error.
+\(S_{\rm outer}\) averages endpoint negative log densities first within
+particles, then across particles and classes. \(S_{\rm label}\) is the
+arithmetic mean of the free-force, calibrated captured-geometry
+(including sign), and consecutive-pair negative log densities computed
+with contexts held fixed from the reference trajectory and the uncorrected
+momentum operator.
+
+The endpoint weight in \eqref{eq:marginal-fit} is
+\(\lambda_{\rm end}=0.1\). In \eqref{eq:joint-fit} the weights are
+\((w_i,w_o,w_z,w_r)=(0.5,0.08,0.05,1)\).
+Selection of the periodic model used tracks from a separate case with
+mean speed \(6.5\,\mathrm{mm\,s^{-1}}\). The following settings apply to adaptation of this model on
+the labelled channel tracks. The marginal and transition stages each
+use AdamW with batches of 1024, learning rate \(10^{-4}\), weight
+decay \(10^{-4}\), and a maximum of 80 epochs.
+Validation-based stopping begins after 40 epochs with patience 20.
+Training the momentum correction and joint refinement each allow up to
+40 epochs, with a minimum of 20 and patience 10. Joint learning rates
+are \(10^{-5}\) for the particle networks and \(10^{-4}\) for the
+correction. A window of duration \(T_{\rm short}\) spans the greater of
+\(5\,\mathrm{ms}\) and two camera intervals. The two inner updates of
+the initial coefficients use step size
+\(0.05\min(1,5\,\mathrm{ms}/T_{\rm short})^2\) and gradient norm cap 5. The three channel-adapted observation models are paired
+with the three field-network initialisations. In the channel short-window
+fit, the parity of \(\lfloor{\rm ID}/5\rfloor\) assigns inner (even) and
+outer (odd) particles within the appropriate training or validation set.
+
+Pretraining the capture law used AdamW with step size \(3\times10^{-4}\), weight decay \(10^{-4}\), batches of 1024 and gradient norm cap 5. Validation selected epoch 224 of the longer of two fits. Calibration then used 160 Adam updates at a learning rate of 0.03. In the subsequent stages validation at each epoch uses a tolerance of \(10^{-5}\). The marginal criterion balances the two endpoint classes and the transition criterion scores captured endpoints. Closure and joint training use two windows per case and epoch. Selection combines a field-error ratio with two exponentiated changes in class negative log likelihood relative to initialisation and a full-window stability check.
+
+We initialise each cylinder model from the periodic fit with the
+same seed. The budgets and learning rates are those of the channel
+adaptation, with five-interval windows for the last two stages.
+In the straight channel, validation retained the inherited transition
+parameters until joint refinement began (table~\ref{tab:adapt}).
+The learned momentum correction enters only the short training
+windows. The cylinder inversion uses the weak balance in appendix~B
+of the article.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Geometry & Seed & Marginal & Transition & Closure & Joint &
+\(\sigma_{{\rm obs},F}\) & \(\sigma_{{\rm obs},C}\)\\
+\midrule
+Channel & 411040 & 80 & 0 & 40 & 40 & 0.8478 & 0.7740\\
+        & 411041 & 80 & 0 & 40 & 40 & 0.8501 & 0.7199\\
+        & 411042 & 80 & 0 & 40 & 40 & 0.8540 & 0.7703\\
+\midrule
+Cylinder & 411040 & 16 & 54 & 0 & 40 & 0.20063 & 0.01514\\
+         & 411041 & 17 & 32 & 0 & 40 & 0.20089 & 0.01514\\
+         & 411042 & 17 & 18 & 40 & 40 & 0.19987 & 0.01514\\
+\bottomrule
+\end{tabular}
+\caption{Selected epochs for the four stages of adaptation and
+calibrated endpoint standard deviations in units of \(U\delta_0\).
+Epoch zero retains the initial parameters of that stage.}
+\label{tab:adapt}
+\end{table}
+
+\subsection{Time network and target inversion}\label{supp:time}
+Let \(T_w\) denote the duration of an inversion window. The output
+for each fluid supplies the mode amplitudes after the spatial
+scaling of appendix~B. In the periodic domain and straight channel
+we divide each output by the corresponding modal scale \(k_{f,i}\).
+
+The time network \(N_\theta\) acts on
+\(M_\nu=8\) harmonics of \(\tau=2t/T_w-1\),
+\begin{equation}
+ \begin{aligned}
+ h^{(0)}&=\chi(t)=[\,\tau,(\sin m\pi\tau)_{m=1}^{M_\nu},
+                              (\cos m\pi\tau)_{m=1}^{M_\nu}\,],\\
+ h^{(l)}&=\tanh(W_l h^{(l-1)}+b_l),\qquad 1\le l\le 3,\\
+ N_\theta(\chi(t))&=W_{\rm out}h^{(3)}+b_{\rm out}.
+ \end{aligned}\label{eq:time-network}
+\end{equation}
+The 17 time features feed three hidden layers of width 128. The output
+weights and bias are initialised to zero, giving \(q_{\theta,f,i}=0\)
+for both fluids.
+The output layer supplies \(2\times624\) values in the periodic domain
+and \(2\times325\) in the channel. The chain rule propagates time derivatives through each hidden
+layer as \(\dot h^{(l)}=(1-(h^{(l)})^2)\odot
+(W_l\dot h^{(l-1)})\), where \(\odot\) is elementwise
+multiplication. The input derivative includes \(\dd\tau/\dd t=2/T_w\).
+The output derivative uses the same modal scale as the amplitude.
+
+\paragraph{Periodic domain and straight channel.}\label{app:time-grids}
+
+For a window \(T_w=M\delta_0\), the three stacked residual vectors
+and their weights in the momentum penalty are
+\[
+ r_{\theta,\ell}=\big(r_\theta((j+\ell/2)\delta_0)\big)_{j=0}^{M-1},
+ \qquad (\omega_0,\omega_1,\omega_2)=(1,4,1)/6 .
+\]
+These are the left, midpoint and right samples of the \(M\) steps.
+We whiten each set of residuals before averaging by Simpson's rule so that the normal-fluid
+quadratic form includes correlations between different steps.
+The periodic simulation, channel simulation and channel recording use
+\(M=95,267,100\), respectively.
+
+For the periodic and straight-channel fits the empirical loss weights and the high-mode
+threshold in the objective are
+\[
+ \lambda_d=\lambda_m=0.08,\qquad
+ (\lambda_a,\lambda_t,\lambda_h)=\tfrac{1}{24}(0.003,0.03,0.03),
+ \qquad k_c=2 .
+\]
+Here \(n_I=\sum_{p\in I}\sum_j\Delta_{p,j}/\delta_0\) counts elapsed
+observation time across fitting particles. The amplitude and spectral
+penalties average over both fluids and all \(M+1\) nodes. The temporal
+penalty averages over both fluids and the \(M\) consecutive differences.
+The high-mode penalty grows as \(k_{f,i}^4\) above \(k_c\). It can
+therefore attenuate fluctuations even within the represented band.
+
+For Periodic and Straight Channel, Adam uses a learning rate of \(10^{-3}\) and gradient norm cap 5.
+The Gauss--Hermite order for captured endpoints is 12 during fitting
+and 20 for validation and held-out scoring. Starting from the prescribed
+background, we score the validation particles every ten updates. A new
+iterate is selected if it improves the balanced score by more than
+\(10^{-6}\) and each class score stays within \(0.01\) of its background
+score or improves on it.
+
+Every eligible fitting trajectory enters each update. We pair field
+seeds 301030--301032 with observation seeds 411040--411042 in that
+order. Table~\ref{tab:iterates} gives the selected updates.
+
+\paragraph{Cylinder.} The output at the midpoint of the window and
+its changes in time have separate scalings, as defined in appendix~B.
+The matrix \(E\) is the upper triangular factor of the velocity Gram
+matrix in units of \(U\). The mode number \(k_i=\max(1,h_i)\) is
+defined using the band index of \S\ref{supp:simulation}.
+
+For each of the left, midpoint and right evaluations \(\ell\) in a frame interval, stack the standardised residuals in time and whiten them using \(K\). Let \(z_\ell\) collect these values over both fluids, all modes and all intervals. With \(n_I\) eligible fitting intervals, particle-averaged negative log density \(\mathcal L_{\rm cyl}\) in scaled coordinates and Simpson weights \(\omega_\ell=(1,4,1)/6\), the objective is
+\begin{equation}
+ \mathcal J_{\rm cyl}=0.08\left(\mathcal L_{\rm cyl}
+       +\frac{1}{2n_I}\sum_\ell\omega_\ell\|z_\ell\|^2\right)
+       +\mathcal R_{\rm cyl}.
+\end{equation}
+For \(\vect b=E\vect q\) and diagonal \(H_{ii}=(k_i/2)^2\mathbf{1}_{k_i>2}\), the empirical penalty is
+\begin{equation}
+ 24\mathcal R_{\rm cyl}
+ =0.003\langle\|\vect b\|^2\rangle
+  +0.03\langle\|\Delta\vect b\|^2\rangle
+  +0.03\langle\|H\vect b\|^2\rangle .
+\end{equation}
+The averages give equal weight to each fluid and frame, or to consecutive frame pairs for the first difference \(\Delta\vect b\). These terms penalise departures from the prescribed flow, rapid changes in time and large amplitudes at high orders.
+
+The corresponding cylinder field fits use all eligible intervals in \(I\) at each of 200 Adam updates, with learning rate \(10^{-3}\) and gradient norm cap 5. Quadrature over attachment has order 12 for fitting and 20 for selection and testing. We evaluate the particle-averaged log loss on \(V\) at initialisation and every ten updates, retaining an iterate for a decrease greater than \(10^{-6}\). In several fits the selected iterate was the last one
+available, leaving the effect of extending the optimisation unresolved.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Target & Budget & 301030 & 301031 & 301032\\
+\midrule
+Periodic, \(1.5\,\mathrm{mm\,s^{-1}}\) & 600 & 600 & 600 & 550\\
+Periodic, \(4.0\,\mathrm{mm\,s^{-1}}\) & 600 & 530 & 540 & 510\\
+Channel simulation & 200 & 80 & 80 & 80\\
+Channel experiment, \(1.45\,\mathrm s\) & 200 & 200 & 200 & 200\\
+Channel experiment, \(1.85\,\mathrm s\) & 200 & 100 & 140 & 110\\
+Cylinder simulation, known states & 200 & 200 & 200 & 200\\
+Cylinder simulation, marginal & 200 & 190 & 200 & 200\\
+Cylinder experiment, marginal & 200 & 200 & 200 & 200\\
+\bottomrule
+\end{tabular}
+\caption{Number of updates allowed and iterate selected for each
+field initialisation. Times denote the start of the straight-channel
+observation window.}
+\label{tab:iterates}
+\end{table}
