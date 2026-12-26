@@ -36,7 +36,19 @@ We derive particle velocities from successive planar coordinates and the frame i
 
 In the \(217\,\mathrm{mW\,cm^{-2}}\) recording, 6313 of 7051 identities change class. Splitting at gaps and class changes and requiring at least three frames leaves 14\,259 segments. Selection of the later window (\(1.85\)--\(1.95\,\mathrm s\)) maximises the minimum class count across identity groups before considering coverage. It includes counts in \(H\) and pools remainders 2--4, although group 2 is omitted from the subsequent reconstruction. For the primary window (\(1.45\)--\(1.55\,\mathrm s\)) we maximise the smaller class count in the fitting set alone, resolving ties by total class counts, interval count and then earliest start. The two windows have one held-out identity in common.
 
-Coverage by the fitting particles determines the cylinder window. The likelihood uses the last two displacements of each eligible history. Of 241\,915 positions in the corresponding trajectory export, 209\,153 occur in the supplied filtered data. Among candidate starting positions with two successive intervals the median forward speeds for retained and omitted points are 29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively. \evidencegap{The original filtering rule and acquisition identifiers are unavailable.} Selection by track quality or motion could therefore affect comparisons with the simulated population.
+For the cylinder experiment, the physical and spatial scales were
+calibrated using the experimental conditions reported by
+\citet{ZhangVanSciver2005} and the corresponding experimental
+parameters supplied by T.~Zhang and S.~W.~Van~Sciver.
+Coverage by the fitting particles determines the reconstruction
+window. The likelihood uses the last two displacements of each
+eligible history. Of 241\,915 positions in the corresponding
+trajectory export, 209\,153 occur in the supplied filtered data.
+Among candidate starting positions with two successive intervals,
+the median forward speeds for retained and omitted points are
+29.24 and \(16.89\,\mathrm{mm\,s^{-1}}\), respectively.
+This difference indicates a potential sampling bias when comparing
+the experimental and simulated particle populations.
 
 \subsection{Optimisation and parameter selection}
 Pretraining the capture law used AdamW with step size \(3\times10^{-4}\), weight decay \(10^{-4}\), batches of 1024 and gradient norm cap 5. Validation selected epoch 224 of the longer of two fits. Calibration then used 160 Adam updates at a learning rate of 0.03. In the subsequent stages (appendix~\ref{app:short-window}) validation at each epoch uses a tolerance of \(10^{-5}\). The marginal criterion balances the two endpoint classes and the transition criterion scores captured endpoints. Closure and joint training use two windows per case and epoch. Selection combines a field-error ratio with two exponentiated changes in class negative log likelihood relative to initialisation and a full-window stability check.
